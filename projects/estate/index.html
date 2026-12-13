@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="채집·제작·성장·꾸미기를 하나의 자원 생태계로 연결하는 생활형 월드 시스템 설계">
+  <title>영지 | 황승호</title>
+  <script>
+    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
+    function readPortfolioTheme() {
+      try {
+        const value = localStorage.getItem('portfolio-theme');
+        if (value === 'light' || value === 'dark') return value;
+      } catch {}
+      return 'system';
+    }
+    function applyPortfolioTheme(preference) {
+      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
+    }
+    applyPortfolioTheme(readPortfolioTheme());
+  </script>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body id="page-start">
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="masthead masthead-detail">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="../../index.html">황승호<span aria-hidden="true">.</span></a>
+    <div class="masthead-actions">
+      <nav class="main-nav" aria-label="주 메뉴"><a href="../../index.html#profile">프로필</a><a href="../../index.html#projects">작업</a><a href="../../index.html#contact">연락처</a></nav>
+      <details class="project-switch">
+    <summary>작업 이동</summary>
+    <nav class="project-switch-links" aria-label="작업 이동">
+      <a href="../../index.html#projects">전체 작업 목록</a>
+      <a href="../../projects/fishing/index.html">낚시</a><a href="../../projects/aquarium/index.html">수족관</a><a href="../../projects/estate/index.html" aria-current="page">영지</a><a href="../../projects/estate-raid/index.html">영지 토벌</a><a href="../../projects/prestige-skin/index.html">프레스티지 스킨</a><a href="../../projects/pandora-escape/index.html">판도라 이스케이프</a><a href="../../projects/paid-bm/index.html">유료 BM 시스템 설계</a><a href="../../projects/live-service/index.html">라이브 서비스 및 개선</a><a href="../../projects/production-tools/index.html">개발 효율화</a><a href="../../projects/deus-ex-machina/index.html">데우스 엑스 마키나</a><a href="../../projects/slime-transformation/index.html">슬라임의 변신은 무죄</a>
+    </nav>
+  </details>
+      <details class="theme-switch" hidden>
+        <summary aria-label="테마 설정" title="테마 설정"><span aria-hidden="true">◐</span></summary>
+        <div class="theme-options"><fieldset>
+          <legend>테마 설정</legend>
+          <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
+          <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
+          <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+        </fieldset></div>
+      </details>
+    </div>
+  </div>
+</header>
+<span id="external-link-note" hidden>새 탭에서 열림</span>
+<main id="main" class="detail-page">
+    <div class="wrap"><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
+    <header class="wrap detail-hero">
+      <div class="detail-copy" data-layout-block="title-card">
+        <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span></div>
+        <h1 id="project-heading">영지</h1>
+        <p class="detail-intro">채집·제작·성장·꾸미기를 하나의 자원 생태계로 연결하는 생활형 월드 시스템 설계</p>
+        <a class="video-link" href="https://www.youtube.com/watch?v=HRQJKIjlICo" aria-label="영지 · 인게임 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> 인게임 영상</a>
+      </div>
+      <dl class="detail-facts" data-layout-block="facts-card">
+        <div class="detail-role">
+          <dt>담당 역할</dt>
+          <dd><strong>단독 기획 총괄</strong><span class="detail-role-scope">시스템·콘텐츠·밸런스</span></dd>
+        </div>
+        <div><dt>출시</dt><dd>2026.06.04 · 3주년</dd></div><div><dt>협업</dt><dd>클라이언트 · 서버 · UI · 맵 3D · 캐릭터</dd></div>
+      </dl>
+    </header>
+    <div class="wrap article-layout">
+      <aside class="article-sidebar" aria-label="작업 탐색">
+        <nav class="toc" data-layout-block="toc-card" aria-label="페이지 목차">
+          <h2 class="toc-project-title">영지</h2>
+          <ol><li><a href="#goals">기획 목표</a></li><li><a href="#flow">주요 설계 특징</a></li><li><a href="#scale">출시 후 성과</a></li><li><a href="#case-studies">대표 실무 설계 사례</a></li><li><a href="#systems">세부 시스템</a></li><li><a href="#collaboration">제작 협업 및 라이브 운영</a></li><li><a href="#related">관련 작업</a></li></ol>
+        </nav>
+      </aside>
+      <article aria-label="영지 설계 상세" class="article-body"><section class="article-section project-overview" aria-labelledby="goals"><h2 id="goals"><span class="section-icon" aria-hidden="true">🎯</span>기획 목표</h2>
+<div class="overview-copy">
+<p class="overview-lead">유저가 전투나 스토리 진척과 별개로, 자기 속도로 오래 가꿀 수 있는 공간을 만들고 싶었다.</p>
+<p>한 번 둘러보는 하우징으로 끝나면 다시 방문할 이유가 약하다. 벌목·채광·농사에서 번 자원을 도구와 시설, 꾸미기에 다시 쓰는 영지 전용 순환을 만들고, 보유 캐릭터를 초대해 함께 지내는 공간으로 느껴지도록 기획했다.</p>
+</div>
+</section>
+<section class="article-section project-overview" aria-labelledby="flow"><h2 id="flow"><span class="section-icon" aria-hidden="true">🧩</span>주요 설계 특징</h2>
+<div class="overview-copy">
+<div class="overview-item">
+<h3>채집 결과를 어디에 쓸지 선택하는 생활 경제</h3>
+<p>목재와 광물은 도구 강화나 시설 건설에, 작물은 요리나 판매에 쓸 수 있도록 했다. 지금 재료를 팔아 부지를 넓힐지, 도구와 요리에 투자해 다음 생산량을 늘릴지 선택하도록 설계했다.</p>
+</div>
+<div class="overview-item">
+<h3>성장 초반에는 직접 손을 쓰고, 중후반에는 반복 작업을 맡긴다</h3>
+<p>생활 숙련도와 도구 성장에 따라 채집 효율이 오르고 새 요리·제작 항목이 열린다. 후반에는 도우미에게 반복 생산을 맡겨, 투자에 따른 편의 향상을 체감하면서 새 시설이나 꾸미기에 시간을 쓸 수 있게 했다.</p>
+</div>
+<div class="overview-item">
+<h3>영지의 구성이 플레이어 취향을 보여준다</h3>
+<p>생산 시설과 장식물을 함께 배치하고, 보유한 캐릭터를 영지민으로 초대할 수 있게 했다. 맵 3D·캐릭터 담당과 오브젝트 상호작용을 협의해, 배치한 가구나 시설에 캐릭터가 반응하는 장면을 구성했다.</p>
+</div>
+</div>
+</section>
+<section class="article-section project-overview" aria-labelledby="scale"><h2 id="scale"><span class="section-icon" aria-hidden="true">📊</span>출시 후 성과</h2>
+<div class="overview-copy">
+<p class="overview-highlight"><strong>자동 생산 도우미 8종</strong><span>출시 후 업데이트</span></p>
+<div class="overview-item">
+<h3>직접 생산을 먼저 출시하고 자동 생산을 확장</h3>
+<p>2026년 6월 벌목·채광·농사와 제작·건설을 출시한 뒤, 후속 업데이트에서 8종의 도우미를 고용해 자동 생산에 배치할 수 있게 했다. 초기 제작에서는 시설·장식을 포함한 맵 3D 오브젝트 100종 이상을 제작하는 과정에 기획으로 협업했다.</p>
+</div>
+<div class="overview-item">
+<h3>유저가 테마별 영지 구성을 만들어 공유</h3>
+<p>실제 이용자가 거주 공간과 시설을 테마별로 배치해 커뮤니티에 공유한 사례를 확인했다.</p>
+</div>
+<p class="overview-sources">
+<a href="https://game.naver.com/lounge/Browndust2/board/detail/7742882" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">공식 출시 안내</a>
+<a href="https://gall.dcinside.com/mgallery/board/view/?id=browndust2&amp;no=258534" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">유저 영지 꾸미기 사례</a>
+</p>
+</div>
+</section>
+<section class="article-section" aria-labelledby="case-studies"><h2 id="case-studies"><span class="section-icon" aria-hidden="true">📌</span>대표 실무 설계 사례</h2>
+<details open id="case-studies-01" class="fold"><summary>01 · 오늘 부지를 넓힐지, 다음 채집을 빠르게 할지</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>벌목으로 얻은 목재와 채광으로 얻은 광물이 각각의 활동 안에서만 쓰이면, 필요한 보상을 다 얻은 뒤에는 다시 채집할 이유가 약해진다. 영지 안에서 모은 자원이 다음 생산과 공간 확장에 쓰이도록 연결할 필요가 있었다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>채집 재료를 팔아 로컬 마일리지로 바꾸면 부지 확장에 쓸 수 있고, 보유하면 도구 강화나 시설 건설에 쓸 수 있도록 했다. 작물은 판매 외에도 요리로 가공해 다음 채집 때 효율을 높일 수 있게 연결했다.</p>
+<p>직접 수급한 재료로 도구와 시설을 갖추고, 이후에는 숙소를 지어 고용한 도우미에게 반복 생산을 맡기는 성장 흐름을 설계했다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>적용 결과</strong></p>
+<p>6월 4일 벌목·채광·농사와 제작·건설을 출시했다. 6월 18일에는 도우미를 배치해 자원을 모으고, 누적된 자원을 회수해 기존 제작과 성장에 쓸 수 있도록 확장했다.</p>
+</div></div>
+<p><a href="https://game.naver.com/lounge/Browndust2/board/detail/7742882" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">6월 4일 출시 안내</a> · <a href="https://gamewith.jp/browndust2/562411" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">3주년 업데이트 소개</a></p>
+</div></details>
+<details open id="case-studies-02" class="fold"><summary>02 · 축하와 춤의 반응 범위를 다르게 설계</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>유저의 행동에 영지민이 반응하면 마을에 함께 사는 느낌을 줄 수 있다. 다만 모든 NPC가 같은 거리에서 반응하면, 멀리 벌목하던 도우미가 갑자기 춤을 따라 추는 장면처럼 맥락이 어색해질 수 있었다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>기획 논의에서 작업 완료 축하와 유저의 춤을 따라 추는 행동에 각각 별도의 감지 범위를 두는 방안을 제안했다. 요리·제작을 마쳤을 때 주변 NPC가 유저를 바라보고 축하하도록 하고, 춤은 가까운 NPC가 합류하는 상황으로 잡았다.</p>
+<p>상호작용 중이거나 유저가 위치를 고정한 NPC는 이벤트 대상에서 제외하고, 축하 모션을 마치면 기존 행동으로 복귀하도록 설계했다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>적용 결과</strong></p>
+<p>8월 업데이트에서 영지민과 도우미의 작업 완료 축하, 근처에서 춤추면 함께 추는 동작, 원하는 위치로 옮겨 고정하는 기능을 적용했다.</p>
+</div></div>
+<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2-august-12-utc-routine-maintenance-and-update-edited/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">8월 영지 상호작용 업데이트</a></p>
+</div></details>
+<details open id="case-studies-03" class="fold"><summary>03 · 지형을 바꿔도 이미 지은 건물은 바로 재건설</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>지형을 바꾸면 건물 배치가 초기화된다. 재료를 돌려받아도 이미 지은 숙소나 생산 시설을 다시 완성할 때까지 기다려야 해서, 새 지형을 선택하는 데 부담이 됐다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>건물 종류별로 과거에 완공한 수량을 기록하고, 그 수량 이내에서 다시 지으면 즉시 완성되도록 설계했다. 건설 진행 중인 수량은 완공 시점에 반영하고, 기존 수량을 넘겨 짓는 건물에는 원래 건설 시간을 적용한다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>설계 결과 및 기대 효과</strong></p>
+<p>숙소 두 채를 완공한 유저가 지형을 바꾸면, 두 채까지는 바로 다시 지을 수 있다. 세 번째 숙소부터는 건설 시간이 든다. 지형을 바꾸는 부담을 줄이면서 시설을 새로 늘리는 성장 조건을 유지하는 정책으로 정리했다.</p>
+</div></div>
+<p><a href="https://dotgg.gg/brown-dust-2/49th-developer-notes-august-update/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">8월 개발자 노트 · 재건설 개선</a></p>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="systems"><h2 id="systems"><span class="section-icon" aria-hidden="true">⚙️</span>세부 시스템</h2>
+<details open id="systems-01" class="fold"><summary>01 · 영지 월드 및 공간 확장</summary><div class="fold-body">
+<p><strong>생산 시설과 꾸미기를 하나의 월드에서 관리하는 기반 시스템</strong></p>
+<p>생활형 활동을 개별 메뉴의 기능으로 분리하지 않고, 플레이어가 직접 이동하는 3D 영지에 생산·가공·거주 시설을 배치하는 방식. 시설을 어느 위치에 설치하고 어떤 순서로 확보할지까지 성장 선택에 포함.</p>
+<h3>공간의 성장 구조</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>초기 공간</strong></p>
+<p>기본 생산 시설 확보 → 목재·광물 수급 시작 → 기능 건물 건설</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>확장 공간</strong></p>
+<p>로컬 마일리지 소비 → 추가 부지 확보 → 생산 시설 및 거주·장식 공간 확대</p>
+</div></div>
+</div>
+</div>
+<ul><li>영지 확장 화면에서 원하는 확장 위치 선택. 확장에 따라 추가 비용이 증가하는 단계적 소비 구조.</li><li>건설 가능한 시설과 구매 가능한 장식물을 꾸미기 모드에서 함께 관리.</li><li>도구를 사용하는 플레이어 조작과 설치물을 조정하는 편집 조작을 분리해 같은 월드에서 서로 다른 조작 목적을 제공.</li></ul>
+<h3>기능 건물과 공간의 관계</h3>
+<p>생산에 필요한 벌목장·채석장과 재료를 가공하는 대장간·작업대·요리솥을 직접 배치. 영지민 저택과 도우미 숙소는 신규 캐릭터 활용을 위한 물리적 해금 조건으로 연결.</p>
+<p><strong>설계 포인트</strong>　시설의 기능 해금과 공간 확장을 분리하지 않고, 생산 기반을 마련해야 다음 생활 기능을 사용할 수 있는 자연스러운 성장 동선 구성.</p>
+<figure class="figure"><a class="figure-image" href="../../media/estate-expansion.jpg"><img src="../../media/estate-expansion.jpg" alt="확장할 구역과 필요한 재화를 확인한 뒤 진행" loading="lazy" decoding="async"></a><figcaption>확장할 구역과 필요한 재화를 확인한 뒤 진행</figcaption></figure>
+</div></details>
+<details open id="systems-02" class="fold"><summary>02 · 벌목·채광·농사</summary><div class="fold-body">
+<div class="figure-row">
+<figure class="figure">
+<a class="figure-image" href="../../media/estate-logging.jpg"><img src="../../media/estate-logging.jpg" alt="캐릭터가 벌목장에서 나무를 채집해 목재를 획득한 화면" width="1440" height="810" loading="lazy" decoding="async"></a>
+<figcaption>벌목 · 벌목장에서 나무 채집</figcaption>
+</figure>
+<figure class="figure">
+<a class="figure-image" href="../../media/estate-mining.jpg"><img src="../../media/estate-mining.jpg" alt="캐릭터가 채석장에서 광맥을 채굴해 광물을 획득한 화면" width="1440" height="810" loading="lazy" decoding="async"></a>
+<figcaption>채광 · 채석장의 광맥 채굴</figcaption>
+</figure>
+<figure class="figure">
+<a class="figure-image" href="../../media/estate-farming.jpg"><img src="../../media/estate-farming.jpg" alt="농경지에서 씨앗과 성장 시간을 확인해 심을 작물을 선택하는 화면" width="1440" height="810" loading="lazy" decoding="async"></a>
+<figcaption>농사 · 밭에 심을 작물 선택</figcaption>
+</figure>
+</div>
+<p><strong>직접 행동형 생산과 시간 경과형 생산의 구분</strong></p>
+<h3>벌목</h3>
+<div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
+<p>벌목장 → 나무 생성 → 맨손 또는 도끼로 채집 → 목재 획득</p>
+</div></div>
+<p>채집한 목재를 도구 강화, 시설 건설, 장식 제작에 사용한다. 처음에는 맨손으로 목재를 모으고, 이후 도끼를 강화하거나 벌목 숙련도를 높여 반복 채집의 효율을 높인다.</p>
+<h3>채광</h3>
+<div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
+<p>채석장 → 광맥 생성 → 맨손 또는 곡괭이로 채굴 → 광물 획득</p>
+</div></div>
+<p>채굴한 광물은 상위 도구와 시설을 만드는 재료가 된다. 곡괭이 성능과 채광 숙련도를 높여 작업 속도와 광물 수급 효율을 개선하도록 설계했다.</p>
+<h3>농사</h3>
+<div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
+<p>밭 설치 → 작물 선택 → 마일리지 소비 및 파종 → 성장 대기 → 수확 → 요리 제작 또는 판매</p>
+</div></div>
+<p>채집과 달리 수확 시점이 시간 경과에 의해 결정되는 구조. 작물별 성장 시간과 사용처가 달라 현재 필요한 요리 재료, 판매 가치, 재배 공간을 함께 고려하도록 설계.</p>
+<ul><li>밭의 확보량과 작물 선택을 생산 계획에 연결.</li><li>성장 중인 작물의 정보를 밭에서 확인할 수 있도록 개선 기획.</li><li>복수 밭 파종 시 소모될 총비용을 미리 파악하고, 파종 가능 여부를 판단하기 쉬운 UX 개선 설계.</li></ul>
+<figure class="figure"><a class="figure-image" href="../../media/estate-sowing.jpg"><img src="../../media/estate-sowing.jpg" alt="작물과 소비 재료를 확인하는 파종 확인 화면" loading="lazy" decoding="async"></a><figcaption>작물과 소비 재료를 확인하는 파종 확인 화면</figcaption></figure>
+<h3>활동별 성장 방향</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">구분</th><th scope="col">직접 생산</th><th scope="col">후속 생산</th></tr></thead><tbody><tr><td>벌목</td><td>작업 속도·추가 목재 수급</td><td>도우미 벌목 업무</td></tr>
+<tr><td>채광</td><td>작업 속도·추가 광물 수급</td><td>도우미 채광 업무</td></tr>
+<tr><td>농사</td><td>작물 선택·재배·수확 계획</td><td>도우미 농사 업무</td></tr></tbody></table></div>
+<p>생산 방식은 다르게 구성하되 성장·재료·요리·자동화에 공통으로 연결되는 생활형 활동 기반 마련.</p>
+</div></details>
+<details open id="systems-03" class="fold"><summary>03 · 장비 성장 및 생활 숙련도</summary><div class="fold-body">
+<p><strong>일시적인 생산 보상과 영구적인 생산 능력의 분리</strong></p>
+<h3>생활 성장의 두 축</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>숙련도</strong></p>
+<p>직접 활동을 통해 성장. 채집 능력 향상과 장식 제작 해금 등 반복 플레이의 누적 보상.</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>도구</strong></p>
+<p>수집한 목재·광물과 마일리지를 대장간에 재투자. 상위 단계 장비 확보로 생산 효율 향상.</p>
+</div></div>
+</div>
+</div>
+<p>도끼와 곡괭이를 각각 사용하는 구조로 벌목·채광의 성장 목표를 구분하면서, 도구 강화에 필요한 자원은 서로 교차 사용.</p>
+<h3>도구 단계별 성장 설계</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">성장 단계</th><th scope="col">주요 재료</th><th scope="col">설계 역할</th></tr></thead><tbody><tr><td>동</td><td>목재·동광석</td><td>초반 장비 성장 진입</td></tr>
+<tr><td>은</td><td>목재·단단한 목재·철광석·은광석</td><td>복수 채집 활동에 대한 성장 목표</td></tr>
+<tr><td>금</td><td>목재·단단한 목재·철광석·금광석</td><td>상위 생산 효율과 장기 재화 소비</td></tr></tbody></table></div>
+<p>단순히 동일한 광물의 필요 수량만 늘리는 방식이 아니라 상위 광물 및 목재 요구 조건을 함께 확장. 하나의 생활 활동에만 집중하기보다 다음 장비에 필요한 자원을 확인하고 생산을 계획하도록 구성.</p>
+<h3>성장에 따른 체감 변화</h3>
+<ul><li>생산 기술 향상 → 작업 시간 부담 감소.</li><li>추가 획득 효과 → 동일 작업에 대한 수급량 개선.</li><li>상위 제작 해금 → 직접 성장한 결과를 공간 꾸미기에서도 활용.</li></ul>
+<p><a href="https://gamewith.jp/browndust2/563142" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">장비 성장 및 재료 관계</a></p>
+<figure class="figure"><a class="figure-image" href="../../media/estate-tool.jpg"><img src="../../media/estate-tool.jpg" alt="도구 단계별 스탯과 강화 항목 확인" loading="lazy" decoding="async"></a><figcaption>도구 단계별 스탯과 강화 항목 확인</figcaption></figure>
+</div></details>
+<details open id="systems-04" class="fold"><summary>04 · 제작 및 기능 건물</summary><div class="fold-body">
+<p><strong>건물을 기능 해금 단위로 활용한 성장 구조</strong></p>
+<p>기능별 전용 UI를 처음부터 전부 제공하기보다, 영지 내 필요한 건물을 확보하고 건물과 상호작용하여 기능에 접근하는 방식.</p>
+<h3>생산 계통</h3>
+<ul><li><strong>대장간</strong> — 현재 도구 단계 확인 → 필요 재료 확보 → 업그레이드 → 상위 생산 효율 획득.</li><li><strong>작업대</strong> — 제작 목록 해금 → 목재·광물 소비 → 가구·시설 제작 → 꾸미기 모드 배치.</li><li><strong>요리솥</strong> — 재배 작물 확보 → 요리 선택 → 제작 → 생활 능력 강화 또는 판매.</li></ul>
+<h3>캐릭터 계통</h3>
+<ul><li><strong>영지민 저택</strong> — 저택 건설 → 보유 아바타 선택 → 영지민 초대 → 거주 캐릭터 감상 및 상호작용.</li><li><strong>도우미 숙소</strong> — 숙소 건설 → 도우미 영입 → 작업 배정 → 생산 자원 누적.</li></ul>
+<h3>제작 가능 상태 및 UX</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">상태</th><th scope="col">이용자가 확인할 정보</th></tr></thead><tbody><tr><td>미해금</td><td>기능·제작법을 사용할 수 없는 상태</td></tr>
+<tr><td>재료 부족</td><td>요구 재료와 현재 보유량</td></tr>
+<tr><td>제작 가능</td><td>재료 조건 충족 및 제작 대상 선택</td></tr>
+<tr><td>제작 완료</td><td>산출물 획득 및 배치·사용</td></tr></tbody></table></div>
+<p>제작과 요리 목록에서 필요한 정보가 바로 보이지 않아 상세 선택을 반복하는 문제에 대해 목록 단계에서 정보 확인이 가능하도록 개선 기획. 제작 가능 여부와 재료 부족 상태가 직관적으로 구분되는 UI 방향 설계.</p>
+<figure class="figure"><a class="figure-image" href="../../media/estate-craft.jpg"><img src="../../media/estate-craft.jpg" alt="제작 가능 시설과 필요한 재료를 확인" loading="lazy" decoding="async"></a><figcaption>제작 가능 시설과 필요한 재료를 확인</figcaption></figure>
+</div></details>
+<details open id="systems-05" class="fold"><summary>05 · 요리 및 생활 버프</summary><div class="fold-body">
+<p><strong>농사의 결과물을 다른 생산 활동에 재투자하는 소비 구조</strong></p>
+<p>작물을 단순 판매용 아이템으로 제공하지 않고, 요리 가공을 통해 작업 효율과 획득량에 영향을 주는 소비형 아이템으로 연결.</p>
+<h3>요리 효과 및 선택</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">요리</th><th scope="col">주요 효과</th><th scope="col">사용 전략</th></tr></thead><tbody><tr><td>호르몬 잡채</td><td>벌목 추가 획득량 증가</td><td>목재가 필요한 건설·제작 준비</td></tr>
+<tr><td>누드 샐러드</td><td>채광 기술·추가 획득량 증가</td><td>도구 강화를 위한 광물 확보</td></tr>
+<tr><td>러스트 타르트</td><td>농사 기술·추가 획득량 증가</td><td>작물 재배 및 후속 요리 생산</td></tr>
+<tr><td>리비도 수프</td><td>벌목·채광·농사 추가 획득량 증가</td><td>여러 활동을 연속으로 진행할 때 사용</td></tr></tbody></table></div>
+<h3>버프의 역할 구분</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>작업 기술</strong></p>
+<p>활동 효율 중심의 성장 체감. 반복 작업에 소요되는 부담을 줄이는 선택.<br /></p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>추가 획득량</strong></p>
+<p>동일 작업에서 확보할 수 있는 자원량 증가. 특정 자원이 대량으로 필요한 상황에 대응.</p>
+</div></div>
+</div>
+</div>
+<h3>요리 UI 개선 기획</h3>
+<p>초기 목록에서 이미지 위주로 음식을 확인하던 방식은 이름·효과·요구 작물을 알기 위해 개별 선택을 반복해야 하는 문제 발생.</p>
+<ul><li>요리 이름 및 효과를 목록에서 비교할 수 있는 정보 구조.</li><li>필요한 작물 종류를 확인하고 파종 계획으로 이어지는 탐색 동선.</li><li>제작 가능·재료 부족·미해금 상태를 유지하면서 필요한 요리를 쉽게 식별하는 방향.</li></ul>
+<p><a href="https://browndust2-db.souseha.com/ko/territory/dishes" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">요리별 효과 및 재료</a></p>
+<figure class="figure"><a class="figure-image" href="../../media/estate-cooking.jpg"><img src="../../media/estate-cooking.jpg" alt="사용 중인 요리 효과를 메뉴에서 확인" loading="lazy" decoding="async"></a><figcaption>사용 중인 요리 효과를 메뉴에서 확인</figcaption></figure>
+</div></details>
+<details open id="systems-06" class="fold"><summary>06 · 로컬 마일리지 및 경제 순환</summary><div class="fold-body">
+<p><strong>생활 활동 안에서 공급과 소비가 반복되는 전용 경제 설계</strong></p>
+<p>전투 성장 재화를 중심으로 보상을 지급하는 대신, 생활형 활동으로 확보한 자원과 마일리지를 다시 영지의 성장·생산·꾸미기에 사용할 수 있도록 별도의 경제 흐름 구성.</p>
+<h3>주요 재화 이동</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">수급 경로</th><th scope="col">중간 선택</th><th scope="col">소비 목적</th></tr></thead><tbody><tr><td>목재·광물</td><td>직접 사용 또는 판매</td><td>도구 강화·건설·제작</td></tr>
+<tr><td>작물</td><td>판매 또는 요리 가공</td><td>버프·마일리지 수급</td></tr>
+<tr><td>퀘스트 보상</td><td>마일리지 확보</td><td>공간 확장·도우미 영입</td></tr>
+<tr><td>자동 생산</td><td>자원 회수</td><td>후속 성장 및 편의성 개선</td></tr></tbody></table></div>
+<h3>플레이 단계별 경제 목표</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>초반</strong></p>
+<p>직접 생산 → 기본 도구 및 시설 확보<br /></p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>중반</strong></p>
+<p>상위 재료 확보 → 생산 효율과 공간 확장</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>후반</strong></p>
+<p>도우미 고용 → 반복 수급 자동화 및 꾸미기</p>
+</div></div>
+</div>
+</div>
+<p>현재 확보한 자원을 판매하여 즉시 마일리지를 얻는 선택과 직접 성장에 재투자하여 이후 생산 효율을 높이는 선택을 함께 제공. 공간 확장과 도우미 고용을 장기 소비 목표로 연결.</p>
+</div></details>
+<details open id="systems-07" class="fold"><summary>07 · 도우미 고용·스탯·자동 생산</summary><div class="fold-body">
+<p><strong>자동화의 효율과 3D 캐릭터 수집 경험을 결합한 시스템</strong></p>
+<p>초기에는 직접 생활 활동을 진행하며 성장하고, 이후 숙소를 건설해 도우미가 반복 생산을 대신할 수 있도록 구성. 자동화된 기능도 영지 내에서 실제 업무 모션으로 표현하여 성장의 결과를 시각적으로 전달.</p>
+<h3>도우미 고용 규칙</h3>
+<ol><li>도우미 숙소 확보.</li><li>영입 후보의 외형과 작업 능력 비교.</li><li>원하는 후보 선택 또는 마일리지 소비로 후보 갱신.</li><li>영입 후 적합한 작업 배치.</li><li>누적 자원 회수 및 후속 성장에 재투자.</li></ol>
+<p><strong>캐릭터 구성</strong>　고블린·오크·고양이·토끼·다람쥐·양·개 수인 및 유리마루 등 8종 유형. 종족에 따른 능력 성향과 무작위 외형·능력의 조합으로 고용 후보마다 차별점 제공.</p>
+<h3>작업별 능력 단위</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">스탯</th><th scope="col">효율 단위</th><th scope="col">고려할 배치</th></tr></thead><tbody><tr><td>벌목 효율</td><td>일정 시간 동안 벌목 작업 횟수</td><td>목재 확보가 필요한 시설 성장</td></tr>
+<tr><td>채광 효율</td><td>일정 시간 동안 채광 작업 횟수</td><td>광물 중심 도구 강화</td></tr>
+<tr><td>농업 기술</td><td>1회 재배 가능한 작물량</td><td>요리·작물 생산 집중</td></tr></tbody></table></div>
+<p>동일한 효율 지표로 모든 작업을 처리하지 않고, 시간당 반복되는 채집과 작물 단위로 처리되는 농사의 차이를 반영한 스탯 구성.</p>
+<h3>생산 및 회수</h3>
+<div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
+<p>도우미 배치 → 할당 업무 자동 수행 → 자원 누적 → 영지 또는 경영 관리에서 회수</p>
+</div></div>
+<p>도우미별 생산분은 최대 24시간까지 누적되며, 자원이 하나라도 쌓이면 회수할 수 있다. 필요한 자원과 업무 적성에 따라 배치를 바꿀 수 있게 했다. 직접 플레이는 성장 경험으로 유지하고 반복 수급은 자동화 기능으로 분담.</p>
+<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2-june-17th-utc-routine-maintenance-and-update-edited/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">도우미 고용·자동 생산 업데이트</a></p>
+<figure class="figure"><a class="figure-image" href="../../media/estate-helpers.jpg"><img src="../../media/estate-helpers.jpg" alt="고용한 도우미와 작업 가능 장소를 관리" loading="lazy" decoding="async"></a><figcaption>고용한 도우미와 작업 가능 장소를 관리</figcaption></figure>
+<figure class="figure"><a class="figure-image" href="../../media/estate-assign.jpg"><img src="../../media/estate-assign.jpg" alt="도우미 계약 해지 전에 해당 도우미와 주의사항 확인" loading="lazy" decoding="async"></a><figcaption>도우미 계약 해지 전에 해당 도우미와 주의사항 확인</figcaption></figure>
+</div></details>
+<details open id="systems-08" class="fold"><summary>08 · 영지민 및 NPC 상호작용</summary><div class="fold-body">
+<p><strong>보유 아바타의 감상 가치를 생활 공간으로 확장</strong></p>
+<p>영지민 저택을 건설하고 보유한 아바타를 초대하는 시스템. 저택 1채당 아바타 1명 초대. 생산 업무를 수행하는 도우미와 거주 및 감상 중심의 영지민을 구분.</p>
+<h3>행동 설계</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">행동 유형</th><th scope="col">진입 계기</th><th scope="col">의도</th></tr></thead><tbody><tr><td>자율 행동</td><td>이용자의 별도 요청이 없는 상태</td><td>배회·시설 이용 등 생활감 연출</td></tr>
+<tr><td>이용자 요청</td><td>원하는 캐릭터와 위치를 선택</td><td>직접 공간 및 캐릭터 구성</td></tr>
+<tr><td>이벤트 행동</td><td>특정 상황의 연출</td><td>일상적인 반복 동작에 변화 제공</td></tr></tbody></table></div>
+<p>NPC가 단순히 정해진 모션을 반복하는 문제를 줄이기 위해 위 세 가지 행동 성격을 분리하는 후속 설계. 자동 행동 중인 NPC는 조건에 맞으면 이벤트 행동으로 전환한다. 유저가 위치를 고정하거나 직접 상호작용하는 NPC는 이벤트에서 제외하도록 설계했다.</p>
+<h3>상호작용 UX 기획</h3>
+<ul><li>NPC를 선택하고 원하는 위치 또는 이용 가능한 오브젝트로 옮길 수 있는 조작 동선.</li><li>이동 가능한 위치와 상호작용 가능한 위치를 구분하여 드롭 대상 인지 지원.</li><li>이용자의 직접 배치와 자동 행동 간 전환을 일관되게 관리하는 방향.</li></ul>
+<p>영지민의 움직임 자체를 꾸미기의 일부로 활용하고, 배치된 시설이 캐릭터와 함께 살아 움직이는 공간으로 느껴지도록 설계.</p>
+</div></details>
+<details open id="systems-09" class="fold"><summary>09 · 꾸미기 및 설치물 설계</summary><div class="fold-body">
+<p><strong>100종 이상 오브젝트의 기능·외형·배치 조작을 연결</strong></p>
+<h3>오브젝트 제작 분류</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">분류</th><th scope="col">대표 유형</th><th scope="col">설계 관점</th></tr></thead><tbody><tr><td>기능 건물</td><td>대장간·작업대·숙소</td><td>기능 해금과 상호작용</td></tr>
+<tr><td>채집 시설</td><td>벌목장·채석장·밭</td><td>생산 대상 및 월드 배치</td></tr>
+<tr><td>일반 설치물</td><td>가구·조경</td><td>공간 테마 및 캐릭터 생활감</td></tr>
+<tr><td>바닥재</td><td>길·타일</td><td>영역 분리와 동선 표현</td></tr></tbody></table></div>
+<p>기능 건물뿐만 아니라 바닥재 및 일반 장식물이 동일한 편집 흐름에서 사용되도록 제작 요구 사항 조율.</p>
+<h3>편집 조작 흐름</h3>
+<p>설치물 선택 → 배치 위치 조정 → 필요에 따른 이동·회전 → 공간 내 구성</p>
+<p>이미 설치한 오브젝트를 조정하는 작업을 신규 구매·제작과 구분. 영지의 확장과 지형 변경 이후에도 이전에 만든 공간을 새로운 컨셉으로 수정할 수 있도록 설계.</p>
+<h3>후속 편집 UX 개선 기획</h3>
+<ul><li>설치물이 여러 개 배치된 영역은 다중 선택 모드에서 드래그해 한 번에 선택.</li><li>바닥재와 다른 설치물이 겹치는 공간에서 원하는 대상을 쉽게 선택하도록 편집 대상 구분.</li><li>지형 변경으로 배치가 초기화되어도 건물별 완공 수량을 유지하는 <a href="#case-studies-03">재건설 정책</a> 설계.</li></ul>
+<p><a href="https://gall.dcinside.com/mgallery/board/view/?id=browndust2&amp;no=258534" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">이용자 실제 영지 꾸미기 사례</a></p>
+<figure class="figure"><a class="figure-image" href="../../media/estate-placement.jpg"><img src="../../media/estate-placement.jpg" alt="영역을 드래그해 여러 설치물을 한 번에 선택" loading="lazy" decoding="async"></a><figcaption>영역을 드래그해 여러 설치물을 한 번에 선택</figcaption></figure>
+</div></details>
+<details open id="systems-10" class="fold"><summary>10 · 데이터 구조 및 확장성</summary><div class="fold-body">
+<p><strong>콘텐츠 종류 추가와 이용자 성장 상태를 분리하는 시스템 간 관계 설계</strong></p>
+<h3>기능별 정의 정보</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">정의 대상</th><th scope="col">주요 관계</th><th scope="col">사용 기능</th></tr></thead><tbody><tr><td>생산 대상</td><td>획득 자원 · 생산 조건</td><td>벌목·채광·농사</td></tr>
+<tr><td>장비</td><td>강화 단계 · 필요 자원 · 효율</td><td>대장간·채집</td></tr>
+<tr><td>제작법</td><td>요구 재료 · 산출 아이템 · 해금</td><td>요리·제작</td></tr>
+<tr><td>설치물</td><td>기능 · 외형 · 배치</td><td>건설·꾸미기</td></tr>
+<tr><td>NPC</td><td>캐릭터 유형 · 능력 · 행동</td><td>고용·거주·생산</td></tr></tbody></table></div>
+<h3>이용자 상태의 연결</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>성장 및 경제</strong></p>
+<p>보유 자원, 장비 성장, 생활 숙련도, 마일리지</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>월드 및 생산</strong></p>
+<p>영지 확장, 시설 배치, 영지민 초대, 도우미 업무 및 누적 자원</p>
+</div></div>
+</div>
+</div>
+<p>기능에 대한 정의와 이용자별 변화 상태를 구분하여 신규 아이템·설치물·NPC 유형이 늘어나는 상황에서도 기존 성장 정보 및 시설과 자연스럽게 연결되도록 설계.</p>
+<h3>확장 시 고려하는 관계</h3>
+<ul><li>신규 도구 추가 → 상위 재료 수급처 및 제작 해금 관계 연결.</li><li>신규 작물 추가 → 요리 재료 및 버프 효과, 판매 가치 연결.</li><li>신규 설치물 추가 → 제작·구매 경로와 월드 배치·상호작용 연결.</li><li>신규 도우미 유형 추가 → 생활 활동별 능력과 고용 후보 구성 연결.</li></ul>
+<p>각 세부 콘텐츠를 별도 기능으로 개발하지 않고 생활형 활동의 공통 생산·소비·배치 구조로 확장하는 기반 마련.</p>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="collaboration"><h2 id="collaboration"><span class="section-icon" aria-hidden="true">🤝</span>제작 협업 및 라이브 운영</h2>
+<details open id="collaboration-01" class="fold"><summary>01 · 3D 월드 제작 및 직군별 협업</summary><div class="fold-body">
+<p><strong>맵 3D</strong>　100종 이상의 오브젝트 제작에 필요한 시설·장식 구성 협의</p>
+<p><strong>UI/UX</strong>　꾸미기 모드, 인벤토리, 제작, 요리, 도우미 관리 화면 및 조작 흐름 설계</p>
+<p><strong>클라이언트·서버</strong>　자원 수급·제작·시설 배치·NPC 행동 및 성장 상태 처리 규칙 정리</p>
+<p><strong>캐릭터·연출</strong>　영지민과 도우미의 캐릭터 표현, 생산 활동 및 오브젝트 상호작용 방향 협의</p>
+</div></details>
+<details open id="collaboration-02" class="fold"><summary>02 · 단계적 출시 및 후속 확장</summary><div class="fold-body">
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">시기</th><th scope="col">범위</th></tr></thead><tbody><tr><td>2026.06.04</td><td>영지 기반, 벌목·채광·농사, 제작·건설 및 영지민</td></tr>
+<tr><td>2026.06.18</td><td>도우미 고용·작업 배치 및 자원 자동 누적</td></tr>
+<tr><td>2026.08 후속 업데이트</td><td>영지민·도우미의 축하·춤·위치 고정 추가</td></tr>
+<tr><td>후속 개선 설계</td><td>꾸미기·재건설 및 요리 정보 개선</td></tr></tbody></table></div>
+<p><a href="https://game.naver.com/lounge/Browndust2/board/detail/7742882" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">공식 출시 안내</a></p>
+<p><strong>이용자 활용 사례</strong></p>
+<p>이용자가 거주 공간과 시설을 테마별로 구성하고 공유하는 창작 활동 확인.</p>
+<p><a href="https://gall.dcinside.com/mgallery/board/view/?id=browndust2&amp;no=258534" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">실제 영지 꾸미기 공유 글</a></p>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="related"><h2 id="related"><span class="section-icon" aria-hidden="true">🔗</span>관련 작업</h2>
+<p><a href="../../projects/estate-raid/index.html">영지 토벌</a> · 실시간 액션 및 성장 시스템</p>
+<p><a href="../../projects/fishing/index.html">낚시</a> · 생활형 성장 및 수집 콘텐츠</p>
+<p><a href="../../projects/aquarium/index.html">수족관</a> · 수집물 감상 및 취향 표현</p>
+</section>
+</article>
+    </div>
+  </main>
+  <dialog id="image-viewer" class="image-viewer" aria-label="이미지 확대">
+    <button class="image-viewer-close" type="button" aria-label="이미지 닫기" autofocus>×</button>
+    <figure>
+      <img alt="">
+      <figcaption hidden></figcaption>
+    </figure>
+  </dialog>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span></div></footer>
+<nav class="page-jump" aria-label="페이지 상하단 이동">
+  <a href="#page-start" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></a>
+  <a href="#page-end" aria-label="맨 아래로" title="맨 아래로"><span aria-hidden="true">↓</span></a>
+</nav>
+</body></html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="반복되는 운영 데이터 입력을 줄이고, 검증용 도구를 직접 제작해 기획과 QA 과정의 효율을 높이는 실무 개선">
+  <title>개발 효율화 | 황승호</title>
+  <script>
+    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
+    function readPortfolioTheme() {
+      try {
+        const value = localStorage.getItem('portfolio-theme');
+        if (value === 'light' || value === 'dark') return value;
+      } catch {}
+      return 'system';
+    }
+    function applyPortfolioTheme(preference) {
+      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
+    }
+    applyPortfolioTheme(readPortfolioTheme());
+  </script>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body id="page-start">
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="masthead masthead-detail">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="../../index.html">황승호<span aria-hidden="true">.</span></a>
+    <div class="masthead-actions">
+      <nav class="main-nav" aria-label="주 메뉴"><a href="../../index.html#profile">프로필</a><a href="../../index.html#projects">작업</a><a href="../../index.html#contact">연락처</a></nav>
+      <details class="project-switch">
+    <summary>작업 이동</summary>
+    <nav class="project-switch-links" aria-label="작업 이동">
+      <a href="../../index.html#projects">전체 작업 목록</a>
+      <a href="../../projects/fishing/index.html">낚시</a><a href="../../projects/aquarium/index.html">수족관</a><a href="../../projects/estate/index.html">영지</a><a href="../../projects/estate-raid/index.html">영지 토벌</a><a href="../../projects/prestige-skin/index.html">프레스티지 스킨</a><a href="../../projects/pandora-escape/index.html">판도라 이스케이프</a><a href="../../projects/paid-bm/index.html">유료 BM 시스템 설계</a><a href="../../projects/live-service/index.html">라이브 서비스 및 개선</a><a href="../../projects/production-tools/index.html" aria-current="page">개발 효율화</a><a href="../../projects/deus-ex-machina/index.html">데우스 엑스 마키나</a><a href="../../projects/slime-transformation/index.html">슬라임의 변신은 무죄</a>
+    </nav>
+  </details>
+      <details class="theme-switch" hidden>
+        <summary aria-label="테마 설정" title="테마 설정"><span aria-hidden="true">◐</span></summary>
+        <div class="theme-options"><fieldset>
+          <legend>테마 설정</legend>
+          <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
+          <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
+          <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+        </fieldset></div>
+      </details>
+    </div>
+  </div>
+</header>
+<span id="external-link-note" hidden>새 탭에서 열림</span>
+<main id="main" class="detail-page">
+    <div class="wrap"><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
+    <header class="wrap detail-hero">
+      <div class="detail-copy" data-layout-block="title-card">
+        <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span></div>
+        <h1 id="project-heading">개발 효율화</h1>
+        <p class="detail-intro">반복되는 운영 데이터 입력을 줄이고, 검증용 도구를 직접 제작해 기획과 QA 과정의 효율을 높이는 실무 개선</p>
+        
+      </div>
+      <dl class="detail-facts" data-layout-block="facts-card">
+        <div class="detail-role">
+          <dt>담당 역할</dt>
+          <dd><strong>실무 기획</strong><span class="detail-role-scope">시스템 기획 · 데이터 개선</span></dd>
+        </div>
+        <div><dt>협업</dt><dd>클라이언트 · 서버 · QA</dd></div><div><dt>업무</dt><dd>반복 세팅 개선 · 검증 도구 제작</dd></div>
+      </dl>
+    </header>
+    <div class="wrap article-layout">
+      <aside class="article-sidebar" aria-label="작업 탐색">
+        <nav class="toc" data-layout-block="toc-card" aria-label="페이지 목차">
+          <h2 class="toc-project-title">개발 효율화</h2>
+          <ol><li><a href="#improvement-areas">주요 개선 영역</a></li><li><a href="#case-studies">실무 개선 사례</a></li><li><a href="#related">관련 작업</a></li></ol>
+        </nav>
+      </aside>
+      <article aria-label="개발 효율화 설계 상세" class="article-body"><section class="article-section" aria-labelledby="improvement-areas"><h2 id="improvement-areas"><span class="section-icon" aria-hidden="true">🎯</span>주요 개선 영역</h2>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>데이터 자동화</strong></p>
+<p>반복 입력을 기준 데이터 참조로 전환</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>검증 도구</strong></p>
+<p>픽업 확률 검토와 영지 토벌 성장 페이스 검산</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>운영 구조</strong></p>
+<p>반복 세팅과 일정 관리 방식 개선</p>
+</div></div>
+</div>
+</div>
+</section>
+<section class="article-section" aria-labelledby="case-studies"><h2 id="case-studies"><span class="section-icon" aria-hidden="true">📌</span>실무 개선 사례</h2>
+<details open id="case-studies-01" class="fold"><summary>01 · Excel 기준값 참조로 반복 데이터 입력 줄이기</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>업데이트 세팅 때 같은 대상의 정보를 여러 셀로 옮겨야 했다. 대상마다 기준표를 찾아 값을 다시 적으면, 잘못된 행을 복사하거나 같은 값을 서로 다르게 입력할 수 있었다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>작업표에서는 세팅할 대상의 식별값을 지정하고, 반복 사용하는 값은 VLOOKUP으로 기준표에서 가져오게 했다. 개별로 결정하는 입력값과 기준표를 참조하는 값을 분리해, 값이 필요한 셀마다 직접 찾아 적는 작업을 줄였다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>적용 결과</strong></p>
+<p>이 방식으로 실제 운영 데이터를 세팅했다. 대상 선택과 참조 결과를 기준표와 대조하는 데 검수 시간을 쓸 수 있었고, 작업표마다 값을 새로 입력할 필요가 줄었다.</p>
+</div></div>
+<h3>작업 방식 비교</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>기존</strong></p>
+<p>대상별 정보 탐색 → 개별 셀 입력 → 대조</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>개선</strong></p>
+<p>기준 대상 지정 → 필요한 값 참조 → 결과 검수</p>
+</div></div>
+</div>
+</div>
+<h3>참조 기반 세팅 구조</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">단계</th><th scope="col">역할</th></tr></thead><tbody><tr><td>입력</td><td>세팅이 필요한 대상의 식별 기준 지정</td></tr>
+<tr><td>참조</td><td>기준 데이터에서 해당 대상에 대응하는 정보 조회</td></tr>
+<tr><td>출력</td><td>반복 입력할 값을 수식으로 표시</td></tr>
+<tr><td>확인</td><td>참조 결과와 세팅 대상의 일치 여부 검수</td></tr></tbody></table></div>
+<figure class="figure"><a class="figure-image" href="../../media/tools-excel-reference.jpg"><img src="../../media/tools-excel-reference.jpg" alt="기준값 참조로 반복 입력을 줄이는 방식 · 가상 데이터로 재구성" loading="lazy" decoding="async"></a><figcaption>기준값 참조로 반복 입력을 줄이는 방식 · 가상 데이터로 재구성</figcaption></figure>
+</div></details>
+<details open id="case-studies-02" class="fold"><summary>02 · 자체 검증 도구 제작 — 픽업 확률 및 영지 토벌</summary><div class="fold-body">
+<p><strong>상품 확률과 성장 페이스를 검토하기 위한 별도 도구 제작</strong></p>
+<h3>A. 가챠 풀 및 픽업 확률 계산기</h3>
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>가챠 상품마다 등장 대상과 확률 구성이 달라질 때, 상품별 확률을 확인하고 세팅 내용을 검토하는 반복 작업 발생.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>가챠 풀의 등장 대상과 확률을 검토하는 계산기를 직접 만들었다. 상품 구성이 바뀌면 세팅 후보를 계산기에 넣고 결과를 비교해, 실제 운영에 입력할 구성이 의도한 대상과 확률에 맞는지 검토할 수 있게 했다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>제작 결과</strong></p>
+<p>가챠 풀과 픽업 확률을 검수하는 데 활용할 계산기를 마련했다. 상품 구성과 확률을 검토하는 단계에서 수동 계산과 비교할 수 있는 기준을 제공했다.</p>
+</div></div>
+<h3>B. 영지 토벌 전투·경제 밸런스 시뮬레이터</h3>
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>판당 소요 시간이 바뀌면 같은 플레이 시간에 돌 수 있는 판수와 성장에 필요한 일수가 함께 달라진다. 목표 시점에 도달하기 위해 어느 구간에서 반복 파밍이 길어지는지 확인할 필요가 있었다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>AI를 활용해 웹 시뮬레이터를 만들었다. 판당 시간과 목표 일수를 바꿔 예상 판수를 검산하고, 성장 구간별로 성유물 확보 확률과 강화 재화의 수급·소모를 함께 볼 수 있도록 구성했다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>제작 및 활용 결과</strong></p>
+<p>QA와 밸런스 검토에 도구를 활용했다. 같은 스테이지를 오래 반복해야 하는 구간을 확인한 뒤 완주 목표를 앞당겼고, 판마다 얻는 보상과 강화 기회를 함께 검토했다.</p>
+</div></div>
+<h3>검토한 질문</h3>
+<ul><li>첫 고등급 성유물을 얻는 시점과 세 부위를 다 갖추는 시점은 얼마나 다른가?</li><li>한 판의 길이가 바뀌면 다음 스테이지에 진입할 때까지 몇 판을 더 돌아야 하는가?</li><li>성유물과 스킬을 함께 강화할 때 어느 구간에서 재화가 부족해지는가?</li></ul>
+<h3>기여 범위</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">구분</th><th scope="col">담당 범위</th></tr></thead><tbody><tr><td>기획</td><td>영지 토벌의 초기 아이디어, 전투 외 시스템 및 경제 밸런스 설계</td></tr>
+<tr><td>도구 제작</td><td>AI를 활용한 웹 전투 시뮬레이터 제작</td></tr>
+<tr><td>검증 협업</td><td>QA 담당자와 전투 밸런스 검토</td></tr>
+<tr><td>전투 시스템</td><td>세부 전투 설계는 담당 전투 기획자에게 이관</td></tr></tbody></table></div>
+<p>한 판의 시간과 완주 일수 조정은 <a href="../../projects/estate-raid/index.html#case-studies-03">영지 토벌의 밸런스 사례</a>에서 확인할 수 있다.</p>
+<p><a href="https://game.naver.com/lounge/BrownDust2/board/detail/8531528" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">영지 토벌 출시 안내</a></p>
+<figure class="figure"><a class="figure-image" href="../../media/tools-raid-simulation.jpg"><img src="../../media/tools-raid-simulation.jpg" alt="영지 토벌 전투 시뮬레이터의 검토 흐름 · 가상 조건과 결과로 재구성" loading="lazy" decoding="async"></a><figcaption>영지 토벌 전투 시뮬레이터의 검토 흐름 · 가상 조건과 결과로 재구성</figcaption></figure>
+</div></details>
+<details open id="case-studies-03" class="fold"><summary>03 · 픽업 문구는 재사용하고 컷씬 공개 일정은 분리</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>픽업 배너는 코스튬·전용장비 이름과 기간만 바뀌어도 텍스트 등록과 번역 요청을 반복했다. 반면 운영 일정에서는 컷씬 공개와 시즌 보너스 코스튬 노출이 한 설정에 묶여, 컷씬 공개를 늦추면 보너스 대상까지 목록에서 빠질 수 있었다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>배너 문장은 공통으로 두고 코스튬·장비 이름과 종료 시각을 기존 상품 정보에서 가져오도록 했다. 컷씬 공개는 시즌 보너스 대상과 별개로 설정해, 예정된 공개 전까지는 컷씬을 숨기면서 코스튬은 보너스 목록에 남기는 개선안을 설계했다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>설계 결과 및 기대 효과</strong></p>
+<p>수정할 때마다 텍스트와 번역 요청이 생기는 픽업 배너, 패키지 구성품 목록을 우선 검토 대상으로 잡았다. 서로 다른 운영 판단이 필요한 컷씬과 시즌 보너스는 별도로 제어하는 것으로 설계안을 정리했다.</p>
+</div></div>
+<h3>주요 자동화 설계</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">대상</th><th scope="col">개선 방향</th></tr></thead><tbody><tr><td>픽업 문구</td><td>공통 문구 재사용 및 상품명·기간 정보 참조</td></tr>
+<tr><td>확률 표기</td><td>확률 정보의 반복 세팅 개선</td></tr>
+<tr><td>패키지 구성품</td><td>상품 정보에 기반한 목록 표시 자동화</td></tr>
+<tr><td>패키지 등록</td><td>관련 상품의 일괄 등록 방식 검토</td></tr></tbody></table></div>
+<h3>자동화 대상 선정</h3>
+<p>시즌 명칭은 자동으로 채워도 연결할 콘텐츠 팩을 매번 따로 설정해야 했다. 실제 작업 단계가 거의 줄지 않아, 데이터가 이미 갖춰져 있고 등록·번역 요청까지 줄일 수 있는 항목을 먼저 다뤘다.</p>
+<h3>반복 문구의 세팅 구조</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">구분</th><th scope="col">역할</th></tr></thead><tbody><tr><td>고정 문구</td><td>공통 안내 문장의 재사용</td></tr>
+<tr><td>가변 정보</td><td>상품명·기간 등 상품별 변경 정보</td></tr>
+<tr><td>표시</td><td>고정 문구와 변경 정보를 결합</td></tr></tbody></table></div>
+<p>기존 상품 정보에서 참조할 수 있는 내용은 별도 문구로 중복 입력하지 않도록 설계. 상품 구성 변경 시 반복적인 번역 요청과 표시 오류 가능성을 줄이고, 기준 정보의 관리 지점을 명확하게 하는 방향.</p>
+<h3>공개 일정의 독립성</h3>
+<p>기존 코스튬에 새 컷씬이 다음 주에 추가되더라도, 이번 주 시즌 이벤트의 보너스 대상에는 그 코스튬을 포함할 수 있어야 한다. 컷씬 일정은 컷씬에만 적용하고, 공개 전 홈·프로필 배경에는 일러스트를 표시하는 방향으로 별도 제어를 정의했다.</p>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="related"><h2 id="related"><span class="section-icon" aria-hidden="true">🔗</span>관련 작업</h2>
+<p><a href="../../projects/estate-raid/index.html">영지 토벌</a> · 실시간 액션 및 성장 시스템</p>
+<p><a href="../../projects/live-service/index.html">라이브 서비스 및 개선</a> · 라이브 업데이트 및 데이터 세팅</p>
+<p><a href="../../projects/paid-bm/index.html">유료 BM 시스템 설계</a> · 가챠 및 상품 기반 기획</p>
+</section>
+</article>
+    </div>
+  </main>
+  <dialog id="image-viewer" class="image-viewer" aria-label="이미지 확대">
+    <button class="image-viewer-close" type="button" aria-label="이미지 닫기" autofocus>×</button>
+    <figure>
+      <img alt="">
+      <figcaption hidden></figcaption>
+    </figure>
+  </dialog>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span></div></footer>
+<nav class="page-jump" aria-label="페이지 상하단 이동">
+  <a href="#page-start" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></a>
+  <a href="#page-end" aria-label="맨 아래로" title="맨 아래로"><span aria-hidden="true">↓</span></a>
+</nav>
+</body></html>

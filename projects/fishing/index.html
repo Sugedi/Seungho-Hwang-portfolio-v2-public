@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="낚시 자체의 재미를 중심으로, 성장·탐색·수집이 이어지는 생활형 콘텐츠 설계">
+  <title>낚시 | 황승호</title>
+  <script>
+    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
+    function readPortfolioTheme() {
+      try {
+        const value = localStorage.getItem('portfolio-theme');
+        if (value === 'light' || value === 'dark') return value;
+      } catch {}
+      return 'system';
+    }
+    function applyPortfolioTheme(preference) {
+      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
+    }
+    applyPortfolioTheme(readPortfolioTheme());
+  </script>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body id="page-start">
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="masthead masthead-detail">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="../../index.html">황승호<span aria-hidden="true">.</span></a>
+    <div class="masthead-actions">
+      <nav class="main-nav" aria-label="주 메뉴"><a href="../../index.html#profile">프로필</a><a href="../../index.html#projects">작업</a><a href="../../index.html#contact">연락처</a></nav>
+      <details class="project-switch">
+    <summary>작업 이동</summary>
+    <nav class="project-switch-links" aria-label="작업 이동">
+      <a href="../../index.html#projects">전체 작업 목록</a>
+      <a href="../../projects/fishing/index.html" aria-current="page">낚시</a><a href="../../projects/aquarium/index.html">수족관</a><a href="../../projects/estate/index.html">영지</a><a href="../../projects/estate-raid/index.html">영지 토벌</a><a href="../../projects/prestige-skin/index.html">프레스티지 스킨</a><a href="../../projects/pandora-escape/index.html">판도라 이스케이프</a><a href="../../projects/paid-bm/index.html">유료 BM 시스템 설계</a><a href="../../projects/live-service/index.html">라이브 서비스 및 개선</a><a href="../../projects/production-tools/index.html">개발 효율화</a><a href="../../projects/deus-ex-machina/index.html">데우스 엑스 마키나</a><a href="../../projects/slime-transformation/index.html">슬라임의 변신은 무죄</a>
+    </nav>
+  </details>
+      <details class="theme-switch" hidden>
+        <summary aria-label="테마 설정" title="테마 설정"><span aria-hidden="true">◐</span></summary>
+        <div class="theme-options"><fieldset>
+          <legend>테마 설정</legend>
+          <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
+          <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
+          <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+        </fieldset></div>
+      </details>
+    </div>
+  </div>
+</header>
+<span id="external-link-note" hidden>새 탭에서 열림</span>
+<main id="main" class="detail-page">
+    <div class="wrap"><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
+    <header class="wrap detail-hero">
+      <div class="detail-copy" data-layout-block="title-card">
+        <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span></div>
+        <h1 id="project-heading">낚시</h1>
+        <p class="detail-intro">낚시 자체의 재미를 중심으로, 성장·탐색·수집이 이어지는 생활형 콘텐츠 설계</p>
+        <a class="video-link" href="https://youtu.be/Mbl-wl_x4Cs?t=499" aria-label="낚시 · 인게임 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> 인게임 영상</a>
+      </div>
+      <dl class="detail-facts" data-layout-block="facts-card">
+        <div class="detail-role">
+          <dt>담당 역할</dt>
+          <dd><strong>단독 기획 총괄</strong></dd>
+        </div>
+        <div><dt>출시</dt><dd>2.5주년 업데이트</dd></div><div><dt>협업</dt><dd>클라이언트 · 서버 · UI · 원화 · 3D</dd></div>
+      </dl>
+    </header>
+    <div class="wrap article-layout">
+      <aside class="article-sidebar" aria-label="작업 탐색">
+        <nav class="toc" data-layout-block="toc-card" aria-label="페이지 목차">
+          <h2 class="toc-project-title">낚시</h2>
+          <ol><li><a href="#goals">기획 목표</a></li><li><a href="#flow">주요 설계 특징</a></li><li><a href="#scale">출시 후 성과</a></li><li><a href="#case-studies">대표 실무 설계 사례</a></li><li><a href="#systems">세부 시스템</a></li><li><a href="#collaboration">제작 협업 및 라이브 운영</a></li><li><a href="#related">관련 작업</a></li></ol>
+        </nav>
+      </aside>
+      <article aria-label="낚시 설계 상세" class="article-body"><section class="article-section project-overview" aria-labelledby="goals"><h2 id="goals"><span class="section-icon" aria-hidden="true">🎯</span>기획 목표</h2>
+<div class="overview-copy">
+<p class="overview-lead">3D 광장이 문을 열면서, 전투나 스토리를 진행하지 않는 날에도 들를 이유를 만들고 싶었다.</p>
+<p>낚시를 생활형 콘텐츠의 첫 축으로 잡았다. 가볍게 접속한 유저는 손맛과 분위기를 즐기고, 수집을 좋아하는 유저는 도감·크기 기록·장비 조합을 오래 파고들 수 있도록 목표를 나눴다. 같은 바다에서 함께 낚시하고 성장한 선박을 보여줄 수 있는 소셜 플레이도 후속 확장 방향으로 삼았다.</p>
+</div>
+</section>
+<section class="article-section project-overview" aria-labelledby="flow"><h2 id="flow"><span class="section-icon" aria-hidden="true">🧩</span>주요 설계 특징</h2>
+<div class="overview-copy">
+<div class="overview-item">
+<h3>물고기가 달라지면 공략도 달라진다</h3>
+<p>어종별 스킬로 타격 구간과 조작 타이밍을 바꿨다. 약점 구간이 사라지는 어종에는 한 번의 큰 타격보다 일반 구간을 안정적으로 맞히는 장비가 유리하다. 유저가 목표 어종과 조작 숙련도에 따라 낚싯대를 다시 고르게 했다.</p>
+</div>
+<div class="overview-item">
+<h3>도감을 채운 뒤에도 잡고 싶은 물고기가 남는다</h3>
+<p>어종마다 서식지·출현 시간·희귀도에 차이를 두어 먼저 어디로 갈지 고민하게 했다. 첫 어획은 도감에 기록하고, 그다음에는 최대·최소 크기 갱신이나 마음에 드는 개체의 수족관 전시를 목표로 삼을 수 있게 했다.</p>
+</div>
+<div class="overview-item">
+<h3>평소 수급과 직접 도전을 나눴다</h3>
+<p>자동 낚시와 통발로 익숙한 어종의 반복 수급 부담을 낮췄다. 전설 어종 공략은 직접 조작에 남겼고, 선박 업그레이드는 입질 등 기능 변화와 외형 성장을 함께 보여주도록 설계했다.</p>
+</div>
+</div>
+</section>
+<section class="article-section project-overview" aria-labelledby="scale"><h2 id="scale"><span class="section-icon" aria-hidden="true">📊</span>출시 후 성과</h2>
+<div class="overview-copy">
+<p class="overview-highlight"><strong>5개 지역 · 71종 어종</strong><span>2026년 2월 아틀란티스 개방 기준 누적</span></p>
+<div class="overview-item">
+<h3>혼자 즐기는 낚시에서 함께 출항하는 낚시로 확장</h3>
+<p>2.5주년에는 수동 낚시·도감·수족관을 출시했다. 2026년 1월에는 함께 낚시하기와 4번째 낚시터(신규 어종 14종), 2월에는 5번째 낚시터 아틀란티스(신규 어종 15종)를 추가했다. 아틀란티스 개방 기준 누적 규모는 5개 지역·71종 어종이다.</p>
+</div>
+<div class="overview-item">
+<h3>유저가 직접 수집 정보를 정리해 공유</h3>
+<p>유저 작성 도감과 플레이 후기에서 어종 수집과 공략이 자발적인 공유 주제로 이어진 사례를 확인했다.</p>
+</div>
+<p class="overview-sources">
+<a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2january-28th-utc-routine-maintenance-and-update-2/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">1월 업데이트 안내</a>
+<a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2february-11th-utc-routine-maintenance-and-update/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2월 아틀란티스 업데이트 안내</a>
+<a href="https://gall.dcinside.com/mgallery/board/view/?id=browndust2&amp;no=187878" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">유저 작성 낚시 도감</a>
+</p>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-ready.jpg"><img src="../../media/fishing-ready.jpg" alt="낚시 준비 화면" loading="lazy" decoding="async"></a><figcaption>낚시 준비 화면</figcaption></figure>
+</div>
+</section>
+<section class="article-section" aria-labelledby="case-studies"><h2 id="case-studies"><span class="section-icon" aria-hidden="true">📌</span>대표 실무 설계 사례</h2>
+<details open id="case-studies-01" class="fold"><summary>01 · 광장 출시 시점의 낚시 개발 우선순위 결정</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>첫 출시 일정에 어종별 스킬과 멀티플레이를 모두 담기 어려웠다. 운영진은 새로 열리는 멀티플레이 광장에서 유저가 함께 즐길 콘텐츠를 제공하기 위해 공동 낚시를 우선하자는 입장이었다.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">대안</th><th scope="col">기대 효과</th><th scope="col">제약</th></tr></thead><tbody><tr><td>어종 스킬 우선</td><td>어종별 대응과 장비 선택에 따른 공략 차이 확보</td><td>광장 출시 시점에는 공동 낚시 제공 연기</td></tr>
+<tr><td>멀티플레이 우선</td><td>광장 출시과 동시에 함께 출항할 콘텐츠 제공</td><td>스킬을 후속으로 붙이면 이미 출시한 어종의 난도가 달라짐</td></tr></tbody></table></div>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>광장에는 자체적으로 머물 이유가 필요하고, 공동 낚시가 지속되려면 기본 낚시부터 다시 도전할 이유가 있어야 한다고 봤다. 그래서 어종별 스킬의 우선 개발을 제안했다. 기본 타격은 일반·약점 히트존을 맞추는 패턴이 반복되고 스탯의 영향이 컸다. 스킬을 처음부터 적용하면 어종에 따라 대응법과 장비 선택이 달라지고, 고등급 어종의 외형과 판매 가치에 걸맞은 공략 난도를 줄 수 있었다. 출시 후 익숙해진 어종의 난도가 바뀌는 부담도 줄일 수 있다고 봤다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>적용 결과</strong></p>
+<p>2.5주년에 어종별 스킬을 포함한 낚시를 먼저 출시했다. 2026년 1월 후속 업데이트에서 함께 낚시하기를 추가해 공동 출항 경험을 열었다.</p>
+<p><a href="https://game.naver.com/lounge/BROWNDUST2/board/detail/7168546" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">후속 업데이트 공식 개발자 노트</a></p>
+</div></div>
+</div></details>
+<details open id="case-studies-02" class="fold"><summary>02 · 권장 레벨 안내 및 중복 팝업 개선 설계</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>신규 낚시 지역이 추가되면서 성장 수준에 맞지 않는 지역을 선택할 가능성 발생. 특히 멀티플레이는 다른 참가자에게도 영향을 줄 수 있어 잘못된 진입을 사전에 안내할 필요. 기존 지역 이동 확인 팝업과 신규 안내가 중복되는 문제도 고려.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>지역 선택 화면에 권장 레벨을 노출하고, 현재 레벨이 권장치보다 낮을 때 진행 방식에 따라 안내 강도를 다르게 설계했다.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="권장 레벨 안내 조건"><table><thead><tr><th scope="col">진입 상황</th><th scope="col">기획한 안내</th></tr></thead><tbody>
+<tr><td>싱글 출항</td><td>지역 정보에 권장 레벨 표시. 권장 레벨 확인 팝업은 표시하지 않음.</td></tr>
+<tr><td>멀티 출항·참가, 권장 레벨 미만</td><td>함께 진행하는 상황을 고려해 권장 레벨 확인 팝업 표시.</td></tr>
+<tr><td>멀티 출항 중 지역 이동 확인과 겹침</td><td>권장 레벨 팝업을 먼저 표시하고, 이어서 지역 이동을 확인.</td></tr>
+</tbody></table></div>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>설계 결과 및 기대 효과</strong></p>
+<p>싱글에서는 화면 정보만으로 판단할 수 있게 하고, 멀티에서는 다른 참가자와 출항하기 전에 한 번 더 확인하도록 진입 정책을 정리해 개발 요청했다.</p>
+</div></div>
+</div></details>
+<details open id="case-studies-03" class="fold"><summary>03 · 신규 낚시 지역 확장에 따른 성장·경제 밸런스 설계</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>신규 어종을 조정하는 과정에서 기본 스펙으로 예상한 난이도가 스킬 조합의 영향을 충분히 반영하지 못하는 경우가 있었다. 장비를 준비할 수 있는 시점도 미션·통발·직접 어획에서 얻는 재화를 합산해야 판단할 수 있었다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<ul><li>어종의 기본 스펙과 스킬 조합을 함께 살펴 공략 난도가 어떻게 달라지는지 검토했다.</li><li>미션·통발·직접 어획에서 얻는 재화 총량과 낚싯대 구매 비용을 비교해 다음 장비를 준비할 수 있는 시점을 산정했다.</li><li>장비를 준비하는 시점과 새 어종에 도전하는 시점의 관계를 보면서 어종 스펙·스킬, 재화 수급, 장비 비용을 함께 검토하고 밸런스 값을 반복 조정했다.</li></ul>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>설계 결과 및 기대 효과</strong></p>
+<p>신규 지역의 어획 난도와 장비 구매 흐름을 함께 검토해 성장 밸런스를 설정했다. 해당 확장은 2026년 1~2월에 걸쳐 신규 지역 2곳과 어종 29종으로 출시됐다.</p>
+<p><a href="https://game.naver.com/lounge/BROWNDUST2/board/detail/7168546" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">후속 업데이트 공식 개발자 노트</a></p>
+</div></div>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="systems"><h2 id="systems"><span class="section-icon" aria-hidden="true">⚙️</span>세부 시스템</h2>
+<details open id="systems-01" class="fold"><summary>01 · 핵심 낚시 메커니즘</summary><div class="fold-body">
+<p><strong>타이밍 조작과 어종 특성으로 어획 결과를 직접 결정하는 구조</strong></p>
+<p>한 번의 입력으로 어획 결과가 결정되는 방식에서 벗어나, 캐스팅과 어종별 미니게임을 통해 직접 플레이하는 재미 제공.</p>
+<h3>어획 진행 흐름</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">단계</th><th scope="col">주요 동작</th><th scope="col">설계 역할</th></tr></thead><tbody><tr><td>준비</td><td>낚시 지역과 장비 선택</td><td>목표 어종에 맞는 전략</td></tr>
+<tr><td>캐스팅</td><td>게이지 타이밍에 맞춰 낚싯대를 던짐</td><td>캐스팅 결과에 따라 어획물의 크기별 확률 변화</td></tr>
+<tr><td>입질·챔질</td><td>입질 신호에 맞춰 챔질</td><td>어획 도전 진입</td></tr>
+<tr><td>어획 도전</td><td>제한 시간 안에 히트존을 타격해 물고기까지 남은 거리를 줄임</td><td>타격 타이밍과 어종별 스킬에 대응</td></tr>
+<tr><td>어획 결과</td><td>어획물과 경험치 획득. 새 어종은 도감에 등록</td><td>성장 보상, 도감 수집, 크기 기록 확인</td></tr></tbody></table></div>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-cast.jpg"><img src="../../media/fishing-cast.jpg" alt="캐스팅 · 게이지 결과에 따라 어획물의 크기별 확률 변화" loading="lazy" decoding="async"></a><figcaption>캐스팅 · 게이지 결과에 따라 어획물의 크기별 확률 변화</figcaption></figure>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-hook.jpg"><img src="../../media/fishing-hook.jpg" alt="입질·챔질 · 입질 신호에 맞춰 챔질" loading="lazy" decoding="async"></a><figcaption>입질·챔질 · 입질 신호에 맞춰 챔질</figcaption></figure>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-gauge.jpg"><img src="../../media/fishing-gauge.jpg" alt="어획 도전 · 물고기까지 남은 거리와 타격 구간 확인" loading="lazy" decoding="async"></a><figcaption>어획 도전 · 물고기까지 남은 거리와 타격 구간 확인</figcaption></figure>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-result.jpg"><img src="../../media/fishing-result.jpg" alt="어획 결과 · 어종과 크기, 신규 도감 등록 및 기록 갱신 여부 표시" loading="lazy" decoding="async"></a><figcaption>어획 결과 · 어종과 크기, 신규 도감 등록 및 기록 갱신 여부 표시</figcaption></figure>
+<h3>타격 판정과 어획 전략</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>일반 히트</strong></p>
+<p>파란색 히트존을 타격하면 공격력만큼 어획 거리 감소.<br />안정적으로 거리를 줄이는 선택.</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>약점 히트</strong></p>
+<p>노란색 히트존을 타격하면 공격력의 2배만큼 어획 거리 감소.<br />더 정밀한 타이밍을 요구하지만 한 번의 타격으로 더 큰 효과.</p>
+</div></div>
+</div>
+</div>
+<p>제한 시간 안에 물고기까지 남은 거리를 줄이는 방식. 스테미너는 도전 시간을 늘리고, 힘은 타격 한 번에 줄이는 거리를 늘림. 히트존 관련 스탯은 타격 가능 구간을 넓혀 조작 부담을 줄임. 같은 어종을 공략할 때도 장비에 따라 시간, 타격 효율, 조작 안정성 중 어디에 중점을 둘지 선택 가능.</p>
+<h3>어종별 스킬</h3>
+<p>어종별 특수 스킬을 통해 동일한 타이밍 조작에 서로 다른 대응 방식을 부여. 성장 스탯과 조작 숙련도에 따라 어종별 공략 방식이 달라지도록 설계.</p>
+<div class="skill-video-frames">
+<figure class="figure">
+<a class="figure-image" href="../../media/fishing-gust-active.jpg"><img src="../../media/fishing-gust-active.jpg" width="600" height="164" alt="돌풍이 발동해 바늘에 붉은 테두리와 회오리가 나타난 모습" loading="lazy" decoding="async"></a>
+<figcaption>돌풍 · 바늘의 이동 속도 증가</figcaption>
+</figure>
+<figure class="figure">
+<a class="figure-image" href="../../media/fishing-bite-active.jpg"><img src="../../media/fishing-bite-active.jpg" width="612" height="148" alt="깨물기가 발동해 게이지 위 이빨 아이콘에 숫자가 표시된 모습" loading="lazy" decoding="async"></a>
+<figcaption>깨물기 · 이빨 아이콘과 남은 시간 표시</figcaption>
+</figure>
+<figure class="figure">
+<a class="figure-image" href="../../media/fishing-normal-zone-block-active.jpg"><img src="../../media/fishing-normal-zone-block-active.jpg" width="592" height="168" alt="일반 히트존이 회색 빗금으로 가려지고 노란 약점 히트존이 남은 모습" loading="lazy" decoding="async"></a>
+<figcaption>일반 히트존 봉쇄 · 약점 히트존만 타격 가능</figcaption>
+</figure>
+<figure class="figure">
+<a class="figure-image" href="../../media/fishing-freeze-active.jpg"><img src="../../media/fishing-freeze-active.jpg" width="602" height="178" alt="빙결이 발동해 게이지에 푸른 테두리와 얼음 아이콘이 나타난 모습" loading="lazy" decoding="async"></a>
+<figcaption>빙결 · 게이지에 푸른 테두리와 얼음 표시</figcaption>
+</figure>
+</div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">대표 스킬</th><th scope="col">동작</th><th scope="col">설계 의도</th></tr></thead><tbody><tr><td>약점 히트존 소멸</td><td>약점 구간이 사라지고 일반 히트로 대응</td><td>약점 공격의 높은 효율에 의존하는 플레이의 선택 제한</td></tr>
+<tr><td>일반 히트존 봉쇄</td><td>일반 구간을 일시적으로 차단하여 약점 히트 유도</td><td>넓은 일반 구간에 의존하는 플레이의 난이도 상승, 정밀 타격 요구</td></tr>
+<tr><td>바늘 가속</td><td>기존 바늘 이동 속도를 높임</td><td>일정한 조작 리듬에 변화 부여, 타이밍 적응 요구</td></tr>
+<tr><td>분신 바늘</td><td>복수의 바늘이 나타나 실제 바늘 식별 필요</td><td>단순 반복 입력에 시각적 판별 요소 추가</td></tr></tbody></table></div>
+<figure class="figure video-figure"><video controls playsinline preload="none" poster="../../media/fishing-gust-poster.jpg" width="600" height="164" aria-label="낚시 스킬 돌풍 실전 영상"><source src="../../media/fishing-gust-public.webm" type="video/webm"><a href="../../media/fishing-gust-public.webm">낚시 스킬 돌풍 영상</a></video><figcaption>돌풍 · 약 3초에 돌풍이 나타나면서 바늘 이동이 빨라지고, 타격 타이밍을 다시 맞춰야 하는 구간</figcaption></figure>
+<h3>고등급 어종 · 스킬 조합</h3>
+<p>고등급 어종에는 여러 스킬을 조합해 공략 난도를 높였다. 영상에서는 게이지에 조개 방패가 나타나고 타격 구간 봉쇄와 바늘 빙결이 겹친다. 플레이어는 현재 타격할 수 있는 구간을 확인하면서 바늘 상태에 맞춰 입력 타이밍을 다시 잡아야 한다.</p>
+<figure class="figure video-figure skill-combo-video">
+<video controls playsinline preload="none" poster="../../media/fishing-skill-combo-poster.jpg" width="608" height="152" aria-label="고등급 어종의 조개 방패, 빙결, 히트존 봉쇄 조합 영상">
+<source src="../../media/fishing-skill-combo.webm" type="video/webm">
+<a href="../../media/fishing-skill-combo.webm">고등급 어종의 스킬 조합 영상 열기</a>
+</video>
+<figcaption>조개 방패 · 빙결 · 히트존 봉쇄가 겹치는 장면 (약 11~12초)</figcaption>
+</figure>
+<h3>스킬 대응 설계</h3>
+<p>약점 구간을 없애거나 일반 구간을 제한하는 스킬은 스탯과 조작 숙련의 상성을 형성. 바늘 속도 및 시각적 변화는 단순 스탯 상승만으로 해소되지 않는 타이밍 대응 요구. 전설·희귀 어종의 획득을 단순 등장 확률뿐 아니라 실제 어획 성공 경험으로 연결.</p>
+<p><a href="https://game.naver.com/lounge/Browndust2/board/detail/7069248" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">공식 낚시 시스템 안내</a> · <a href="https://forum.gamer.com.tw/C.php?bsn=76207&amp;snA=8280" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">이용자 공략 및 스킬 화면</a></p>
+</div></details>
+<details open id="systems-02" class="fold"><summary>02 · 지역·시간·어종 설계</summary><div class="fold-body">
+<p><strong>목표 어종에 따라 탐색 지역·시간·성장 조건을 선택하는 수집 구조</strong></p>
+<h3>지역별 어종 구성</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">요소</th><th scope="col">설계 역할</th></tr></thead><tbody><tr><td>낚시 지역</td><td>지역마다 다른 어종과 입장 목표</td></tr>
+<tr><td>시간대</td><td>낮·밤 및 공통 출현 어종 구분</td></tr>
+<tr><td>등급</td><td>일반·희귀·전설로 목표 난이도 분화</td></tr>
+<tr><td>크기</td><td>동일 어종의 최소·최대 기록 도전</td></tr>
+<tr><td>어종 스킬</td><td>지역 성장에 따른 조작 대응 다양화</td></tr></tbody></table></div>
+<p>지역마다 동일한 수집 방식이 반복되지 않도록 출현 어종과 난이도, 어획 경험치 및 장비 성장의 관계 구성. 인어·수인 등 판타지 어종을 전설 수집 대상으로 활용하여 수족관 감상 가치와 연결.</p>
+<h3>목표에 따른 탐색</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>도감 완성</strong></p>
+<p>지역·시간대별 미수집 어종 확인 후 해당 낚시터 선택</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>기록 갱신</strong></p>
+<p>이미 수집한 어종의 더 큰 개체를 목표로 반복 도전</p>
+</div></div>
+</div>
+</div>
+<p>낚시터 진입 시의 권장 레벨 안내는 <a href="#case-studies-02">권장 레벨 안내 및 중복 팝업 개선 설계</a>에서 확인할 수 있다.</p>
+<p><a href="https://game.naver.com/lounge/BrownDust2/board/detail/7062664" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">공식 2.5주년 개발자 노트</a></p>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-map.jpg"><img src="../../media/fishing-map.jpg" alt="지역을 선택하면 해당 지역의 출현 어종 표시" loading="lazy" decoding="async"></a><figcaption>지역을 선택하면 해당 지역의 출현 어종 표시</figcaption></figure>
+</div></details>
+<details open id="systems-03" class="fold"><summary>03 · 캐릭터 성장·낚싯대·밸런스</summary><div class="fold-body">
+<p><strong>타격 효율·조작 안정성·수집 기회 사이의 장비 선택 구조</strong></p>
+<p>낚싯대 15종과 핵심 스탯 6종으로 타격 효율과 안정성, 목표 어종의 등장 기회를 다르게 구성했다.</p>
+<h3>약점이 사라지는 어종을 만나면 낚싯대를 다시 고른다</h3>
+<p>평소에는 강철 송곳 계열로 힘과 약점 히트존에 투자해 한 번의 약점 타격으로 거리를 크게 줄일 수 있다. 약점 히트존이 사라지는 어종에서는 이 이점이 줄어든다. 이때 호흡 조절 계열로 바꾸면 넓은 일반 히트존과 추가 시간으로 타격 기회를 확보할 수 있다. 반대로 일반 히트존을 봉쇄하는 어종에서는 약점 타격을 살리는 장비의 가치가 커진다.</p>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-rods.jpg"><img src="../../media/fishing-rods.jpg" alt="낚싯대와 낚시 스탯 화면" loading="lazy" decoding="async"></a><figcaption>낚싯대와 낚시 스탯 화면</figcaption></figure>
+<h3>낚시 스탯 — 6종</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">스탯</th><th scope="col">기능</th><th scope="col">설계 의도</th></tr></thead><tbody><tr><td>스테미너</td><td>어획 시 제한 시간 증가</td><td>반복 타격 기회와 실수 허용 범위 확대</td></tr>
+<tr><td>힘</td><td>타격당 줄어드는 어획 거리 증가</td><td>적은 타격으로 어획 성공을 노리는 공격적 플레이</td></tr>
+<tr><td>일반 히트존</td><td>일반 타격 가능 구간 확대</td><td>정밀 조작 부담 완화 및 안정적 어획</td></tr>
+<tr><td>약점 히트존</td><td>약점 타격 가능 구간 확대</td><td>높은 타격 효율을 활용한 숙련형 플레이</td></tr>
+<tr><td>대형 운</td><td>큰 크기의 어종 등장 기회 증가</td><td>어종 수집 이후 개체 크기 기록 갱신</td></tr>
+<tr><td>희귀 운</td><td>희귀·전설 어종 등장 기회 증가</td><td>미수집 어종 도전 및 도감 완성</td></tr></tbody></table></div>
+<h3>낚싯대 라인업 — 15종</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">계열</th><th scope="col">장비 성장 경로</th><th scope="col">장비 선택 목적</th></tr></thead><tbody><tr><td>기본</td><td>낡은 낚싯대</td><td>시스템 입문</td></tr>
+<tr><td>안정형</td><td>호흡 조절 → 각성 → 무아</td><td>스테미너 및 일반 히트존 강화 · 안정적 반복 타격</td></tr>
+<tr><td>공격형</td><td>강철 송곳 → 파고드는 창 → 흑요석 쐐기</td><td>힘과 약점 히트존을 활용한 높은 타격 효율</td></tr>
+<tr><td>균형형</td><td>올라운더 → 하이퍼포먼스 → 시그니처</td><td>여러 스탯의 균형을 통한 폭넓은 대응</td></tr>
+<tr><td>대형 어종 특화</td><td>자이언트 캐스터 → 타이탄 트롤러</td><td>대형 개체 등장 기회 확보 및 기록 도전</td></tr>
+<tr><td>희귀 어종 특화</td><td>행운목 낚싯대 → 운명의 실</td><td>희귀·전설 어종 탐색 및 도감 완성</td></tr>
+<tr><td>최종 성장</td><td>더 마스터피스</td><td>조작·타격·수집 성능을 겸비한 장기 성장 목표</td></tr></tbody></table></div>
+<h3>다른 스킬과 수집 목표에 따른 장비 선택</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">어종의 저항 효과</th><th scope="col">장비 선택 관점</th></tr></thead><tbody><tr><td>약점 히트존 소멸</td><td>일반 히트존과 시간 확보에 투자해 타격 기회 확보</td></tr>
+<tr><td>일반 히트존 봉쇄</td><td>안정형 장비의 일반 타격 이점 제한. 약점 히트 숙련 필요</td></tr>
+<tr><td>바늘 가속·분신</td><td>넓은 히트존 또는 충분한 타격 기회로 조작 부담 대응</td></tr>
+<tr><td>희귀·대형 어종 탐색</td><td>어획 성공을 위한 능력과 목표 어종의 등장 기회 사이 선택</td></tr></tbody></table></div>
+<h3>성장 단계</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>초반</strong></p>
+<p>낚시 조작 학습 및 일반 어종 수집</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>중반</strong></p>
+<p>특화 낚싯대 선택 및 지역 확장</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>장기</strong></p>
+<p>희귀·대형 기록 도전, 최종 장비 성장</p>
+</div></div>
+</div>
+</div>
+<p>스탯별 역할을 분리해 조작 능력과 수집 목적에서 서로 다른 장비의 가치를 제공. 특정 어종의 스킬 대응이 필요한 상황에서는 단순 상위 장비뿐 아니라 공략에 적합한 특화 장비 선택 가능.</p>
+<p><a href="https://browndust2meta.com/items/category/rod/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">낚싯대 목록</a> · <a href="https://forum.gamer.com.tw/C.php?bsn=76207&amp;snA=8280" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">낚싯대 및 스탯 공략</a></p>
+</div></details>
+<details open id="systems-04" class="fold"><summary>04 · 선박 성장·자동 낚시·통발</summary><div class="fold-body">
+<p><strong>직접 수집 이후 반복 보상 수급을 자동화하는 성장 설계</strong></p>
+<h3>세 가지 어획 방식</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">구분</th><th scope="col">어획 대상 및 해금</th><th scope="col">역할</th></tr></thead><tbody><tr><td>수동 낚시</td><td>신규 어종 도전</td><td>탐색·조작·성장</td></tr>
+<tr><td>자동 낚시</td><td>지역 내 어종 수집 조건 충족</td><td>기존 수집 어종 반복 어획</td></tr>
+<tr><td>통발</td><td>선박 성장 이후 이용</td><td>비접속 상태의 자원 누적</td></tr></tbody></table></div>
+<p>자동 낚시와 통발은 수집한 어종에 기반한 반복 수급에 활용하며, 전설 어종 획득은 직접 도전의 영역으로 유지하는 최초 출시 정책.</p>
+<h3>선박 성장과 보상</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>선박 업그레이드</strong></p>
+<p>상위 선박의 능력과 통발·탑승 기능 확장</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>통발 수급</strong></p>
+<p>수집 기록을 기반으로 반복 어획물을 누적하고 회수</p>
+</div></div>
+</div>
+</div>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-ship.jpg"><img src="../../media/fishing-ship.jpg" alt="선박 관리의 업그레이드 탭에서 탑승 인원·통발 시간·탑승 효과 확인" loading="lazy" decoding="async"></a><figcaption>선박 관리의 업그레이드 탭에서 탑승 인원·통발 시간·탑승 효과 확인</figcaption></figure>
+<p>직접 탐색을 통해 일반 어종을 확보한 후 매일 통발을 회수하는 방식으로 상점 보상에 접근. 공식 개발자 노트에서 일반 어종 수집 이후 통발 회수만으로 월 판매 상품 구매가 가능하도록 설계한 방향 설명.</p>
+<h3>출시 후 성장 정책 개선</h3>
+<p>최초 출시 당시 통발에서는 낚시 경험치를 획득하지 않는 정책. 2026년 8월 업데이트에서 통발 회수 및 경영 관리 회수에 낚시 경험치 지급 추가.</p>
+<p>직접 플레이의 신규 어종 수집 가치와 자동화의 장기 성장 편의성을 함께 유지하는 운영 방향.</p>
+<p><a href="https://game.naver.com/lounge/BrownDust2/board/detail/7062664" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">최초 개발자 노트</a> · <a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2-august-12-utc-routine-maintenance-and-update-edited/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">8월 개선 공지</a></p>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-auto.jpg"><img src="../../media/fishing-auto.jpg" alt="자동 낚시 종료 후 획득 결과" loading="lazy" decoding="async"></a><figcaption>자동 낚시 종료 후 획득 결과</figcaption></figure>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-trap.jpg"><img src="../../media/fishing-trap.jpg" alt="통발 회수 시 누적 어획물 확인" loading="lazy" decoding="async"></a><figcaption>통발 회수 시 누적 어획물 확인</figcaption></figure>
+</div></details>
+<details open id="systems-05" class="fold"><summary>05 · 보상·재화·상점</summary><div class="fold-body">
+<p><strong>수집형 플레이와 반복 보상형 플레이의 목표 분리</strong></p>
+<h3>보상 흐름</h3>
+<div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
+<p>어획 → 도감 등록 및 경험치 획득 → 보유 또는 판매 → 행운의 은화 → 장비 성장 및 상점 상품 구매</p>
+</div></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">목표</th><th scope="col">관련 보상·선택</th></tr></thead><tbody><tr><td>성장</td><td>경험치, 낚싯대·선박 업그레이드</td></tr>
+<tr><td>수집</td><td>미획득 어종 등록, 크기 기록</td></tr>
+<tr><td>반복 수급</td><td>판매 재화 및 월간 상품</td></tr>
+<tr><td>감상</td><td>수족관 전시, 선호 개체 소장</td></tr></tbody></table></div>
+<h3>반복 보상과 도전의 분리</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>일반 어종</strong></p>
+<p>수집 이후 자동·통발 수급을 활용한 정기 보상</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>희귀·전설 어종</strong></p>
+<p>도감 완성과 직접 공략을 통한 선택적 도전</p>
+</div></div>
+</div>
+</div>
+<p>희귀한 어종을 모두 확보해야 필수 보상을 얻는 구조를 지양. 일반 어종을 수집한 이용자도 반복 보상에 접근할 수 있도록 설계.</p>
+<h3>상점 접근성 개선</h3>
+<p>부둣가 상점에서 장비 구매와 물고기 판매를 진행하는 기본 흐름에 더해 콘텐츠 상점에서 낚시 상점에 접근하는 편의 개선 작업 참여. 상점 전체는 공동 작업 범위로 구분.</p>
+</div></details>
+<details open id="systems-06" class="fold"><summary>06 · 데이터 구조 및 확장성</summary><div class="fold-body">
+<p><strong>새로운 어종과 지역을 기존 성장·보상·수집 체계에 연결하는 관계 설계</strong></p>
+<h3>콘텐츠 정의 관계</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">정보 유형</th><th scope="col">주요 항목</th><th scope="col">연결 기능</th></tr></thead><tbody><tr><td>어종</td><td>등급·크기·서식지·시간대·특수 행동</td><td>어획, 도감, 수족관</td></tr>
+<tr><td>장비</td><td>낚싯대의 능력, 선박 성장 및 능력</td><td>타격, 등장 확률, 자동화</td></tr>
+<tr><td>지역</td><td>입장 조건·출현 어종·권장 성장</td><td>출항 및 지역 확장</td></tr>
+<tr><td>보상</td><td>어획 경험치, 판매 가치</td><td>성장·상점 경제</td></tr></tbody></table></div>
+<h3>플레이어 진행 상태</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>성장 상태</strong></p>
+<p>낚시 레벨·보유 장비·선박 성장·지역 접근</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>수집 상태</strong></p>
+<p>도감 등록·어획물 개체·최소 및 최대 기록</p>
+</div></div>
+</div>
+</div>
+<p>동일 어종의 설정 정보와 이용자가 획득한 개체 및 기록을 구분. 신규 어종 추가 시 기존의 수집 기록과 반복 어획 조건에 자연스럽게 연결되는 구조.</p>
+<h3>신규 지역 확장 흐름</h3>
+<ol><li>지역별 출현 어종과 시간대 및 등급 구성.</li><li>어획 난이도와 특수 스킬의 대응 관계 설정.</li><li>장비 구매 시점, 성장 및 판매 보상의 연계 검토.</li><li>도감 및 수족관 표시, 반복 수급 조건과 연결.</li></ol>
+<p>지역 확장에 따라 난이도·성장 보상·수급량이 함께 달라지므로 단일 어종 수치가 아닌 전체 성장·경제 흐름을 검토하는 설계.</p>
+<h3>신규 어종 한 종 추가 시 연결 범위</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">연결 영역</th><th scope="col">확인할 설계 항목</th></tr></thead><tbody><tr><td>출현</td><td>지역·시간대 및 목표 어종의 등장 조건</td></tr>
+<tr><td>어획</td><td>해당 어종의 특수 행동 및 낚싯대 성장과의 관계</td></tr>
+<tr><td>성장</td><td>어획 보상과 판매 가치</td></tr>
+<tr><td>수집</td><td>어종 정보, 최초 수집 및 크기 기록</td></tr>
+<tr><td>감상</td><td>수족관 외형 및 유영 표현</td></tr>
+<tr><td>반복 수급</td><td>수집 조건과 자동화 기능의 관계</td></tr></tbody></table></div>
+<p>새 어종의 개별 보상만 변경하는 것이 아니라 플레이 목표, 성장 단계, 수집 경험과 반복 수급을 함께 검토하도록 연결 관계를 정의.</p>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-codex.jpg"><img src="../../media/fishing-codex.jpg" alt="어종별로 수집 상태와 개체 기록을 확인하는 도감" loading="lazy" decoding="async"></a><figcaption>어종별로 수집 상태와 개체 기록을 확인하는 도감</figcaption></figure>
+</div></details>
+<details open id="systems-07" class="fold"><summary>07 · 멀티플레이·선박 활용</summary><div class="fold-body">
+<p><strong>개별 낚시 성장에 공동 출항과 선박 활용을 더하는 확장 구조</strong></p>
+<h3>참가 및 출항</h3>
+<div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
+<p>부둣가 → 방 생성 또는 참여 → 선박 탑승 → 낚시 지역 출항 → 개별 어획 및 공동 탑승 효과</p>
+</div></div>
+<p>선박을 공동 플레이의 매개로 활용하고 각 이용자의 낚시 장비와 목표 어종에 맞춰 낚시 진행.</p>
+<h3>선박 능력과 탑승 인원</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">선박 능력</th><th scope="col">역할</th></tr></thead><tbody><tr><td>탑승 가능 인원</td><td>함께 출항할 수 있는 이용자 수</td></tr>
+<tr><td>물고기 유인 속도</td><td>어획 대기 부담과 연결</td></tr>
+<tr><td>대형 물고기 운</td><td>크기 기록 도전 지원</td></tr>
+<tr><td>희귀 물고기 운</td><td>고등급 어종 탐색 지원</td></tr></tbody></table></div>
+<p>탑승 인원 변화에 따른 선박 능력을 함께 고려하도록 선박 정보의 표현 범위 기획. 같은 배에 탑승한 이용자 간 떡밥 효과 공유로 공동 출항의 이점 제공.</p>
+<h3>멀티플레이 UX</h3>
+<ul><li>선박 관리와 출항 동선을 연결하여 방 생성·참여 전 선박 능력 확인.</li><li>권장 레벨 안내를 통해 참가자의 성장 수준과 지역 선택 간 관계 고려.</li><li>기존 광장 아바타의 모션·채팅 등 소셜 경험을 낚시 플레이에 연결하는 방향.</li></ul>
+<p><a href="https://game.naver.com/lounge/BROWNDUST2/board/detail/7168546" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">후속 업데이트 개발자 노트</a></p>
+<figure class="figure"><a class="figure-image" href="../../media/fishing-rooms.jpg"><img src="../../media/fishing-rooms.jpg" alt="출항 전에 방 목록과 선택한 방의 정보 확인" loading="lazy" decoding="async"></a><figcaption>출항 전에 방 목록과 선택한 방의 정보 확인</figcaption></figure>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="collaboration"><h2 id="collaboration"><span class="section-icon" aria-hidden="true">🤝</span>제작 협업 및 라이브 운영</h2>
+<details open id="collaboration-01" class="fold"><summary>01 · UI/UX · 아트 및 개발 협업</summary><div class="fold-body">
+<p><strong>UI 및 사용자 흐름</strong></p>
+<p>부둣가에서 낚시 능력, 도감 진척도, 선박 상태를 확인하고 상점·가방·도감·미션·수족관·선박 관리로 이동하는 사용자 흐름 설계.</p>
+<p><strong>아트 제작 협업</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">제작 범위</th><th scope="col">기획 협의 내용</th></tr></thead><tbody><tr><td>어종 원화</td><td>71종 규모의 물고기 제작 방향 및 외형</td></tr>
+<tr><td>3D 캐릭터</td><td>인어 등 캐릭터형 어종의 디자인</td></tr>
+<tr><td>낚시 연출</td><td>어획 경험과 결과의 시각적 전달</td></tr>
+<tr><td>UI</td><td>낚시 진행 정보, 성장·수집 정보의 표현</td></tr></tbody></table></div>
+<p>시스템·콘텐츠 기획과 제작 사양 협의를 총괄. 아트 제작물은 담당 직군과 협업.</p>
+</div></details>
+<details open id="collaboration-02" class="fold"><summary>02 · 출시 및 라이브 서비스</summary><div class="fold-body">
+<ul><li>2.5주년 — 낚시·도감·수족관 및 선박·자동 수급 관련 시스템 공개</li><li>2026년 1월 — 4번째 낚시터, 신규 어종 14종, 선박 스킨, 함께 낚시하기 추가</li><li>2026년 2월 — 5번째 낚시터 아틀란티스와 신규 어종 15종 추가</li><li>후속 개선 — 수족관 편집, 원하는 개체 추적, 판매 보호 등 수집 및 관리 경험 확장</li></ul>
+<p><strong>관련 자료</strong></p>
+<ul><li><a href="https://game.naver.com/lounge/BrownDust2/board/detail/7062664" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2.5주년 공식 개발자 노트</a></li><li><a href="https://game.naver.com/lounge/Browndust2/board/detail/7069248" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">출시 업데이트 공식 안내</a></li><li><a href="https://game.naver.com/lounge/BROWNDUST2/board/detail/7168546" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2026년 1월 공식 개발자 노트</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=browndust2&amp;no=187878" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">유저 작성 낚시 도감</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=browndust2&amp;no=179302" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">유저 플레이 후기</a></li></ul>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="related"><h2 id="related"><span class="section-icon" aria-hidden="true">🔗</span>관련 작업</h2>
+<p><a href="../../projects/aquarium/index.html">수족관</a> · 어획물의 도감 등록, 전시, 개체 관리와 감상 경험</p>
+</section>
+</article>
+    </div>
+  </main>
+  <dialog id="image-viewer" class="image-viewer" aria-label="이미지 확대">
+    <button class="image-viewer-close" type="button" aria-label="이미지 닫기" autofocus>×</button>
+    <figure>
+      <img alt="">
+      <figcaption hidden></figcaption>
+    </figure>
+  </dialog>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span></div></footer>
+<nav class="page-jump" aria-label="페이지 상하단 이동">
+  <a href="#page-start" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></a>
+  <a href="#page-end" aria-label="맨 아래로" title="맨 아래로"><span aria-hidden="true">↓</span></a>
+</nav>
+</body></html>

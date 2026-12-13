@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="기존 전투 시스템을 유지하면서 새로운 외형 상품과 리소스 적용 체계를 설계한 2주년 신규 BM 작업">
+  <title>프레스티지 스킨 | 황승호</title>
+  <script>
+    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
+    function readPortfolioTheme() {
+      try {
+        const value = localStorage.getItem('portfolio-theme');
+        if (value === 'light' || value === 'dark') return value;
+      } catch {}
+      return 'system';
+    }
+    function applyPortfolioTheme(preference) {
+      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
+    }
+    applyPortfolioTheme(readPortfolioTheme());
+  </script>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body id="page-start">
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="masthead masthead-detail">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="../../index.html">황승호<span aria-hidden="true">.</span></a>
+    <div class="masthead-actions">
+      <nav class="main-nav" aria-label="주 메뉴"><a href="../../index.html#profile">프로필</a><a href="../../index.html#projects">작업</a><a href="../../index.html#contact">연락처</a></nav>
+      <details class="project-switch">
+    <summary>작업 이동</summary>
+    <nav class="project-switch-links" aria-label="작업 이동">
+      <a href="../../index.html#projects">전체 작업 목록</a>
+      <a href="../../projects/fishing/index.html">낚시</a><a href="../../projects/aquarium/index.html">수족관</a><a href="../../projects/estate/index.html">영지</a><a href="../../projects/estate-raid/index.html">영지 토벌</a><a href="../../projects/prestige-skin/index.html" aria-current="page">프레스티지 스킨</a><a href="../../projects/pandora-escape/index.html">판도라 이스케이프</a><a href="../../projects/paid-bm/index.html">유료 BM 시스템 설계</a><a href="../../projects/live-service/index.html">라이브 서비스 및 개선</a><a href="../../projects/production-tools/index.html">개발 효율화</a><a href="../../projects/deus-ex-machina/index.html">데우스 엑스 마키나</a><a href="../../projects/slime-transformation/index.html">슬라임의 변신은 무죄</a>
+    </nav>
+  </details>
+      <details class="theme-switch" hidden>
+        <summary aria-label="테마 설정" title="테마 설정"><span aria-hidden="true">◐</span></summary>
+        <div class="theme-options"><fieldset>
+          <legend>테마 설정</legend>
+          <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
+          <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
+          <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+        </fieldset></div>
+      </details>
+    </div>
+  </div>
+</header>
+<span id="external-link-note" hidden>새 탭에서 열림</span>
+<main id="main" class="detail-page">
+    <div class="wrap"><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
+    <header class="wrap detail-hero">
+      <div class="detail-copy" data-layout-block="title-card">
+        <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span></div>
+        <h1 id="project-heading">프레스티지 스킨</h1>
+        <p class="detail-intro">기존 전투 시스템을 유지하면서 새로운 외형 상품과 리소스 적용 체계를 설계한 2주년 신규 BM 작업</p>
+        <a class="video-link" href="https://youtu.be/a5Q9kdzUmPY" aria-label="프레스티지 스킨 · PV 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> PV 영상</a>
+      </div>
+      <dl class="detail-facts" data-layout-block="facts-card">
+        <div class="detail-role">
+          <dt>담당 역할</dt>
+          <dd><strong>단독 기획 총괄</strong><span class="detail-role-scope">시스템·BM·데이터</span></dd>
+        </div>
+        <div><dt>출시</dt><dd>2025.06.19 · 2주년</dd></div><div><dt>협업</dt><dd>클라이언트 · 서버 · UI · 원화 · 캐릭터 · 이펙트</dd></div>
+      </dl>
+    </header>
+    <div class="wrap article-layout">
+      <aside class="article-sidebar" aria-label="작업 탐색">
+        <nav class="toc" data-layout-block="toc-card" aria-label="페이지 목차">
+          <h2 class="toc-project-title">프레스티지 스킨</h2>
+          <ol><li><a href="#goals">기획 목표</a></li><li><a href="#flow">주요 설계 특징</a></li><li><a href="#scale">출시 후 성과</a></li><li><a href="#case-studies">대표 실무 설계 사례</a></li><li><a href="#systems">세부 시스템</a></li><li><a href="#collaboration">제작 협업 및 라이브 운영</a></li><li><a href="#related">관련 작업</a></li></ol>
+        </nav>
+      </aside>
+      <article aria-label="프레스티지 스킨 설계 상세" class="article-body"><section class="article-section project-overview" aria-labelledby="goals"><h2 id="goals"><span class="section-icon" aria-hidden="true">🎯</span>기획 목표</h2>
+<div class="overview-copy">
+<p class="overview-lead">좋아하는 캐릭터의 새 모습을 소장하는 데만으로도 가치가 있는 상품이 필요했다.</p>
+<p>2주년의 프레스티지 스킨은 브라운더스트2의 강점인 원화와 캐릭터 연출을 더 깊게 즐기는 상품으로 기획했다. 전투 성능은 기존 코스튬에 두고, 추가 구매의 이유는 새 외형·감상·표현에서 만들도록 역할을 분리했다.</p>
+</div>
+</section>
+<section class="article-section project-overview" aria-labelledby="flow"><h2 id="flow"><span class="section-icon" aria-hidden="true">🧩</span>주요 설계 특징</h2>
+<div class="overview-copy">
+<div class="overview-item">
+<h3>획득 직후 감상하고, 장착하면 플레이 중에도 체감한다</h3>
+<p>홈에서는 전용 일러스트와 터치 반응을 감상하고, 전용 이미지는 프로필에 설정하도록 했다. 코스튬에 장착하면 전투 컷신부터 필드 대시·대기 모션까지 스킨의 외형이 이어지도록 적용 범위를 나눴다.</p>
+</div>
+<div class="overview-item">
+<h3>즐겨 쓰는 코스튬을 그대로 쓰면서 외형만 바꾼다</h3>
+<p>코스튬의 스킬과 강화는 그대로 두고, 장착 상태에 따라 적용할 외형을 따로 관리했다. 이미 쓰고 있는 코스튬을 다시 획득하거나 강화할 필요 없이 외형을 바꿀 수 있다.</p>
+</div>
+<div class="overview-item">
+<h3>플레이 화면과 판매 화면에 각기 다른 기준을 적용한다</h3>
+<p>전투·필드에서는 장착한 외형을 보여주고, 코스튬 뽑기나 상점에서는 실제 획득할 대상을 보여준다. 화면별 적용 기준을 개발팀과 맞추고 스킨 전용 대시 이펙트의 제작 방향을 협의했다.</p>
+</div>
+</div>
+</section>
+<section class="article-section project-overview" aria-labelledby="scale"><h2 id="scale"><span class="section-icon" aria-hidden="true">📊</span>출시 후 성과</h2>
+<div class="overview-copy">
+<p class="overview-highlight"><strong>2주년 첫 출시 → 후속 시즌 추가·복각</strong></p>
+<div class="overview-item">
+<h3>2주년 첫 상품에서 후속 시즌 상품으로 확장</h3>
+<p>2025년 6월 첫 상품을 출시한 뒤 후속 시즌에 캐릭터별 스킨 추가와 복각이 이어졌다. 담당 범위는 신규 외형 상품의 기획과 장착·외형 적용 시스템이었다.</p>
+</div>
+<div class="overview-item">
+<h3>공식 실적 자료에 주요 BM 활동으로 등재</h3>
+<p>네오위즈의 2025년 3분기 IR은 프레스티지 스킨을 주요 BM 활동에 포함했다. 같은 자료에서 브라운더스트2 전체가 2주년 업데이트와 후속 이벤트로 당시 역대 최고 매출을 기록했다고 발표했다.</p>
+</div>
+<p class="overview-sources">
+<a href="https://www.browndust2.com/en-us/news/view?id=7193" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">최초 출시 공식 안내</a>
+<a href="https://cdn.neowiz.com/neowiz-site/assets/ir-library/3Q25_NWZ-IR-PPT_KR-qu2ywexp.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">네오위즈 2025년 3분기 IR · 분기 사업 하이라이트</a>
+</p>
+</div>
+</section>
+<section class="article-section" aria-labelledby="case-studies"><h2 id="case-studies"><span class="section-icon" aria-hidden="true">📌</span>대표 실무 설계 사례</h2>
+<details open id="case-studies-01" class="fold"><summary>01 · 풀파티 유스티아의 전투 성능을 유지한 외형 상품 설계</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>풀파티 유스티아의 여름 콘셉트를 살려 새 모습을 보여주고 싶었다. 기존 상품 단위인 코스튬으로 추가하면 외형과 함께 별도의 전투 스킬과 성장까지 설계해야 했다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>기존 코스튬에 장착하는 별도 아이템으로 기획했다. 코스튬은 전투 스킬과 강화 상태를 관리하고, 스킨은 스탠딩 일러스트·SD 모델·전투 컷신 등 표현을 바꾸도록 역할을 나눴다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>적용 결과</strong></p>
+<p>풀파티 유스티아의 전투 성능을 유지하면서 한여름의 꿈 유스티아 프레스티지 스킨 출시. 이후 신규 프레스티지 스킨을 동일한 상품 체계로 지속 제공.</p>
+</div></div>
+<p><a href="https://www.browndust2.com/en-us/news/view?id=7193" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">최초 출시 안내</a></p>
+</div></details>
+<details open id="case-studies-02" class="fold"><summary>02 · 스킨 소유와 코스튬 장착을 분리한 상품 이용 정책</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>스킨을 먼저 얻은 유저는 대상 코스튬을 얻기 전까지 플레이에 장착할 수 없다. 홈 감상까지 같은 조건에 묶으면 스킨을 얻은 직후 쓸 수 있는 기능이 없어진다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>스킨 획득 시 홈에서 쓸 일러스트와 컷신을 추가하고, 전투·필드 외형 교체에는 대응 코스튬의 보유와 장착을 요구했다. 홈에서 고른 연출과 코스튬에 장착한 외형을 각각 설정할 수 있도록 설계했다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>적용 결과</strong></p>
+<p>스킨만 보유한 이용자에게도 홈화면 감상 제공. 동일 상품에서 캐릭터 감상과 실제 플레이 외형 교체라는 두 가지 이용 동선 확보.</p>
+</div></div>
+</div></details>
+<details open id="case-studies-03" class="fold"><summary>03 · 전투에 쓰는 외형과 판매 화면에 보여줄 외형을 구분</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>코스튬 외형은 전투와 필드 외에도 뽑기·패키지·도감·스토리에서 사용한다. 장착한 스킨을 모든 화면에 일괄 표시하면, 뽑기나 패키지 화면에서 스킨이 실제 보상인 것처럼 보일 수 있다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>전투·필드에는 장착한 스킨을 적용하고, 뽑기·패키지에는 실제 획득 대상의 외형을 표시하도록 기준을 나눴다. 장착을 해제하면 전투·필드에는 원본 코스튬을 표시한다. 클라이언트 담당과 화면별로 참조할 디자인과 리소스를 맞췄다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>적용 결과</strong></p>
+<p>기존 코스튬에 스킨을 장착하면 플레이 외형이 바뀌는 방식으로 출시했다. 전투·필드, 홈 감상, 상품 조회에 각각 적용할 기준을 후속 스킨 제작에도 쓸 수 있도록 정리했다.</p>
+</div></div>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="systems"><h2 id="systems"><span class="section-icon" aria-hidden="true">⚙️</span>세부 시스템</h2>
+<details open id="systems-01" class="fold"><summary>01 · 캐릭터·코스튬·스킨의 상품 구조</summary><div class="fold-body">
+<p><strong>전투 단위와 외형의 선택 단위를 분리하는 시스템</strong></p>
+<p>기존 코스튬의 외형을 새로운 상품으로 확장하되, 스킨 소유가 전투 능력의 추가 성장으로 이어지지 않도록 구분.</p>
+<h3>각 단위의 역할</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">구분</th><th scope="col">기능</th><th scope="col">스킨과의 관계</th></tr></thead><tbody><tr><td>캐릭터</td><td>기존 캐릭터 및 성장 대상</td><td>소속 코스튬 유지</td></tr>
+<tr><td>코스튬</td><td>전투 스킬과 기존 외형</td><td>스킨 장착 대상</td></tr>
+<tr><td>프레스티지 스킨</td><td>외형 및 전용 감상 연출</td><td>대응 코스튬의 외형 교체</td></tr></tbody></table></div>
+<h3>최초 출시 상품</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>풀파티 유스티아</strong></p>
+<p>기존 코스튬 · 전투 스킬 유지</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>한여름의 꿈 유스티아</strong></p>
+<p>신규 스킨 · 외형과 연출 교체</p>
+</div></div>
+</div>
+</div>
+<p>스킨은 독립된 전투 캐릭터를 추가하는 상품이 아닌 기존 코스튬의 비주얼 확장. 기존 성장과 스킬을 보존하며 새로운 외형의 소장 가치를 제공.</p>
+<h3>시스템 설계 포인트</h3>
+<p>하나의 코스튬에서 기존 디자인과 신규 디자인을 선택할 수 있도록 연결 구조를 설계하고, 전투 정의와 표현 리소스의 역할을 분리. 이후 스킨 추가 시에도 코스튬의 전투 성능을 독립적으로 유지하는 방향.</p>
+</div></details>
+<details open id="systems-02" class="fold"><summary>02 · 획득·장착·감상 조건</summary><div class="fold-body">
+<p><strong>스킨 소유권과 실제 코스튬 사용 조건의 분리</strong></p>
+<h3>보유 상태별 이용 가능 범위</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">보유 상태</th><th scope="col">홈 감상</th><th scope="col">코스튬 외형 교체</th></tr></thead><tbody><tr><td>코스튬만 보유</td><td>기존 코스튬 감상</td><td>기본 외형</td></tr>
+<tr><td>스킨만 보유</td><td>스킨 연출 감상 가능</td><td>불가</td></tr>
+<tr><td>코스튬·스킨 모두 보유</td><td>스킨 연출 감상 가능</td><td>가능</td></tr></tbody></table></div>
+<p>대응 코스튬을 보유하지 않아도 스킨 자체의 감상 가치를 제공. 이후 코스튬 획득 시 장착 기능을 이용할 수 있는 구조.</p>
+<h3>장착 및 해제 흐름</h3>
+<div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
+<p>대응 코스튬 선택 → 스킨 버튼 → 교체 팝업 → 기본 외형 또는 보유 스킨 선택 → 외형 적용</p>
+</div></div>
+<p>장착 여부에 따라 표현 리소스 변경. 기존 코스튬의 전투 스킬과 성능 유지.</p>
+<h3>UI 정책</h3>
+<ul><li>기존 코스튬 탭에서 동일한 대상의 스킨을 선택할 수 있도록 동선 설계.</li><li>코스튬 정보와 스킨 선택을 분리하여 전투 정보 탐색을 방해하지 않는 배치.</li><li>교체 팝업의 확인을 눌러 선택을 적용하고, 취소하면 기존 장착 상태를 유지.</li></ul>
+<figure class="figure"><a class="figure-image" href="../../media/prestige-apply.jpg"><img src="../../media/prestige-apply.jpg" alt="스킨 교체 팝업에서 기본 외형과 프레스티지 스킨을 비교하고 전투 성능 유지 안내를 확인" loading="lazy" decoding="async"></a><figcaption>스킨 교체 팝업에서 기본 외형과 프레스티지 스킨을 비교하고 전투 성능 유지 안내를 확인</figcaption></figure>
+</div></details>
+<details open id="systems-03" class="fold"><summary>03 · 외형 리소스 및 필드 연출</summary><div class="fold-body">
+<p><strong>스킨 변경을 단순 일러스트 교체 이상의 플레이 경험으로 확장</strong></p>
+<h3>주요 제작 요소</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">리소스</th><th scope="col">적용 영역</th><th scope="col">상품 가치</th></tr></thead><tbody><tr><td>스탠딩 일러스트</td><td>캐릭터 및 홈화면</td><td>신규 외형 감상</td></tr>
+<tr><td>SD 캐릭터</td><td>전투 및 필드</td><td>실제 플레이 외형 변화</td></tr>
+<tr><td>스킬 컷신</td><td>전투 및 감상</td><td>기존 스킬의 새로운 시각적 표현</td></tr>
+<tr><td>대시 이펙트</td><td>필드 이동</td><td>일상 플레이 중 외형 차별화</td></tr>
+<tr><td>대기 모션</td><td>필드 캐릭터</td><td>캐릭터별 표현 확장</td></tr>
+<tr><td>특별 상호작용</td><td>홈화면</td><td>별도 감상 경험</td></tr></tbody></table></div>
+<h3>신규 제작 범위</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>캐릭터 디자인</strong></p>
+<p>기존 코스튬 콘셉트를 확장한 전용 외형</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>필드 이펙트</strong></p>
+<p>스킨 특징을 반영한 신규 이동 연출</p>
+</div></div>
+</div>
+</div>
+<p>원화·캐릭터·이펙트 담당 직군과 스킨별 신규 제작 요구 사항 협의. 기존 캐릭터의 조작과 전투 역할을 변경하지 않으면서 이동 및 대기 상황에서도 차별화되는 표현 설계.</p>
+<p><a href="https://dotgg.gg/brown-dust-2/33rd-developer-notes-2nd-anniversary-update-notice/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">프레스티지 스킨 소개 · 2주년 개발자 노트</a></p>
+<figure class="figure"><a class="figure-image" href="../../media/prestige-field.jpg"><img src="../../media/prestige-field.jpg" alt="스킨 적용 후 필드 이동에서 보이는 전용 연출" loading="lazy" decoding="async"></a><figcaption>스킨 적용 후 필드 이동에서 보이는 전용 연출</figcaption></figure>
+</div></details>
+<details open id="systems-04" class="fold"><summary>04 · 홈화면 감상 및 특별 상호작용</summary><div class="fold-body">
+<p><strong>코스튬 장착과 독립적으로 제공되는 감상 콘텐츠</strong></p>
+<p>스킨 획득 자체로 홈화면에서 사용할 수 있는 감상 요소를 제공. 대상 코스튬의 보유 여부나 전투 장착 상태와 관계없이 소장 경험을 활용할 수 있도록 구성.</p>
+<h3>감상 요소별 역할</h3>
+<ul><li><strong>스탠딩 일러스트</strong> — 홈화면을 선호하는 스킨 외형으로 구성.</li><li><strong>스킬 컷신</strong> — 전투를 진행하지 않아도 신규 연출 감상 가능.</li><li><strong>특별 상호작용</strong> — 별도 인연 스토리 없이 홈에서 스킨 전용 상호작용 제공.</li></ul>
+<h3>두 가지 콘텐츠 접근 방식</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>코스튬 중심</strong></p>
+<p>전투·필드에서 장착한 외형 활용</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>스킨 중심</strong></p>
+<p>홈화면에서 획득한 연출 감상</p>
+</div></div>
+</div>
+</div>
+<p>서로 다른 이용 목적을 하나의 장착 정책으로 묶지 않고, 상품을 얻은 직후 감상할 수 있는 가치와 기존 코스튬에 적용하는 가치를 구분.</p>
+</div></details>
+<details open id="systems-05" class="fold"><summary>05 · 외형 적용 범위 및 기존 기능과의 관계</summary><div class="fold-body">
+<p><strong>표현이 바뀌는 영역과 기존 정보를 유지해야 하는 영역 구분</strong></p>
+<p>스킨이 추가된 뒤에도 기존 코스튬 사용 경험과 각각의 화면 목적을 유지할 수 있도록 적용 범위를 검토.</p>
+<h3>화면별 표시 기준의 차이</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">표시 목적</th><th scope="col">기준</th></tr></thead><tbody><tr><td>전투 및 필드에서 실제 사용하는 코스튬</td><td>장착 상태에 대응하는 외형</td></tr>
+<tr><td>스킬·성능 확인</td><td>대응하는 원래 코스튬의 전투 정보</td></tr>
+<tr><td>홈 감상</td><td>보유한 스킨의 감상 리소스</td></tr>
+<tr><td>뽑기·상점·패키지</td><td>실제 구매·획득 대상의 상품 정보</td></tr>
+<tr><td>스토리·도감</td><td>장착 상태의 외형을 일괄 적용하는 대상에서 제외</td></tr></tbody></table></div>
+<p>보유 상태와 장착 상태가 다를 수 있으므로 감상 화면과 전투 화면에서 동일한 리소스 선택 규칙을 강제하지 않는 방향. 스킨을 전투 캐릭터의 새로운 소유 단위로 처리하지 않고 기존 캐릭터·코스튬의 성장과 연결.</p>
+</div></details>
+<details open id="systems-06" class="fold"><summary>06 · 데이터 관계 및 리소스 세팅 규약</summary><div class="fold-body">
+<p><strong>전투 정보·디자인·스킨 상품의 역할 분리와 참조 관계 검수</strong></p>
+<h3>시스템 간 관계</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">정보 단위</th><th scope="col">관리 역할</th></tr></thead><tbody><tr><td>코스튬</td><td>기존 전투 역할과 사용 대상</td></tr>
+<tr><td>디자인</td><td>일러스트·SD·컷신 등 표현 리소스</td></tr>
+<tr><td>스킨 상품</td><td>대상 코스튬 및 감상 기능 연결</td></tr>
+<tr><td>사용자 상태</td><td>보유 여부, 장착한 외형</td></tr></tbody></table></div>
+<p>기존 코스튬에 기본 디자인과 스킨 디자인을 연결했다. 코스튬 정보는 그대로 참조하고, 외형을 바꿔야 하는 화면에서만 사용자 장착 상태를 확인해 적용할 디자인을 결정한다.</p>
+<h3>리소스 세팅 기준</h3>
+<ul><li>신규 디자인과 원래 코스튬의 연결 대상이 일치하도록 세팅 기준 정의.</li><li>일러스트·아이콘·캐릭터·컷신 등 신규 제작 리소스가 같은 스킨으로 연결되도록 규약 정리.</li><li>기존 코스튬의 직접 사용과 스킨 장착 시 표현 변경을 함께 고려.</li></ul>
+<h3>데이터 검수 범위</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>참조 관계</strong></p>
+<p>대상 코스튬과 디자인 연결 여부 확인</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>리소스 구성</strong></p>
+<p>필수 외형·연출 리소스의 누락 여부 확인</p>
+</div></div>
+</div>
+</div>
+<p>클라이언트 개발자와 신규 외형 연결 데이터를 확인하고, 반복 제작 과정에서 누락·중복·잘못된 대상 참조를 줄이는 검수 기준 정리. 기존 구조에 신규 상품을 확장하면서 데이터 정합성을 유지하는 기획 경험.</p>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="collaboration"><h2 id="collaboration"><span class="section-icon" aria-hidden="true">🤝</span>제작 협업 및 라이브 운영</h2>
+<details open id="collaboration-01" class="fold"><summary>01 · 직군별 기획 및 제작 협업</summary><div class="fold-body">
+<p><strong>시스템·BM 기획</strong>　상품 규칙, 획득·장착 상태, 외형 적용 범위 및 연결 데이터 설계</p>
+<p><strong>UI</strong>　코스튬 탭 스킨 버튼, 교체 팝업, 상품 안내 및 감상 접근 흐름 협의</p>
+<p><strong>원화·캐릭터·이펙트</strong>　신규 스킨 캐릭터 디자인, 전용 필드 대시 이펙트 제작 협의</p>
+<p><strong>클라이언트·서버</strong>　기존 기능과의 연결, 스킨 데이터 세팅 및 적용 범위 검수</p>
+</div></details>
+<details open id="collaboration-02" class="fold"><summary>02 · 출시 및 신규 상품 확장</summary><div class="fold-body">
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">시기</th><th scope="col">운영 범위</th></tr></thead><tbody><tr><td>2025.06.19</td><td>최초 프레스티지 스킨 출시</td></tr>
+<tr><td>2025.06~09</td><td>2주년 및 후속 주요 BM 활동</td></tr>
+<tr><td>이후</td><td>캐릭터별 프레스티지 스킨 추가 및 복각</td></tr></tbody></table></div>
+<p>2주년의 신규 외형 상품 시스템을 기반으로 이후에도 프레스티지 스킨 상품 제공 지속.</p>
+<p><a href="https://www.browndust2.com/en-us/news/view?id=7193" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">최초 출시 안내</a> · <a href="https://game.naver.com/lounge/Browndust2/board/detail/7742882" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">후속 스킨 업데이트</a></p>
+</div></details>
+<details open id="collaboration-03" class="fold"><summary>03 · 개인 담당 범위와 공개 사업 성과</summary><div class="fold-body">
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>2주년 업데이트 및 후속 이벤트로 게임 전체 역대 최고 매출 경신</strong></p>
+<p>네오위즈 2025년 3분기 공식 IR에서 브라운더스트2의 7분기 연속 성장과 함께 발표.</p>
+</div></div>
+<p><strong>개인 기여</strong></p>
+<p>2주년 주요 BM 활동으로 소개된 프레스티지 스킨의 신규 상품 구조 및 외형 적용 시스템 단독 기획 총괄.</p>
+<p><a href="https://cdn.neowiz.com/neowiz-site/assets/ir-library/3Q25_NWZ-IR-PPT_KR-qu2ywexp.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">네오위즈 2025년 3분기 공식 IR · 분기 사업 하이라이트</a></p>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="related"><h2 id="related"><span class="section-icon" aria-hidden="true">🔗</span>관련 작업</h2>
+<p><a href="../../projects/paid-bm/index.html#systems-01">유료 BM 시스템 설계</a> · 프레스티지 스킨 행운 뽑기의 보상 구성과 판매·사용 기간 설계</p>
+</section>
+</article>
+    </div>
+  </main>
+  <dialog id="image-viewer" class="image-viewer" aria-label="이미지 확대">
+    <button class="image-viewer-close" type="button" aria-label="이미지 닫기" autofocus>×</button>
+    <figure>
+      <img alt="">
+      <figcaption hidden></figcaption>
+    </figure>
+  </dialog>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span></div></footer>
+<nav class="page-jump" aria-label="페이지 상하단 이동">
+  <a href="#page-start" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></a>
+  <a href="#page-end" aria-label="맨 아래로" title="맨 아래로"><span aria-hidden="true">↓</span></a>
+</nav>
+</body></html>

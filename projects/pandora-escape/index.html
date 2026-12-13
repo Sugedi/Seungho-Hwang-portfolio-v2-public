@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="판마다 달라지는 무기 조합과 영구 성장을 연결한 생존 액션 로그라이크 콘텐츠 기획">
+  <title>판도라 이스케이프 | 황승호</title>
+  <script>
+    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
+    function readPortfolioTheme() {
+      try {
+        const value = localStorage.getItem('portfolio-theme');
+        if (value === 'light' || value === 'dark') return value;
+      } catch {}
+      return 'system';
+    }
+    function applyPortfolioTheme(preference) {
+      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
+    }
+    applyPortfolioTheme(readPortfolioTheme());
+  </script>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body id="page-start">
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="masthead masthead-detail">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="../../index.html">황승호<span aria-hidden="true">.</span></a>
+    <div class="masthead-actions">
+      <nav class="main-nav" aria-label="주 메뉴"><a href="../../index.html#profile">프로필</a><a href="../../index.html#projects">작업</a><a href="../../index.html#contact">연락처</a></nav>
+      <details class="project-switch">
+    <summary>작업 이동</summary>
+    <nav class="project-switch-links" aria-label="작업 이동">
+      <a href="../../index.html#projects">전체 작업 목록</a>
+      <a href="../../projects/fishing/index.html">낚시</a><a href="../../projects/aquarium/index.html">수족관</a><a href="../../projects/estate/index.html">영지</a><a href="../../projects/estate-raid/index.html">영지 토벌</a><a href="../../projects/prestige-skin/index.html">프레스티지 스킨</a><a href="../../projects/pandora-escape/index.html" aria-current="page">판도라 이스케이프</a><a href="../../projects/paid-bm/index.html">유료 BM 시스템 설계</a><a href="../../projects/live-service/index.html">라이브 서비스 및 개선</a><a href="../../projects/production-tools/index.html">개발 효율화</a><a href="../../projects/deus-ex-machina/index.html">데우스 엑스 마키나</a><a href="../../projects/slime-transformation/index.html">슬라임의 변신은 무죄</a>
+    </nav>
+  </details>
+      <details class="theme-switch" hidden>
+        <summary aria-label="테마 설정" title="테마 설정"><span aria-hidden="true">◐</span></summary>
+        <div class="theme-options"><fieldset>
+          <legend>테마 설정</legend>
+          <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
+          <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
+          <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+        </fieldset></div>
+      </details>
+    </div>
+  </div>
+</header>
+<span id="external-link-note" hidden>새 탭에서 열림</span>
+<main id="main" class="detail-page">
+    <div class="wrap"><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
+    <header class="wrap detail-hero">
+      <div class="detail-copy" data-layout-block="title-card">
+        <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span></div>
+        <h1 id="project-heading">판도라 이스케이프</h1>
+        <p class="detail-intro">판마다 달라지는 무기 조합과 영구 성장을 연결한 생존 액션 로그라이크 콘텐츠 기획</p>
+        <a class="video-link" href="https://youtu.be/TZr9MrvNKC4?t=946" aria-label="판도라 이스케이프 · 인게임 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> 인게임 영상</a>
+      </div>
+      <dl class="detail-facts" data-layout-block="facts-card">
+        <div class="detail-role">
+          <dt>담당 역할</dt>
+          <dd><strong>단독 기획 총괄</strong><span class="detail-role-scope">시스템·콘텐츠</span></dd>
+        </div>
+        <div><dt>출시</dt><dd>2024.12.17 · 1.5주년</dd></div><div><dt>협업</dt><dd>클라이언트 · UI · 아트 · 전투 기획 · QA</dd></div>
+      </dl>
+    </header>
+    <div class="wrap article-layout">
+      <aside class="article-sidebar" aria-label="작업 탐색">
+        <nav class="toc" data-layout-block="toc-card" aria-label="페이지 목차">
+          <h2 class="toc-project-title">판도라 이스케이프</h2>
+          <ol><li><a href="#goals">기획 목표</a></li><li><a href="#flow">주요 설계 특징</a></li><li><a href="#scale">출시 후 성과</a></li><li><a href="#case-studies">대표 실무 설계 사례</a></li><li><a href="#systems">세부 시스템</a></li><li><a href="#collaboration">제작 협업 및 라이브 운영</a></li></ol>
+        </nav>
+      </aside>
+      <article aria-label="판도라 이스케이프 설계 상세" class="article-body"><section class="article-section project-overview" aria-labelledby="goals"><h2 id="goals"><span class="section-icon" aria-hidden="true">🎯</span>기획 목표</h2>
+<div class="overview-copy">
+<p class="overview-lead">1.5주년 사이버펑크 스토리를 본 유저에게, 그 분위기 속에서 직접 움직이며 즐길 액션을 주고 싶었다.</p>
+<p>턴제 전투와 일일 루틴에 익숙한 유저가 같은 세계관에서 다른 속도의 플레이를 경험하도록 생존 액션 미니게임을 기획했다. 본편의 성장 보상과 분리하고 랭킹과 꾸미기 보상을 중심에 두어, 순위 도전은 원하는 유저만 이어가도록 했다.</p>
+</div>
+</section>
+<section class="article-section project-overview" aria-labelledby="flow"><h2 id="flow"><span class="section-icon" aria-hidden="true">🧩</span>주요 설계 특징</h2>
+<div class="overview-copy">
+<div class="overview-item">
+<h3>그 판에 나온 선택지로 매번 다른 빌드를 만든다</h3>
+<p>경험치를 모아 레벨이 오르면 무기와 능력 스킬을 고른다. 필요한 조건을 갖추고 정예 박스를 열면 무기를 진화시킬 수 있다. 당장 생존에 필요한 무기를 강화할지, 다음 진화를 위해 대응 능력 스킬을 먼저 챙길지 판단하는 재미를 만들었다.</p>
+</div>
+<div class="overview-item">
+<h3>한 판의 실패가 다음 판의 성장으로 이어진다</h3>
+<p>판 안의 빌드는 종료 시 초기화되지만, 넷코인으로 강화한 능력치는 다음 판에도 남는다. 같은 스테이지에서 막힌 유저가 조합을 바꾸거나 영구 강화 후 다시 도전할 수 있게 했다.</p>
+</div>
+<div class="overview-item">
+<h3>스테이지를 마친 유저에게 점수 도전을 남겼다</h3>
+<p>일반 스테이지는 맵 3개에 각각 3개 난이도를 두고, 목표 시간 동안 살아남으면 클리어하도록 했다. 챌린지는 몬스터 처치 수로 순위를 매겨 빌드를 더 파고들고 싶은 유저에게 기록 경쟁을 제공했다.</p>
+</div>
+</div>
+</section>
+<section class="article-section project-overview" aria-labelledby="scale"><h2 id="scale"><span class="section-icon" aria-hidden="true">📊</span>출시 후 성과</h2>
+<div class="overview-copy">
+<p class="overview-highlight"><strong>4주 한정 → 상시 전환</strong><span>2025년 3월 27일 상시화</span></p>
+<div class="overview-item">
+<h3>주년 한정 미니게임에서 상시 콘텐츠로 전환</h3>
+<p>2024년 12월 1.5주년에 4주 한정으로 선보인 뒤 2025년 3월 27일 상시 미니게임으로 전환했다. 재공개 시 루벤시아 성능 조정과 영구 강화 초기화 기능을 적용해 기존 유저도 성장 선택을 다시 시도할 수 있게 했다.</p>
+</div>
+<p class="overview-sources">
+<a href="https://game.naver.com/lounge/BROWNDUST2/board/detail/5797895" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">3월 27일 상시화 공식 공지</a>
+<a href="https://ir.newspim.com/news/view/20250327000615" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">상시 전환 보도</a>
+</p>
+</div>
+</section>
+<section class="article-section" aria-labelledby="case-studies"><h2 id="case-studies"><span class="section-icon" aria-hidden="true">📌</span>대표 실무 설계 사례</h2>
+<details open id="case-studies-01" class="fold"><summary>01 · 무기를 합치는 대신 능력 스킬을 진화 조건으로 연결</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>무기 두 개를 합쳐 하나로 진화시키는 안을 검토했다. 진화 연출은 화려해져도 공격 수단 하나가 사라져 성장 체감이 약해질 수 있었다. 두 무기 슬롯을 쓰는 만큼 결과가 강력해야 하므로, 특정 조합을 사실상 강제할 우려도 있었다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>대신 무기 강화와 대응 능력 스킬을 진화 조건으로 연결했다. 능력 스킬 자체도 다른 무기나 생존에 영향을 주므로, 지금 강한 무기를 고를지 다음 진화에 필요한 능력을 먼저 챙길지 선택할 수 있다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>적용 결과</strong></p>
+<p>진화 조건을 갖춘 상태에서 정예 박스를 열면 진화 무기를 확정 획득하도록 출시했다. 확보한 다른 공격 수단을 유지하면서, 정예 몬스터가 등장하기 전에 어떤 조합을 갖출지 계획할 수 있게 했다.</p>
+</div></div>
+<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2december-16th-utc-routine-maintenance-and-update-1-5th-anniversary/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">1.5주년 업데이트 · 정예 박스와 진화 규칙</a></p>
+</div></details>
+<details open id="case-studies-02" class="fold"><summary>02 · 판 중 성장과 실패 이후의 성장 목표 연결</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>전투가 끝나면 그 판의 무기와 능력이 초기화된다. 같은 난이도에서 막혔을 때 빌드와 조작을 바꾸는 방법 외에도, 앞선 플레이에서 번 재화로 다음 도전의 시작 조건을 개선할 수 있게 하고자 했다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>플레이와 미션으로 얻은 넷코인은 전투 밖에서 체력·이동 속도 같은 기본 능력치에 투자하게 했다. 무기 종류와 진화 조합은 매 판 레벨업으로 다시 고르게 해, 영구 강화 이후에도 같은 스테이지에서 다른 빌드를 시도할 수 있게 했다.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>적용 결과</strong></p>
+<p>상시화 때는 영구 강화를 초기화하면 사용한 넷코인을 전부 돌려주도록 했다. 기존 강화에 투자한 재화로 이동 속도나 생존 등 다른 항목을 다시 선택할 수 있다.</p>
+</div></div>
+<p><a href="https://game.naver.com/lounge/BROWNDUST2/board/detail/5797895" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">상시화 업데이트 · 강화 초기화</a></p>
+</div></details>
+<details open id="case-studies-03" class="fold"><summary>03 · 루벤시아의 숙련도 보상 구조를 유지한 밸런스 개선</summary><div class="fold-body">
+<div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
+<p><strong>문제 상황</strong></p>
+<p>루벤시아는 낮은 체력과 방향 조작의 부담을 감수하는 대신, 잘 조준하면 여러 적을 한 번에 공격하는 캐릭터였다. 실제 플레이에서는 테크 카타나가 첫 적 뒤의 적을 제대로 관통하지 않는 경우가 있어, 조작에 성공해도 기대한 타격이 나오지 않았다.</p>
+</div></div>
+<div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
+<p><strong>해결 방안</strong></p>
+<p>전투 기획·QA와 관통이 되는 경우와 막히는 경우를 비교했다. 관통 횟수가 초기화되지 않는 문제를 확인해 수정한 뒤, 정상적으로 여러 대상을 맞힐 때의 성능을 다시 검토했다.</p>
+<p>레비아는 단일 적을 안정적으로 공격하고, 루벤시아는 이동과 방향 조작에 성공했을 때 다수의 적에게 더 큰 피해를 주는 기준으로 비교했다.</p>
+<h3>단계별 조정 판단</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">검토 단계</th><th scope="col">판단 및 조치</th></tr></thead><tbody><tr><td>공격 동작</td><td>관통이 정상적으로 적용되지 않는 원인 확인 및 수정</td></tr>
+<tr><td>캐릭터 개성</td><td>낮은 체력과 이동 조작에 따른 숙련도 요구는 유지하는 방향</td></tr>
+<tr><td>생존 개선</td><td>포위 상황에서 거리를 벌릴 수 있도록 테크 카타나와 쿠사나기의 넉백 검토</td></tr>
+<tr><td>진화 보상</td><td>쿠사나기의 공격 성능을 높여 어렵게 조준한 공격의 가치 강화</td></tr></tbody></table></div>
+<p>단순 피해량 상향부터 진행하면 정상 동작과 비정상 동작을 혼합한 기준으로 밸런스를 조정할 수 있으므로, 동작 수정과 성능 조정의 절차를 분리.</p>
+</div></div>
+<div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
+<p><strong>적용 결과</strong></p>
+<p>2025년 3월 27일 상시화 업데이트에서 루벤시아 밸런스를 상향했다. 조정안은 방향 조작에 따른 다중 타격 보상을 살리고, 적에게 둘러싸였을 때 빠져나올 여지를 보강하는 데 초점을 뒀다.</p>
+</div></div>
+<p><a href="https://game.naver.com/lounge/BROWNDUST2/board/detail/5797895" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">루벤시아 밸런스 상향 공식 공지</a></p>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="systems"><h2 id="systems"><span class="section-icon" aria-hidden="true">⚙️</span>세부 시스템</h2>
+<details open id="systems-01" class="fold"><summary>01 · 핵심 전투 및 생존 루프</summary><div class="fold-body">
+<p><strong>직접 이동과 성장 선택을 통해 제한된 시간 동안 생존하는 액션 시스템</strong></p>
+<h3>전투 진행 흐름</h3>
+<div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
+<p>스테이지 진입 → 적 접근 → 무기 자동 공격 및 이동 → 경험치 획득 → 레벨업·스킬 선택 → 생존 또는 게임 오버</p>
+</div></div>
+<p>기존 턴제 전투와 달리 캐릭터 이동 및 공격 범위를 실시간으로 고려하는 형태. 가로 화면에서 몬스터의 위치, 캐릭터 이동 방향과 스킬 연출을 파악하는 조작 경험 설계.</p>
+<h3>주요 플레이 규칙</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">구분</th><th scope="col">동작</th></tr></thead><tbody><tr><td>이동</td><td>몬스터의 접근을 피해 공격 위치 조절</td></tr>
+<tr><td>무기</td><td>각 무기의 공격 방식에 따라 자동 발동</td></tr>
+<tr><td>경험치</td><td>몬스터 처치 후 수집하여 레벨 성장</td></tr>
+<tr><td>궁극기</td><td>직접 발동하여 위기 상황에 대응</td></tr>
+<tr><td>종료</td><td>체력 소진 또는 해당 모드의 종료 조건 충족</td></tr></tbody></table></div>
+<h3>성장 피드백</h3>
+<p>공격 수단의 수가 증가하고 강화된 무기 연출이 변화하는 방식으로 성장 체감 제공. 캐릭터의 숫자 스탯 상승뿐 아니라 화면에서 확인 가능한 공격 범위와 효과를 통해 판의 초반·후반 경험 차별화.</p>
+</div></details>
+<details open id="systems-02" class="fold"><summary>02 · 캐릭터별 고유 무기·스탯·플레이 스타일</summary><div class="fold-body">
+<p><strong>캐릭터 선택이 단순 외형 선택이 아닌 플레이 방식의 선택이 되는 구조</strong></p>
+<h3>초기 캐릭터 구성</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">캐릭터</th><th scope="col">특성</th><th scope="col">고유 무기</th></tr></thead><tbody><tr><td>레비아</td><td>체력 및 안정적인 지속 공격</td><td>파워 피스톨</td></tr>
+<tr><td>루벤시아</td><td>이동 속도와 방향 조작 중심</td><td>테크 카타나</td></tr></tbody></table></div>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>레비아</strong></p>
+<p>단일 대상 지속 공격과 안정적인 생존</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>루벤시아</strong></p>
+<p>정면 공격과 이동을 활용한 숙련형 플레이</p>
+</div></div>
+</div>
+</div>
+<h3>고유 요소와 공통 요소</h3>
+<ul><li>캐릭터별 고유 능력치, 기본 무기, 전용 궁극기를 구성.</li><li>다른 캐릭터 전용 무기를 일반 성장 선택지에 섞지 않는 방식으로 캐릭터별 빌드 차별화.</li><li>공통 무기·능력 스킬을 활용하여 캐릭터 안에서도 다양한 조합 선택 가능.</li></ul>
+<h3>캐릭터 밸런스 기준</h3>
+<p>높은 체력과 지속적인 공격의 안정성, 이동과 정면 타격의 조작 부담을 함께 고려. 동일 피해량만을 기준으로 조정하기보다 실제 공격 기회와 생존 위험, 숙련도에 따른 보상 차이를 검토.</p>
+</div></details>
+<details open id="systems-03" class="fold"><summary>03 · 무기·능력 스킬 및 진화 조합</summary><div class="fold-body">
+<p><strong>서로 다른 공격 방식과 능력 스킬을 조합해 매회 빌드를 구성하는 성장 시스템</strong></p>
+<h3>스킬의 역할</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>무기 스킬</strong></p>
+<p>자동 공격 수단 추가 및 공격 성능 강화</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>능력 스킬</strong></p>
+<p>스탯 및 전투 효율 강화, 무기 진화 조건</p>
+</div></div>
+</div>
+</div>
+<p>레벨업 시 등장하는 스킬 후보 중 선택해 현재 빌드 구성. 보유 무기의 강화와 새로운 공격 수단 획득, 진화에 필요한 능력 확보 사이에 선택 발생.</p>
+<h3>대표 무기 및 진화 관계</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">무기</th><th scope="col">진화 연계</th><th scope="col">역할</th></tr></thead><tbody><tr><td>파워 피스톨</td><td>파이어 엔젤</td><td>레비아 고유 지속 공격 및 진화</td></tr>
+<tr><td>테크 카타나</td><td>쿠사나기</td><td>루벤시아 고유 정면 공격 및 진화</td></tr>
+<tr><td>썬더 윕</td><td>플라즈마 윕</td><td>범위 공격 및 이동 속도 계열 능력과 조합</td></tr>
+<tr><td>사이오닉 필드</td><td>사이오닉 스톰</td><td>캐릭터 주변의 적 대응</td></tr></tbody></table></div>
+<h3>빌드 선택 및 진화</h3>
+<p>무기의 강화 단계와 대응 능력 스킬을 확보하면 진화 가능한 구조. 공격 수단의 성능뿐 아니라 무기와 능력 스킬의 조합 조건을 고려하도록 설계.</p>
+<h3>빌드 설계의 구체적 선택</h3>
+<ul><li>파워 피스톨은 단일 대상에게 빠르게 지속 타격하는 역할. 진화 이후 넉백을 통한 거리 확보와 공격 유지에 유리.</li><li>테크 카타나는 캐릭터가 바라보는 방향을 기준으로 공격. 다수의 적에게 타격하려면 이동 경로와 공격 방향을 함께 고려해야 하는 구조.</li><li>썬더 윕 등 범위 공격과 사이오닉 필드 같은 주변 공격 수단은 고유 무기의 공격 범위를 보완하는 선택지.</li></ul>
+<p>무기와 능력의 조합을 선택한 이유는 <a href="#case-studies-01">대표 사례 01 · 무기 진화 설계</a>에서 확인할 수 있다.</p>
+<p>실제 이용자 공략에서도 썬더 윕·사이오닉 필드와 이동 속도 장비를 조합한 생존 빌드 사례 확인.</p>
+<p><a href="https://www.youtube.com/watch?v=ysaPPnY0U-A" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">이용자 챌린지 빌드 영상</a></p>
+</div></details>
+<details open id="systems-04" class="fold"><summary>04 · 레벨업 선택 및 정예 보상</summary><div class="fold-body">
+<p><strong>무작위 선택의 반복과 가치 높은 보상 시점을 통한 판 중 성장 설계</strong></p>
+<h3>레벨업 성장</h3>
+<p>경험치 누적 → 레벨업 → 스킬 후보 확인 → 보유 스킬 강화 또는 신규 스킬 획득 → 전투 복귀</p>
+<p>레벨마다 성장 선택을 제공하여 동일한 캐릭터와 스테이지에서도 빌드에 따라 공격 방식과 생존 능력이 달라지도록 구성.</p>
+<h3>정예 몬스터와 보상</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">요소</th><th scope="col">역할</th></tr></thead><tbody><tr><td>정예 몬스터</td><td>일반 몬스터와 구분되는 전투 목표</td></tr>
+<tr><td>정예 박스</td><td>처치 이후 추가 무기·능력 성장 기회</td></tr>
+<tr><td>무기 진화</td><td>조건을 충족한 무기의 다음 성장 단계</td></tr></tbody></table></div>
+<p>정예 몬스터가 떨어뜨린 박스는 평소 무작위 스킬 카드를 지급한다. 진화 조건을 갖춘 상태에서 열면 진화 무기를 확정 획득한다.</p>
+<h3>보상 선택의 의미</h3>
+<p>일반 레벨업과 정예 박스의 추가 성장 기회를 구분하고, 조합 조건과 무기 강화 상태에 따라 보상 획득의 가치가 달라지도록 설계.</p>
+<h3>보상 구조의 역할</h3>
+<p>일반 몬스터 처치가 경험치 수급의 기반이라면 정예 몬스터는 현재 빌드를 더 빠르게 완성할 기회. 정예 처치 보상이 경험치만으로 구성될 경우 추가 난도에 비해 보상 체감이 약해질 수 있어 별도 박스 보상으로 구분.</p>
+<p>진화에 필요한 능력 스킬을 먼저 확보할지, 현재 무기의 강화를 우선할지 판단하는 과정이 정예 보상의 가치와 연결되는 구조.</p>
+<figure class="figure"><a class="figure-image" href="../../media/pandora-skill-choice.jpg"><img src="../../media/pandora-skill-choice.jpg" alt="전투 중 얻은 성장 단계에서 스킬 후보 선택" loading="lazy" decoding="async"></a><figcaption>전투 중 얻은 성장 단계에서 스킬 후보 선택</figcaption></figure>
+</div></details>
+<details open id="systems-05" class="fold"><summary>05 · 스테이지·난이도 및 몬스터 구성</summary><div class="fold-body">
+<p><strong>3개 스테이지와 단계별 난이도를 통한 전투 성취 목표 설계</strong></p>
+<h3>스테이지 구성</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">난이도</th><th scope="col">플레이 목표</th></tr></thead><tbody><tr><td>보통</td><td>기본 전투 조작 및 성장 흐름 학습</td></tr>
+<tr><td>어려움</td><td>강화된 몬스터 대응과 빌드 성장</td></tr>
+<tr><td>매우 어려움</td><td>무기 조합과 영구 성장의 종합 활용</td></tr></tbody></table></div>
+<p>3개 맵 각각에 3개 난이도를 제공해 총 9개 일반 스테이지 구성. 각 난이도의 생존 목표를 충족하는 방식으로 클리어.</p>
+<h3>단계별 몬스터 설계</h3>
+<ul><li>일반 몬스터: 지속적으로 접근하는 다수의 적을 상대하며 무기 성능과 이동 조작 체감.</li><li>정예 몬스터: 일반 전투 중 추가 성장 기회가 되는 별도 목표.</li><li>강력한 적: 후반 무기 성장 및 생존 능력을 활용하는 도전 대상.</li></ul>
+<p>몬스터 디자인 및 스킬 이펙트 제작 협의를 통해 일반 적과 주요 도전 대상을 시각적으로 구분하고, 시간에 따라 전투의 밀도와 위기감이 달라지도록 구성.</p>
+<h3>해금 및 재도전 UX</h3>
+<p>이전 스테이지의 진행 결과에 따라 다음 도전 목표를 안내하는 구조. 보통 난이도 진행과 숙련자의 상위 난이도 반복 플레이를 구분해 선택 화면의 접근 동선을 기획.</p>
+<figure class="figure"><a class="figure-image" href="../../media/pandora-stage.jpg"><img src="../../media/pandora-stage.jpg" alt="스테이지와 난이도를 선택한 뒤 전투 진입" loading="lazy" decoding="async"></a><figcaption>스테이지와 난이도를 선택한 뒤 전투 진입</figcaption></figure>
+</div></details>
+<details open id="systems-06" class="fold"><summary>06 · 넷코인 및 영구 능력치 성장</summary><div class="fold-body">
+<p><strong>한 판의 결과가 다음 판에 반영되는 장기 성장 구조</strong></p>
+<h3>넷코인 수급과 소비</h3>
+<div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
+<p>미니게임 및 미션 → 넷코인 획득 → 능력치 업그레이드 → 다음 전투의 성장 보조</p>
+</div></div>
+<p>판 중 얻은 스킬과 달리 아웃게임에서 강화한 능력은 이후 플레이의 기반에 반영.</p>
+<h3>성장 능력의 역할</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">스탯 계열</th><th scope="col">플레이 영향</th></tr></thead><tbody><tr><td>체력·생존</td><td>위기 상황의 대응 여유</td></tr>
+<tr><td>공격 및 스킬 효율</td><td>몬스터 처치와 성장 속도</td></tr>
+<tr><td>이동 속도</td><td>몬스터의 접근 회피 및 위치 조절</td></tr>
+<tr><td>획득 범위</td><td>경험치 등 전투 보상 수집 편의</td></tr></tbody></table></div>
+<h3>성장 단계와 초기화</h3>
+<p>캐릭터 고유 능력, 영구 강화, 판 중 획득한 스킬의 역할을 분리하여 성장 단계별 체감 설계. 상시화 이후 업그레이드 초기화 기능이 추가되어 사용한 강화 재화를 반환하고 다른 성장 선택에 다시 활용 가능.</p>
+<p><a href="https://game.naver.com/lounge/BROWNDUST2/board/detail/5797895" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">업그레이드 초기화 추가 공지</a></p>
+<figure class="figure"><a class="figure-image" href="../../media/pandora-permanent-growth.jpg"><img src="../../media/pandora-permanent-growth.jpg" alt="판 밖에서 넷코인을 사용해 영구 능력치 강화" loading="lazy" decoding="async"></a><figcaption>판 밖에서 넷코인을 사용해 영구 능력치 강화</figcaption></figure>
+</div></details>
+<details open id="systems-07" class="fold"><summary>07 · 챌린지 모드 및 랭킹</summary><div class="fold-body">
+<p><strong>일반 스테이지 완료 이후에도 빌드와 실력을 비교할 수 있는 목표 제공</strong></p>
+<h3>일반 모드와 챌린지 비교</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>일반 스테이지</strong></p>
+<p>정해진 생존 목표 달성 및 단계 해금</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>챌린지 모드</strong></p>
+<p>몬스터 처치 수를 통한 기록 경쟁</p>
+</div></div>
+</div>
+</div>
+<h3>경쟁 규칙</h3>
+<ul><li>1.5주년 시즌 이벤트 3주차에 챌린지 모드와 랭킹 해금.</li><li>몬스터 처치 수를 기준으로 기록 비교.</li><li>랭킹 순위에 따른 별도 보상은 제공하지 않는 정책.</li></ul>
+<h3>설계 방향</h3>
+<p>필수 보상 때문에 고득점 경쟁에 참여해야 하는 구조를 피하고, 원하는 이용자에게 반복 플레이와 기록 갱신 목표를 제공. 일반 성장·수집과 상위 도전의 역할 분리.</p>
+</div></details>
+<details open id="systems-08" class="fold"><summary>08 · 데이터 구조 및 밸런스 검증</summary><div class="fold-body">
+<p><strong>캐릭터·스킬·스테이지의 관계를 정의하고 실제 플레이를 통해 성능 조정</strong></p>
+<h3>시스템 간 데이터 관계</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">정보 구분</th><th scope="col">관리 대상</th><th scope="col">연결 기능</th></tr></thead><tbody><tr><td>캐릭터</td><td>고유 능력, 기본 무기, 궁극기</td><td>캐릭터 선택·전투</td></tr>
+<tr><td>스킬</td><td>공격 유형, 성장 단계, 조합 관계</td><td>레벨업·무기 진화</td></tr>
+<tr><td>몬스터·스테이지</td><td>등장 대상 및 난이도, 클리어 조건</td><td>시간별 전투 진행</td></tr>
+<tr><td>영구 성장</td><td>강화 항목 및 진행 상태</td><td>전투 시작·재도전</td></tr>
+<tr><td>플레이 결과</td><td>클리어, 처치 수 및 기록</td><td>보상·챌린지</td></tr></tbody></table></div>
+<h3>실제 밸런스 검토 관점</h3>
+<div class="columns">
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>공격 성능</strong></p>
+<p>무기별 피해량과 실제 타격 효율</p>
+</div></div>
+</div>
+<div class="column">
+<div class="callout callout-neutral"><div class="callout-body">
+<p><strong>생존 및 조작</strong></p>
+<p>체력·이동·회피·캐릭터별 조작 부담</p>
+</div></div>
+</div>
+</div>
+<p>고유 무기의 성능 저하 원인을 공격 동작과 캐릭터 능력치로 나누어 검토. 전투 기획자·QA와 플레이를 통해 문제가 되는 부분을 구체화하고 후속 밸런스 조정안 작성.</p>
+<h3>수치 검토의 순서</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">관점</th><th scope="col">확인 대상</th></tr></thead><tbody><tr><td>무기 성장</td><td>초기 레벨부터 최종 진화까지의 성능 변화</td></tr>
+<tr><td>실제 공격</td><td>공격 방향, 관통, 대상 수 등으로 인한 타격 기회 차이</td></tr>
+<tr><td>생존</td><td>캐릭터 체력과 이동, 넉백이 플레이 부담에 미치는 영향</td></tr>
+<tr><td>숙련도</td><td>조작 난도가 높은 캐릭터에 적절한 성능 보상 제공 여부</td></tr></tbody></table></div>
+<p>무기 레벨별 DPS 분석과 플레이 피드백을 함께 활용해 문제가 특정 성장 단계에서 발생하는지, 실제 조작이나 생존 조건에서 발생하는지 분리하여 판단.</p>
+<h3>확장 관점</h3>
+<p>새 캐릭터·무기·스테이지의 추가 시 기존 성장 선택, 무기 조합, 몬스터 대응 및 난이도 흐름을 함께 검토하는 방식으로 콘텐츠 확장 기반 구성.</p>
+<figure class="figure"><a class="figure-image" href="../../media/pandora-damage.jpg"><img src="../../media/pandora-damage.jpg" alt="한 판이 끝나면 무기별 누적 피해량을 확인해 이번 빌드의 공격 기여를 비교" loading="lazy" decoding="async"></a><figcaption>한 판이 끝나면 무기별 누적 피해량을 확인해 이번 빌드의 공격 기여를 비교</figcaption></figure>
+</div></details>
+</section>
+<section class="article-section" aria-labelledby="collaboration"><h2 id="collaboration"><span class="section-icon" aria-hidden="true">🤝</span>제작 협업 및 라이브 운영</h2>
+<details open id="collaboration-01" class="fold"><summary>01 · 초기 기획부터 출시까지의 제작 협업</summary><div class="fold-body">
+<p><strong>기획 총괄</strong>　초기 컨셉·스펙 정리, 세부 시스템, 데이터 세팅, 시연 및 피드백 반영, 출시 및 후속 개선</p>
+<p><strong>전투 기획·QA</strong>　무기·캐릭터·스테이지 밸런스 검토 및 개선 협업</p>
+<p><strong>UI·클라이언트</strong>　스테이지·캐릭터 선택, 업그레이드, 전투 HUD, 성장 선택 및 결과 화면의 기능과 조작 흐름 협의</p>
+<p><strong>아트·이펙트</strong>　사이버펑크 몬스터 디자인, 무기별 스킬 이펙트, 진화 및 전투 연출 제작 협의</p>
+</div></details>
+<details open id="collaboration-02" class="fold"><summary>02 · 출시 이후 개선 및 상시화</summary><div class="fold-body">
+<div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">시기</th><th scope="col">진행 내용</th></tr></thead><tbody><tr><td>2024.12.17</td><td>1.5주년 한정 미니게임 출시</td></tr>
+<tr><td>2025.01.02</td><td>루벤시아·챌린지 모드·랭킹 해금</td></tr>
+<tr><td>2025.03.27</td><td>미니게임 상시 공개, 루벤시아 상향 및 강화 초기화 기능 추가</td></tr></tbody></table></div>
+<p>기존 한정 기간에만 이용 가능했던 판도라 이스케이프를 홈 메뉴의 미니게임 콘텐츠로 상시 제공.</p>
+<p><a href="https://game.naver.com/lounge/BROWNDUST2/board/detail/5797895" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">상시화 공식 공지</a> · <a href="https://www.inven.co.kr/webzine/news/?news=304385&amp;site=azurlane" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">네오위즈 제공 기사</a></p>
+</div></details>
+</section>
+</article>
+    </div>
+  </main>
+  <dialog id="image-viewer" class="image-viewer" aria-label="이미지 확대">
+    <button class="image-viewer-close" type="button" aria-label="이미지 닫기" autofocus>×</button>
+    <figure>
+      <img alt="">
+      <figcaption hidden></figcaption>
+    </figure>
+  </dialog>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span></div></footer>
+<nav class="page-jump" aria-label="페이지 상하단 이동">
+  <a href="#page-start" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></a>
+  <a href="#page-end" aria-label="맨 아래로" title="맨 아래로"><span aria-hidden="true">↓</span></a>
+</nav>
+</body></html>
