@@ -6,20 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="영지에 실시간 액션 콘텐츠를 확장하고, 전투·파밍·성장·생활 자원이 연결되는 반복 성장 시스템 설계">
   <title>영지 토벌 | 황승호</title>
-  <script>
-    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
-    function readPortfolioTheme() {
-      try {
-        const value = localStorage.getItem('portfolio-theme');
-        if (value === 'light' || value === 'dark') return value;
-      } catch {}
-      return 'system';
-    }
-    function applyPortfolioTheme(preference) {
-      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
-    }
-    applyPortfolioTheme(readPortfolioTheme());
-  </script>
+  <script src="../../assets/theme.js"></script>
   <link rel="stylesheet" href="../../assets/site.css">
   <script src="../../assets/site.js" defer></script>
 </head>
@@ -44,6 +31,7 @@
           <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
           <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
           <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+          <label><input type="radio" name="portfolio-theme" value="classic"> 클래식</label>
         </fieldset></div>
       </details>
     </div>
@@ -51,22 +39,6 @@
 </header>
 <span id="external-link-note" hidden>새 탭에서 열림</span>
 <main id="main" class="detail-page">
-    <div class="wrap"><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
-    <header class="wrap detail-hero">
-      <div class="detail-copy" data-layout-block="title-card">
-        <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span></div>
-        <h1 id="project-heading">영지 토벌</h1>
-        <p class="detail-intro">영지에 실시간 액션 콘텐츠를 확장하고, 전투·파밍·성장·생활 자원이 연결되는 반복 성장 시스템 설계</p>
-        <a class="video-link" href="https://youtu.be/r23RRQPLOGs" aria-label="영지 토벌 · 인게임 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> 인게임 영상</a>
-      </div>
-      <dl class="detail-facts" data-layout-block="facts-card">
-        <div class="detail-role">
-          <dt>담당 역할</dt>
-          <dd><strong>실무 기획</strong><span class="detail-role-scope">초기 아이디어 · 전투 외 시스템 · 경제 밸런스</span></dd>
-        </div>
-        <div><dt>출시</dt><dd>2026.12.03 · 3.5주년</dd></div><div><dt>협업</dt><dd>전투 기획 · 클라이언트 · 서버 · UI · QA</dd></div>
-      </dl>
-    </header>
     <div class="wrap article-layout">
       <aside class="article-sidebar" aria-label="작업 탐색">
         <nav class="toc" data-layout-block="toc-card" aria-label="페이지 목차">
@@ -74,25 +46,46 @@
           <ol><li><a href="#goals">기획 목표</a></li><li><a href="#flow">주요 설계 특징</a></li><li><a href="#scale">출시 후 성과</a></li><li><a href="#case-studies">대표 실무 설계 사례</a></li><li><a href="#systems">세부 시스템</a></li><li><a href="#collaboration">제작 협업 및 검증</a></li><li><a href="#related">관련 작업</a></li></ol>
         </nav>
       </aside>
-      <article aria-label="영지 토벌 설계 상세" class="article-body"><section class="article-section project-overview" aria-labelledby="goals"><h2 id="goals"><span class="section-icon" aria-hidden="true">🎯</span>기획 목표</h2>
+      <div class="detail-content">
+        <div><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
+        <header class="detail-hero detail-hero-with-cover">
+          <div class="detail-copy" data-layout-block="title-card">
+            <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span></div>
+            <h1 id="project-heading">영지 토벌</h1>
+            <p class="detail-intro">영지에 실시간 액션 콘텐츠를 확장하고, 전투·파밍·성장·생활 자원이 연결되는 반복 성장 시스템 설계</p>
+            <a class="video-link" href="https://youtu.be/r23RRQPLOGs" aria-label="영지 토벌 · 인게임 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> 인게임 영상</a>
+          </div>
+          <figure class="detail-cover"><img src="../../media/estate-raid-cover.jpg" alt=""><figcaption>영지 토벌 전투 중 범위 스킬 사용</figcaption></figure>
+          <dl class="detail-facts" data-layout-block="facts-card">
+            <div class="detail-role">
+              <dt>담당 역할</dt>
+              <dd><strong>전투 외 시스템 기획</strong><span class="detail-role-scope">초기 아이디어 · 전투 외 시스템 · 경제 밸런스</span></dd>
+            </div>
+            <div><dt>출시</dt><dd>2026.12.03 · 3.5주년</dd></div><div><dt>협업</dt><dd>전투 기획 · 클라이언트 · 서버 · UI · QA</dd></div>
+          </dl>
+        </header>
+        <article aria-label="영지 토벌 설계 상세" class="article-body"><section class="article-section project-overview" aria-labelledby="goals"><h2 id="goals"><span class="section-icon" aria-hidden="true">🎯</span>기획 목표</h2>
 <div class="overview-copy">
-<p class="overview-lead">영지에 생산과 꾸미기 외에도, 직접 조작해 도전할 이유를 더하고 싶었다.</p>
-<p>전투를 좋아하는 유저가 영지에 들어올 계기를 만들되, 토벌이 영지와 단절된 별도 모드처럼 느껴지지 않도록 했다. 액션 전투에서 얻은 보상이 다음 토벌 준비와 영지 내 시설 활용으로 이어지는 구조를 설계했다.</p>
+<p class="overview-lead">영지에서 생산과 꾸미기 외에도 직접 조작으로 도전할 이유 마련</p>
+<p>전투를 좋아하는 유저가 영지에 방문하도록 액션 전투 도입. 토벌 보상을 다음 도전 준비와 영지 내 시설 활용에 연결해 기존 영지 콘텐츠와 연계.</p>
 </div>
 </section>
 <section class="article-section project-overview" aria-labelledby="flow"><h2 id="flow"><span class="section-icon" aria-hidden="true">🧩</span>주요 설계 특징</h2>
 <div class="overview-copy">
 <div class="overview-item">
-<h3>한 판의 전리품으로 다음 도전을 준비한다</h3>
-<p>토벌에서 얻은 전리품으로 성유물을 강화하거나 장비 세트를 바꿔, 다음 판에 달라진 구성을 시험하도록 설계했다. 한 판을 마친 뒤 강화할 기회가 생기는 보상 흐름을 목표로 삼았다.</p>
+<h3>한 판의 전리품을 활용한 다음 도전 준비</h3>
+<p>토벌에서 얻은 전리품으로 성유물을 강화하거나 장비 세트를 바꿔, 다음 판에 달라진 구성을 시험하도록 설계.</p>
+<p>한 판을 마친 뒤 강화할 기회가 생기는 보상 흐름을 목표로 설정.</p>
 </div>
 <div class="overview-item">
-<h3>실패한 판의 전리품도 다음 도전의 밑천이 된다</h3>
-<p>토벌에 실패해도 이미 주운 아이템은 보존하고, 반복 파밍에서는 원하는 등급 이상만 줍도록 필터를 마련했다. 실패 시 남는 진척과 반복 수집의 편의를 함께 고려한 규칙이다.</p>
+<h3>실패한 판에서도 유지되는 성장 자원</h3>
+<p>토벌에 실패해도 이미 주운 아이템은 보존하고, 반복 파밍에서는 원하는 등급 이상만 줍도록 필터를 마련.</p>
+<p>실패 시 남는 진척과 반복 수집의 편의를 함께 고려한 규칙.</p>
 </div>
 <div class="overview-item">
-<h3>토벌에서 해금한 시설이 다음 토벌에 도움을 준다</h3>
-<p>최초 클리어로 설치물 제작을 해금하고, 영지에 배치한 설치물의 효과를 다음 전투에서 얻도록 연결했다. 토벌 진척이 영지에 남고, 영지에 돌아와 정비하는 행동에 전투상의 이유가 생긴다.</p>
+<h3>영지 설치물 효과를 활용한 다음 토벌</h3>
+<p>최초 클리어로 설치물 제작을 해금하고 영지에 배치한 설치물의 효과를 다음 전투에서 획득하도록 연결.</p>
+<p>토벌 진척을 영지에 남기고, 영지에서 정비하는 행동을 다음 도전 준비로 연결.</p>
 </div>
 </div>
 </section>
@@ -101,7 +94,8 @@
 <p class="overview-highlight"><strong>3개 난이도 · 15개 스테이지</strong><span>2026년 12월 출시 기준</span></p>
 <div class="overview-item">
 <h3>액션과 생활이 연결되는 성장 구조를 라이브에 적용</h3>
-<p>2026년 12월 업데이트에서 플레이 캐릭터 2종, 3개 난이도에 걸친 15개 스테이지, 토벌 연계 설치물 4종으로 출시했다. 성유물 파밍·성장·설치물 효과가 이어지는 순환을 실제 플레이에 적용했다.</p>
+<p>2026년 12월 업데이트에서 플레이 캐릭터 2종, 3개 난이도에 걸친 15개 스테이지, 토벌 연계 설치물 4종으로 출시.</p>
+<p>성유물 파밍·성장·설치물 효과가 이어지는 순환을 실제 플레이에 적용.</p>
 </div>
 <p class="overview-sources">
 <a href="https://game.naver.com/lounge/BrownDust2/board/detail/8531528" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2026년 12월 3일 공식 업데이트 안내</a>
@@ -112,43 +106,43 @@
 <details open id="case-studies-01" class="fold"><summary>01 · 실패해도 주운 전리품은 다음 도전에 남긴다</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>문제 상황</strong></p>
-<p>토벌 도중 전리품을 얻은 뒤 보스전에서 실패할 수 있다. 그 판에서 이미 챙긴 보상을 어디까지 인정할지, 성공했을 때는 남은 전리품을 어떻게 정리할지 기준이 필요했다.</p>
+<p>토벌 도중 전리품을 얻은 뒤 보스전에서 실패할 수 있음. 그 판에서 이미 챙긴 보상을 어디까지 인정할지, 성공했을 때는 남은 전리품을 어떻게 정리할지 기준이 필요.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>드랍된 전리품은 가까이 다가가면 획득하게 했다. 보스를 처치했을 때는 보스 전투 구역에 남은 전리품까지 자동으로 회수하도록 해 별도로 돌아다니며 주울 필요를 줄였다.</p>
+<p>전리품에 가까이 다가가면 획득하는 방식으로 설계. 보스 처치 시 전투 구역에 남은 전리품까지 자동 회수해 전투 뒤 직접 주우러 다니는 부담 완화.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>적용 결과</strong></p>
-<p>실패하거나 포기해도 이미 주운 전리품은 가방에 남는다. 실패 시 바닥에 남긴 아이템은 지급하지 않아 획득 시점이 명확하고, 클리어에 실패한 판에서도 확보한 보상으로 다음 도전을 준비할 수 있다.</p>
+<p>실패하거나 포기해도 이미 주운 전리품은 가방에 유지. 실패 시 바닥에 남긴 아이템은 지급하지 않아 획득 시점이 명확하고, 클리어에 실패한 판에서도 확보한 보상으로 다음 도전을 준비할 수 있음.</p>
 </div></div>
 </div></details>
 <details open id="case-studies-02" class="fold"><summary>02 · 성유물 드랍을 늘리고 강화 속도를 조정</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>문제 상황</strong></p>
-<p>15개 스테이지 규모에 맞춰 초기에 성유물 드랍량을 낮게 잡았다. 막상 한 판을 돌았을 때 보상 연출이 빈약했고, 성유물이 하나도 나오지 않는 판도 있었다. 부위와 등급별 성유물을 수집하기에도 수급량이 빠듯했다.</p>
+<p>15개 스테이지 규모에 맞춰 초기에 성유물 드랍량을 낮게 설정. 막상 한 판을 돌았을 때 보상 연출이 빈약했고, 성유물이 하나도 나오지 않는 판도 있었음. 부위와 등급별 성유물을 수집하기에도 수급량이 부족.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>판당 성유물 드랍량을 늘려 한 판에서 여러 번 전리품을 얻는 경험을 만들었다. 성유물을 더 빨리 갖춰 권장 전투 스펙에도 이르게 되자, 강화 재화 드랍량을 조절해 성유물과 스킬의 강화 속도를 소폭 늦췄다.</p>
+<p>판당 성유물 드랍량을 늘려 여러 번 전리품을 얻도록 조정. 성유물 확보가 빨라져 권장 전투 스펙에 일찍 도달하는 만큼, 강화 재화 드랍량을 조절해 성유물과 스킬의 강화 속도를 소폭 하향.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>설계 결과</strong></p>
-<p>전체 플레이 기간이 짧아지더라도 매 판의 보상 경험을 우선했다. 성유물을 모으는 속도와 강화하는 속도를 따로 조정하고, 한 판을 마치면 최소 한 번 강화할 기회가 생기도록 보상 설계 기준을 잡았다.</p>
+<p>전체 플레이 기간이 짧아지더라도 매 판의 보상 경험을 우선. 성유물을 모으는 속도와 강화하는 속도를 따로 조정하고, 한 판을 마치면 최소 한 번 강화할 기회가 생기도록 보상 설계 기준을 설정.</p>
 </div></div>
 </div></details>
 <details open id="case-studies-03" class="fold"><summary>03 · 전투 시뮬레이터로 반복 파밍 구간 점검</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>문제 상황</strong></p>
-<p>초기 목표에 맞춰 성장 흐름을 검산하니, 다음 단계에 진입할 스펙을 갖추기 위해 같은 스테이지를 반복해서 돌아야 하는 구간이 생겼다.</p>
+<p>초기 목표에 맞춰 성장 흐름을 검산하니, 다음 단계에 진입할 스펙을 갖추기 위해 같은 스테이지를 반복해서 돌아야 하는 구간이 발생.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>AI를 활용해 웹 전투 시뮬레이터를 제작하고 전투 담당 기획자와 QA의 검토에 활용했다. 밸런스 검산에서는 한 판의 플레이 시간과 최종 클리어까지의 목표 일수를 바꿔가며 일일 플레이 시간 안에 몇 판을 돌 수 있는지, 성장 구간마다 반복 파밍이 얼마나 필요한지 비교했다.</p>
+<p>AI를 활용해 웹 전투 시뮬레이터를 제작하고 전투 담당 기획자와 QA의 검토에 활용. 밸런스 검산에서는 한 판의 플레이 시간과 최종 클리어까지의 목표 일수를 바꿔가며 일일 플레이 시간 안에 몇 판을 돌 수 있는지, 성장 구간마다 반복 파밍이 얼마나 필요한지 비교.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>적용 결과</strong></p>
-<p>같은 스테이지를 오래 돌아야 하는 구간을 확인한 뒤 최종 클리어 목표 일수를 앞당겼다. 한 판의 전투와 보상에서 느끼는 재미를 살리는 쪽으로 전체 성장 속도를 조정했다.</p>
+<p>같은 스테이지를 오래 돌아야 하는 구간을 확인한 뒤 최종 클리어 목표 일수를 단축. 한 판의 전투와 보상에서 느끼는 재미를 살리는 쪽으로 전체 성장 속도를 조정.</p>
 </div></div>
 </div></details>
 </section>
@@ -326,6 +320,7 @@
 <p><a href="https://game.naver.com/lounge/BrownDust2/board/detail/8517234" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">3.5주년 개발자 노트</a></p>
 </section>
 </article>
+      </div>
     </div>
   </main>
   <dialog id="image-viewer" class="image-viewer" aria-label="이미지 확대">
@@ -335,7 +330,7 @@
       <figcaption hidden></figcaption>
     </figure>
   </dialog>
-<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span></div></footer>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 기획자</span></div></footer>
 <nav class="page-jump" aria-label="페이지 상하단 이동">
   <a href="#page-start" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></a>
   <a href="#page-end" aria-label="맨 아래로" title="맨 아래로"><span aria-hidden="true">↓</span></a>

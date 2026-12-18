@@ -6,20 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="유료 상품의 구매·진행·보상·종료 규칙을 정의하고, 시즌별 반복 운영이 가능한 BM 기반 시스템 설계">
   <title>유료 BM 시스템 설계 | 황승호</title>
-  <script>
-    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
-    function readPortfolioTheme() {
-      try {
-        const value = localStorage.getItem('portfolio-theme');
-        if (value === 'light' || value === 'dark') return value;
-      } catch {}
-      return 'system';
-    }
-    function applyPortfolioTheme(preference) {
-      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
-    }
-    applyPortfolioTheme(readPortfolioTheme());
-  </script>
+  <script src="../../assets/theme.js"></script>
   <link rel="stylesheet" href="../../assets/site.css">
   <script src="../../assets/site.js" defer></script>
 </head>
@@ -44,6 +31,7 @@
           <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
           <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
           <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+          <label><input type="radio" name="portfolio-theme" value="classic"> 클래식</label>
         </fieldset></div>
       </details>
     </div>
@@ -51,22 +39,6 @@
 </header>
 <span id="external-link-note" hidden>새 탭에서 열림</span>
 <main id="main" class="detail-page">
-    <div class="wrap"><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
-    <header class="wrap detail-hero">
-      <div class="detail-copy" data-layout-block="title-card">
-        <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span><span>2024~2026</span></div>
-        <h1 id="project-heading">유료 BM 시스템 설계</h1>
-        <p class="detail-intro">유료 상품의 구매·진행·보상·종료 규칙을 정의하고, 시즌별 반복 운영이 가능한 BM 기반 시스템 설계</p>
-        
-      </div>
-      <dl class="detail-facts" data-layout-block="facts-card">
-        <div class="detail-role">
-          <dt>담당 역할</dt>
-          <dd><strong>실무 기획</strong><span class="detail-role-scope">시스템·BM 기획</span></dd>
-        </div>
-        <div><dt>협업</dt><dd>사업 · 서버 · 클라이언트 · UI · QA</dd></div><div><dt>업무</dt><dd>신규 상품 시스템 · 후속 개선</dd></div>
-      </dl>
-    </header>
     <div class="wrap article-layout">
       <aside class="article-sidebar" aria-label="작업 탐색">
         <nav class="toc" data-layout-block="toc-card" aria-label="페이지 목차">
@@ -74,7 +46,25 @@
           <ol><li><a href="#scale">담당 설계 범위</a></li><li><a href="#goals">설계 영역</a></li><li><a href="#systems">세부 BM 시스템</a></li><li><a href="#collaboration">상품 제작 및 운영 협업</a></li></ol>
         </nav>
       </aside>
-      <article aria-label="유료 BM 시스템 설계 설계 상세" class="article-body"><section class="article-section" aria-labelledby="scale"><h2 id="scale"><span class="section-icon" aria-hidden="true">📊</span>담당 설계 범위</h2>
+      <div class="detail-content">
+        <div><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
+        <header class="detail-hero detail-hero-with-cover">
+          <div class="detail-copy" data-layout-block="title-card">
+            <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span><span>2024~2026</span></div>
+            <h1 id="project-heading">유료 BM 시스템 설계</h1>
+            <p class="detail-intro">유료 상품의 구매·진행·보상·종료 규칙을 정의하고, 시즌별 반복 운영이 가능한 BM 기반 시스템 설계</p>
+            
+          </div>
+          <figure class="detail-cover"><img src="../../media/bm-season-pass.jpg" alt=""></figure>
+          <dl class="detail-facts" data-layout-block="facts-card">
+            <div class="detail-role">
+              <dt>담당 역할</dt>
+              <dd><strong>실무 기획</strong><span class="detail-role-scope">시스템·BM 기획</span></dd>
+            </div>
+            <div><dt>협업</dt><dd>사업 · 서버 · 클라이언트 · UI · QA</dd></div><div><dt>업무</dt><dd>신규 상품 시스템 · 후속 개선</dd></div>
+          </dl>
+        </header>
+        <article aria-label="유료 BM 시스템 설계 설계 상세" class="article-body"><section class="article-section" aria-labelledby="scale"><h2 id="scale"><span class="section-icon" aria-hidden="true">📊</span>담당 설계 범위</h2>
 <div class="columns">
 <div class="column">
 <div class="callout callout-neutral"><div class="callout-body">
@@ -106,7 +96,7 @@
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>스킨 뽑기는 코스튬 픽업과 진입 화면을 분리하고 전용 티켓을 사용하도록 했다. 보상마다 남은 수량을 표시하고, 티켓을 살 수 있는 기간과 이미 산 티켓을 쓸 수 있는 기간을 따로 설계했다.</p>
+<p>스킨 뽑기는 코스튬 픽업과 진입 화면을 분리하고 전용 티켓 사용. 보상별 잔여 수량을 표시하고, 티켓 구매 기간과 사용 기간을 별도로 설계.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>적용 결과</strong></p>
@@ -117,16 +107,16 @@
 <p>스킨 상품 확인 → 전용 티켓 획득·우편 수령 → 행운 뽑기 → 잔여 상품 중 보상 획득 → 스킨 감상·장착</p>
 </div></div>
 <h3>보상 구성 및 상태</h3>
-<ul><li><strong>등장 전</strong> — 최초 유스티아 상품에서 스킨은 정해진 횟수만큼 뽑은 뒤 추첨 후보에 들어간다.</li><li><strong>등장 후</strong> — 보상 잔여량과 현재 확률을 확인할 수 있다. 수량을 모두 소진한 보상은 이후 추첨에서 제외한다.</li><li><strong>획득 후</strong> — 스킨 획득 연출을 일반 보상과 구분하고 홈 감상과 장착으로 연결한다.</li></ul>
+<ul><li><strong>등장 전</strong> — 최초 유스티아 상품에서 스킨은 정해진 횟수만큼 뽑은 뒤 추첨 후보에 포함.</li><li><strong>등장 후</strong> — 보상 잔여량과 현재 확률을 확인할 수 있음. 수량을 모두 소진한 보상은 이후 추첨에서 제외.</li><li><strong>획득 후</strong> — 스킨 획득 연출을 일반 보상과 구분하고 홈 감상과 장착으로 연결.</li></ul>
 <h3>판매와 사용 기간의 분리</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">상태</th><th scope="col">이용 규칙</th></tr></thead><tbody><tr><td>티켓 판매 중</td><td>티켓 구매 및 뽑기 이용</td></tr>
 <tr><td>판매 종료 후 추가 이용 기간</td><td>보유 티켓 사용, 신규 구매 불가</td></tr>
 <tr><td>뽑기 이용 기간 종료</td><td>티켓 사용 불가</td></tr>
 <tr><td>동일 상품 복각</td><td>이전 회차의 남은 티켓은 사용할 수 없음</td></tr></tbody></table></div>
-<p>판매가 끝나도 이미 확보한 티켓은 사용 마감까지 쓸 수 있다. 사용 마감 이후에는 같은 스킨이 복각되어도 이전 티켓을 쓸 수 없도록 회차별로 기한을 안내했다.</p>
+<p>판매가 끝나도 이미 확보한 티켓은 사용 마감까지 쓸 수 있음. 사용 마감 이후에는 같은 스킨이 복각되어도 이전 티켓을 쓸 수 없도록 회차별로 기한을 안내.</p>
 <h3>UI·아트 협업</h3>
 <p>전용 스킨의 실제 외형을 상품 화면에서 충분히 보여주도록 배치하고, 기존 코스튬 뽑기로 오인하지 않도록 전용 타이틀·배너·획득 화면 구성 협의. 보상 소진 상태와 티켓 부족 상태에 따른 버튼·안내 정책 정의.</p>
-<p><a href="https://dotgg.gg/brown-dust-2/33rd-developer-notes-2nd-anniversary-update-notice/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2주년 개발자 노트 · 스킨 등장 조건</a> · <a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2-important-justia-prestige-skin-lucky-draw-ticket-usage-deadline" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">티켓 사용 기한 안내</a></p>
+<p><a href="https://www.gameple.co.kr/news/articleView.html?idxno=213281" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2주년 프레스티지 스킨 공개 보도</a></p>
 <p><a href="../../projects/prestige-skin/index.html">프레스티지 스킨</a> · 외형 적용 및 데이터 설계</p>
 <figure class="figure"><a class="figure-image" href="../../media/bm-prestige-probabilities.jpg"><img src="../../media/bm-prestige-probabilities.jpg" alt="행운 뽑기 확률 정보에서 보상 잔여량과 기본·현재 확률 확인" loading="lazy" decoding="async"></a><figcaption>행운 뽑기 확률 정보에서 보상 잔여량과 기본·현재 확률 확인</figcaption></figure>
 </div></details>
@@ -140,7 +130,7 @@
 <tr><td>보상</td><td>단계별 코스튬·장비 및 확정 조건 구성</td></tr>
 <tr><td>진행 상태</td><td>완료 단계와 이용 가능한 단계를 구분</td></tr></tbody></table></div>
 <h3>실제 설계 선택</h3>
-<p>앞 단계를 이용해야 다음 단계가 열리므로, 현재 뽑기의 비용과 확정 보상뿐 아니라 뒤 단계에 어떤 보상이 있는지도 구매 전에 확인하게 했다. 단계마다 비용·후보·확정 조건을 따로 설정해 같은 구조로 상품을 바꿔 운영할 수 있게 했다.</p>
+<p>앞 단계를 이용해야 다음 단계가 열리는 구조. 현재 단계의 비용과 확정 보상, 후속 단계의 보상을 구매 전에 확인하도록 안내. 단계별 비용·보상 후보·확정 조건을 분리해 같은 구조로 여러 상품 운영 가능.</p>
 <h3>후속 정보 표시 개선</h3>
 <div class="columns">
 <div class="column">
@@ -158,18 +148,17 @@
 </div>
 <ul><li>긴 텍스트 대신 기존 캐릭터 초상화와 짧은 상태 표기를 이용하는 UI 기획.</li><li>초상화에서 코스튬 상세 정보 확인 가능하도록 기존 픽업의 정보 조회 기능 재활용.</li><li>최종 단계에서 확정 대상의 확률 정보가 누락되지 않도록 표시 개선 기획.</li></ul>
 <h3>운영 확장성</h3>
-<p>1주년과 콜라보 등 기간 한정 상품에 적용했다. 1주년 상품은 단계별 확정 보상과 일반 픽업의 누적 5성 확정 카운트를 별도로 다뤘다. 누적 확정 카운트는 적용하지 않고, 뽑기 포인트도 희망의 가루로 전환되지 않는다고 구매 안내에 명시했다.</p>
-<p><a href="https://dotgg.gg/brown-dust-2/notice-on-package-sales-after-june-27th-utc-update/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">1주년 스텝 업 상품</a> · <a href="https://dotgg.gg/brown-dust-2/%F0%9F%8E%81package-sales-after-october-16th-utc-update/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">콜라보 상품</a></p>
+<p>1주년과 콜라보 등 기간 한정 상품에 적용. 1주년 상품은 단계별 확정 보상과 일반 픽업의 누적 5성 확정 카운트를 별도로 검토. 누적 확정 카운트는 적용하지 않고, 뽑기 포인트도 희망의 가루로 전환되지 않는다고 구매 안내에 명시.</p>
 </div></details>
 <details open id="systems-03" class="fold"><summary>03 · 유료 시즌 패스</summary><div class="fold-body">
 <p><strong>기존 시즌 패스 진행 시스템에 인앱 결제형 보상 트랙을 확장</strong></p>
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>문제 상황</strong></p>
-<p>기념일에 인앱 결제형 패스를 추가하면서 기존 미션과 레벨업 흐름을 유지해야 했다. 다이아로 사는 프리미엄 패스와 이름이나 구매 방식이 섞이면 어느 재화가 드는지 헷갈릴 수 있었다.</p>
+<p>기념일에 인앱 결제형 패스를 추가하면서 기존 미션과 레벨업 흐름 유지 필요. 다이아로 구매하는 프리미엄 패스와 명칭이나 구매 방식이 혼동되면 실제 결제 수단을 알아보기 어려운 상황.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>미션과 패스 레벨은 기존 구조를 사용하고, 기념일 패스에는 무료 베이직과 인앱 결제형 럭셔리 두 줄을 배치했다. 무구매 유저도 미션과 무료 보상을 진행할 수 있고, 구매 전 같은 레벨의 럭셔리 보상을 비교할 수 있도록 했다.</p>
+<p>기존 미션과 패스 레벨 구조를 사용하고, 기념일 패스에 무료 베이직과 인앱 결제형 럭셔리 트랙 배치. 미구매 유저도 미션을 진행하고 무료 보상을 받을 수 있으며, 구매 전 같은 레벨의 럭셔리 보상 비교 가능.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>적용 결과</strong></p>
@@ -179,7 +168,7 @@
 <div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">구분</th><th scope="col">구매 조건</th><th scope="col">설계 역할</th></tr></thead><tbody><tr><td>베이직</td><td>무료</td><td>미션 진행에 따른 기본 보상</td></tr>
 <tr><td>프리미엄</td><td>다이아</td><td>기존 유료 재화 구매형</td></tr>
 <tr><td>럭셔리</td><td>인앱 결제</td><td>현금 구매형 시즌 보상</td></tr></tbody></table></div>
-<p>위 표는 상품 유형별 구매 조건이다. 한 화면에 표시되는 기념일 패스의 트랙은 베이직과 럭셔리 두 가지다.</p>
+<p>위 표는 상품 유형별 구매 조건. 한 화면에 표시되는 기념일 패스의 트랙은 베이직과 럭셔리 두 가지.</p>
 <h3>구매 및 보상 획득</h3>
 <p>시즌 미션 진행 → 패스 레벨 상승 → 베이직 보상 수령 → 럭셔리 구매 여부에 따른 추가 보상 해금</p>
 <ul><li>기존 패스 진행 방식과 미션 화면을 유지하고 구매 동선에 인앱 결제 확인 단계를 추가.</li><li>구매에 추가 레벨이 포함된 경우 확인창에 증가량을 표시하고, 최대 레벨을 넘는 분량이 사라진다는 점을 결제 전에 안내하도록 설계.</li><li>무료 보상과 구매형 보상의 시각적 구분을 위해 기존 아이템 표현을 유지하면서 강조 효과의 추가 방식을 검토.</li></ul>
@@ -196,7 +185,7 @@
 <tr><td>누적 지급</td><td>다음 접속 시 지난 날짜 보상 일괄 지급</td><td>접속 지속 필요성 감소</td></tr>
 <tr><td>이어서 출석</td><td>마지막 수령 다음 단계부터 진행</td><td>구매 보상 보존 및 순차 진행</td></tr></tbody></table></div>
 <p><strong>선택 방향 — 이어서 출석</strong></p>
-<p>예를 들어 2일차 보상을 받은 뒤 이틀을 쉬면, 다음 접속 때 3일차 보상부터 받는다. 접속하지 않은 날의 보상이 사라지거나 한꺼번에 지급되는 방식 대신, 마지막 수령 일차를 저장해 다음 보상부터 이어지도록 설계했다.</p>
+<p>예를 들어 2일차 보상을 받은 뒤 이틀을 쉬면, 다음 접속 때 3일차 보상부터 수령. 접속하지 않은 날의 보상이 사라지거나 한꺼번에 지급되는 방식 대신, 마지막 수령 일차를 저장해 다음 보상부터 이어지도록 설계.</p>
 <h3>구매 및 수령 흐름</h3>
 <div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
 <p>상품 구매 → 구매 보상 즉시 지급 → 다음 날 1일차 출석 보상 시작 → 접속한 날마다 다음 일차 지급</p>
@@ -206,10 +195,9 @@
 <tr><td>구매 완료</td><td>즉시 지급 보상 및 일별 출석 진행</td></tr>
 <tr><td>판매 종료·미수령 보상 존재</td><td>기존 구매자에게 수령 경로 유지</td></tr>
 <tr><td>전체 보상 수령 완료</td><td>추가 수령 불가</td></tr></tbody></table></div>
-<p>2주년 전야 출석 패키지에서는 판매 종료 후에도 기존 구매자의 남은 일차가 유지됐다. 마지막 출석 보상을 다 받으면 패키지의 수령 동선이 종료된다.</p>
+<p>2주년 전야 출석 패키지에서는 판매 종료 후에도 기존 구매자의 남은 일차가 유지. 마지막 출석 보상을 다 받으면 패키지의 수령 동선이 종료.</p>
 <h3>상품 확장</h3>
 <p>구매 수단, 즉시 지급 보상, 일자별 보상 구성과 진행 일수를 상품별로 설정할 수 있도록 기획. 단일 패키지 UI에서 기념일·출석·재화 지급 상품으로 활용.</p>
-<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%8E%81package-sales-after-june-4th-utc-update/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">출석 패키지 판매 및 수령 규칙</a></p>
 </div></details>
 <details open id="systems-05" class="fold"><summary>05 · 선택 상자</summary><div class="fold-body">
 <p><strong>고정 보상 구성에서 이용자가 필요한 보상을 직접 선택할 수 있는 범용 지급 시스템</strong></p>
@@ -219,7 +207,7 @@
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>상자마다 보상 후보를 구성하고, 사용할 때 원하는 보상 한 종류를 고르도록 했다. 같은 상자를 여러 개 쓸 때는 한 번 고른 보상을 선택한 상자 수만큼 지급한다.</p>
+<p>상자별로 보상 후보를 구성하고 개봉할 때 원하는 한 종류 선택. 같은 상자를 여러 개 개봉하면 선택한 보상을 지정한 상자 수만큼 지급.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>적용 결과</strong></p>
@@ -231,15 +219,15 @@
 <tr><td>선택 상자</td><td>이용자가 보상 후보 중 선택</td></tr></tbody></table></div>
 <h3>사용 및 보상 선택</h3>
 <p>상자 선택 → 사용할 수량 설정 → 후보 보상 확인 → 보상 선택 → 확정 및 지급</p>
-<p>같은 선택 상자 3개를 지정하고 장비 A를 고르면 3개 모두에서 장비 A를 얻는다. 서로 다른 장비를 받고 싶다면 상자 수량을 나눠 사용한다.</p>
+<p>같은 선택 상자 3개를 지정하고 장비 A를 고르면 3개 모두에서 장비 A를 획득. 서로 다른 장비를 받고 싶다면 상자 수량을 나눠 사용.</p>
 <h3>선택형 보상의 처리 기준</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">정보</th><th scope="col">처리</th></tr></thead><tbody><tr><td>선택 후보</td><td>상자에서 확인 가능한 전체 보상 목록</td></tr>
 <tr><td>선택 대상</td><td>실제 지급할 한 종류의 보상</td></tr>
 <tr><td>상자 사용 수량</td><td>동일한 선택을 적용할 상자 개수</td></tr>
 <tr><td>지급 결과</td><td>선택한 후보의 지급 수량을 기준으로 확정</td></tr></tbody></table></div>
-<p>가방의 범용 일괄 개봉에서는 선택 상자를 제외하도록 설계했다. 사용자가 같은 상자의 수량을 직접 정했을 때만 동일한 보상 선택을 반복 적용해, 가방에 쌓인 상자가 한 번에 소모되는 일을 막는다.</p>
+<p>가방의 범용 일괄 개봉에서는 선택 상자를 제외하도록 설계. 사용자가 같은 상자의 수량을 직접 정했을 때만 동일한 보상 선택을 반복 적용해, 가방에 쌓인 상자가 한 번에 소모되는 일을 방지.</p>
 <h3>데이터와 운영 활용</h3>
-<p>상자 정의와 보상 후보를 분리해 판매 상품과 이벤트 보상에서 서로 다른 선택지를 구성할 수 있게 했다. UR 전설 장비 선택 상자는 3.5주년 특별 방송 보상에도 활용됐다.</p>
+<p>상자 정의와 보상 후보를 분리해 판매 상품과 이벤트 보상에 서로 다른 선택지 구성 가능. UR 전설 장비 선택 상자는 3.5주년 특별 방송 보상에도 활용.</p>
 <p><a href="https://game.naver.com/lounge/Browndust2/board/detail/8517208" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">3.5주년 보상 안내</a></p>
 <figure class="figure"><a class="figure-image" href="../../media/bm-select-box.jpg"><img src="../../media/bm-select-box.jpg" alt="선택한 상자 수량과 동일 보상이 반복 지급된다는 안내를 확인한 뒤 장비 선택" loading="lazy" decoding="async"></a><figcaption>선택한 상자 수량과 동일 보상이 반복 지급된다는 안내를 확인한 뒤 장비 선택</figcaption></figure>
 </div></details>
@@ -249,6 +237,7 @@
 <p><a href="../../projects/live-service/index.html">라이브 서비스 및 개선</a> · 업데이트 세팅 및 후속 개선</p>
 </section>
 </article>
+      </div>
     </div>
   </main>
   <dialog id="image-viewer" class="image-viewer" aria-label="이미지 확대">
@@ -258,7 +247,7 @@
       <figcaption hidden></figcaption>
     </figure>
   </dialog>
-<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span></div></footer>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 기획자</span></div></footer>
 <nav class="page-jump" aria-label="페이지 상하단 이동">
   <a href="#page-start" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></a>
   <a href="#page-end" aria-label="맨 아래로" title="맨 아래로"><span aria-hidden="true">↓</span></a>

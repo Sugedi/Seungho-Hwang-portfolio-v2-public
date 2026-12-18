@@ -6,20 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="플레이어의 행동 조건과 퀘스트 진행 상태를 연계하여 단계별 학습이 이루어지는 튜토리얼 시스템 설계·제작">
   <title>데우스 엑스 마키나 | 황승호</title>
-  <script>
-    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
-    function readPortfolioTheme() {
-      try {
-        const value = localStorage.getItem('portfolio-theme');
-        if (value === 'light' || value === 'dark') return value;
-      } catch {}
-      return 'system';
-    }
-    function applyPortfolioTheme(preference) {
-      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
-    }
-    applyPortfolioTheme(readPortfolioTheme());
-  </script>
+  <script src="../../assets/theme.js"></script>
   <link rel="stylesheet" href="../../assets/site.css">
   <script src="../../assets/site.js" defer></script>
 </head>
@@ -44,6 +31,7 @@
           <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
           <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
           <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+          <label><input type="radio" name="portfolio-theme" value="classic"> 클래식</label>
         </fieldset></div>
       </details>
     </div>
@@ -51,22 +39,6 @@
 </header>
 <span id="external-link-note" hidden>새 탭에서 열림</span>
 <main id="main" class="detail-page">
-    <div class="wrap"><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
-    <header class="wrap detail-hero">
-      <div class="detail-copy" data-layout-block="title-card">
-        <div class="detail-meta"><span class="tag tag-game">자체 제작</span><span>2024.02~03 · 기획</span></div>
-        <h1 id="project-heading">데우스 엑스 마키나</h1>
-        <p class="detail-intro">플레이어의 행동 조건과 퀘스트 진행 상태를 연계하여 단계별 학습이 이루어지는 튜토리얼 시스템 설계·제작</p>
-        <a class="video-link" href="https://youtu.be/-LwzN0EVxt4" aria-label="데우스 엑스 마키나 · 인게임 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> 인게임 영상</a>
-      </div>
-      <dl class="detail-facts" data-layout-block="facts-card">
-        <div class="detail-role">
-          <dt>담당 역할</dt>
-          <dd><strong>팀 작업</strong><span class="detail-role-scope">튜토리얼 · 퀘스트 시스템</span></dd>
-        </div>
-        <div><dt>형태</dt><dd>Unity · 3D 쿼터뷰 슈팅 어드벤처</dd></div><div><dt>기획 산출물</dt><dd>62쪽 튜토리얼 기획서 (2024.03 완성)</dd></div>
-      </dl>
-    </header>
     <div class="wrap article-layout">
       <aside class="article-sidebar" aria-label="작업 탐색">
         <nav class="toc" data-layout-block="toc-card" aria-label="페이지 목차">
@@ -74,7 +46,25 @@
           <ol><li><a href="#scale">설계 규모</a></li><li><a href="#goals">설계 목표</a></li><li><a href="#flow">튜토리얼 구조</a></li><li><a href="#case-studies">대표 설계 사례</a></li><li><a href="#systems">세부 시스템</a></li><li><a href="#collaboration">기획 및 제작 범위</a></li><li><a href="#resources">작업 자료</a></li></ol>
         </nav>
       </aside>
-      <article aria-label="데우스 엑스 마키나 설계 상세" class="article-body"><section class="article-section" aria-labelledby="scale"><h2 id="scale"><span class="section-icon" aria-hidden="true">📊</span>설계 규모</h2>
+      <div class="detail-content">
+        <div><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
+        <header class="detail-hero detail-hero-with-cover">
+          <div class="detail-copy" data-layout-block="title-card">
+            <div class="detail-meta"><span class="tag tag-game">자체 제작</span><span>2024.02~03 · 기획</span></div>
+            <h1 id="project-heading">데우스 엑스 마키나</h1>
+            <p class="detail-intro">플레이어의 행동 조건과 퀘스트 진행 상태를 연계하여 단계별 학습이 이루어지는 튜토리얼 시스템 설계·제작</p>
+            <a class="video-link" href="https://youtu.be/-LwzN0EVxt4" aria-label="데우스 엑스 마키나 · 인게임 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> 인게임 영상</a>
+          </div>
+          <figure class="detail-cover"><img src="../../media/deus-ex-machina-cover.jpg" alt=""></figure>
+          <dl class="detail-facts" data-layout-block="facts-card">
+            <div class="detail-role">
+              <dt>담당 역할</dt>
+              <dd><strong>팀 작업</strong><span class="detail-role-scope">튜토리얼 · 퀘스트 시스템</span></dd>
+            </div>
+            <div><dt>형태</dt><dd>Unity · 3D 쿼터뷰 슈팅 어드벤처</dd></div><div><dt>기획 산출물</dt><dd>62쪽 튜토리얼 기획서 (2024.03 완성)</dd></div>
+          </dl>
+        </header>
+        <article aria-label="데우스 엑스 마키나 설계 상세" class="article-body"><section class="article-section" aria-labelledby="scale"><h2 id="scale"><span class="section-icon" aria-hidden="true">📊</span>설계 규모</h2>
 <div class="columns">
 <div class="column">
 <div class="callout callout-neutral"><div class="callout-body">
@@ -127,15 +117,15 @@
 <details open id="case-studies-01" class="fold"><summary>01 · 전투 규칙을 전투 직전에 알려주고 직접 실습</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>설계 과제</strong></p>
-<p>기획서에 기록된 오픈 테스트에서 일부 플레이어가 자동 조준 보정이나 구르기 무적 시간을 알아차리지 못했다. 규칙을 처음부터 한꺼번에 설명하면, 실제 적을 만났을 때 어떻게 써야 하는지 연결하기 어려울 수 있었다.</p>
+<p>기획서에 기록된 오픈 테스트에서 일부 플레이어가 자동 조준 보정이나 구르기 무적 시간을 알아차리지 못한 사례 확인. 규칙을 초반에 한꺼번에 안내하면 실제 적을 만났을 때 적용하기 어려울 가능성.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>전투 단계가 부여되면 목표를 먼저 안내하고, 지정 위치에 도달했을 때 몬스터를 카메라로 강조한 뒤 전투 규칙을 설명하도록 했다. 대사가 끝나면 조작을 돌려주고, 해당 몬스터를 쓰러뜨렸을 때 전리품 단계로 넘어가도록 명세했다.</p>
+<p>전투 단계의 목표를 먼저 안내하고, 지정 위치에 도달하면 몬스터를 카메라로 강조한 뒤 전투 규칙 설명. 대사 종료 후 조작을 복구하고, 해당 몬스터 처치 시 전리품 단계로 넘어가도록 명세.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>설계 결과</strong></p>
-<p>전투 실습 한 단계를 ‘목표 부여 → 지정 위치 도달 → 몬스터 처치’로 정의했다. 처치 직후에는 시간을 멈춰 아이템이 떨어진 장면을 보여주고, 전리품 안내가 끝나면 다시 움직여 직접 줍도록 설계했다.</p>
+<p>전투 실습 한 단계를 ‘목표 부여 → 지정 위치 도달 → 몬스터 처치’로 정의. 처치 직후에는 시간을 멈춰 아이템이 떨어진 장면을 보여주고, 전리품 안내가 끝나면 다시 움직여 직접 줍도록 설계.</p>
 </div></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">구분</th><th scope="col">전투 실습 사례</th></tr></thead><tbody><tr><td>부여</td><td>전투 학습 단계 도달</td></tr>
 <tr><td>시작</td><td>지정 위치 도달</td></tr>
@@ -147,15 +137,15 @@
 <details open id="case-studies-02" class="fold"><summary>02 · 퀘스트 상태와 월드 오브젝트 연동</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>설계 과제</strong></p>
-<p>백스테이지에는 거울·문·작업대가 함께 있다. 첫 대화가 끝난 뒤 다음 목표를 놓친 플레이어가 거울을 다시 눌렀을 때, 처음 설명을 다시 보여주는 대신 지금 갈 곳을 알려줄 필요가 있었다.</p>
+<p>백스테이지에는 거울·문·작업대 배치. 첫 대화 이후 다음 목표를 놓친 플레이어가 거울에 다시 말을 걸면 현재 목적지를 확인할 수 있는 안내 필요.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>거울과 처음 대화한 뒤 퀘스트 창을 열고 스테이지로 가는 문을 활성화했다. 거울에 다시 말을 걸면 문으로 이동하라고 안내한다. 작업대는 스테이지에서 재료를 얻고 백스테이지로 돌아오는 강화 실습까지 비활성 상태로 두도록 설계했다.</p>
+<p>거울과 처음 대화한 뒤 퀘스트 창을 열고 스테이지로 가는 문을 활성화. 거울에 다시 말을 걸면 문으로 이동하라고 안내. 작업대는 스테이지에서 재료를 얻고 백스테이지로 돌아오는 강화 실습까지 비활성 상태로 두도록 설계.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>설계 결과</strong></p>
-<p>퀘스트 창의 튜토리얼 영역이 현재 단계의 목표를 표시하도록 하고, 같은 진행 상태에 맞춰 문과 작업대의 사용 조건을 정의했다. 안내를 지나쳐도 거울에서 다음 행동을 다시 확인할 수 있다.</p>
+<p>퀘스트 창의 튜토리얼 영역에 현재 단계의 목표 표시. 같은 진행 상태에 맞춰 문과 작업대의 사용 조건을 정의하고, 안내를 지나쳐도 거울에서 다음 행동 재확인 가능.</p>
 </div></div>
 <p>튜토리얼 기획서 42~44쪽.</p>
 </div></details>
@@ -171,7 +161,7 @@
 <tr><td>보물상자</td><td>보상 위치 인지 및 획득</td></tr>
 <tr><td>문</td><td>저장·백스테이지 이동</td></tr>
 <tr><td>능력 강화</td><td>작업대에서 원하는 능력 강화</td></tr></tbody></table></div>
-<p>백스테이지에서 이동과 거울 상호작용을 익힌 뒤, 스테이지에서 전투와 퍼즐을 수행한다. 그 과정에서 모은 영혼 조각을 들고 백스테이지로 돌아와 작업대에서 원하는 능력을 강화하도록 연결했다.</p>
+<p>백스테이지에서 이동과 거울 상호작용을 익힌 뒤, 스테이지에서 전투와 퍼즐을 수행. 그 과정에서 모은 영혼 조각을 들고 백스테이지로 돌아와 작업대에서 원하는 능력을 강화하도록 연결.</p>
 </div></details>
 <details open id="systems-02" class="fold"><summary>02 · 튜토리얼 조건 및 데이터 구조</summary><div class="fold-body">
 <p><strong>학습 내용과 조건을 분리하여 단계별로 필요한 동작 정의</strong></p>
@@ -195,7 +185,7 @@
 <div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
 <p>단계 부여 → 시작 조건 충족 → 안내 및 실습 → 완료 조건 확인 → 다음 단계</p>
 </div></div>
-<p>시작과 완료에 같은 6종 조건을 사용할 수 있게 하고, 조건 유형과 대상은 따로 지정하도록 명세했다. 전투의 시작에는 ‘위치 도달 + 목표 지점’, 완료에는 ‘몬스터 처치 + 튜토리얼 몬스터’를 연결한다. 대사 번호는 ‘다음’을 누를 때만 늘어나고, 해당 단계의 대사가 모두 끝나면 첫 번호로 초기화한다.</p>
+<p>시작과 완료에 같은 6종 조건을 사용할 수 있게 하고, 조건 유형과 대상은 따로 지정하도록 명세. 전투의 시작에는 ‘위치 도달 + 목표 지점’, 완료에는 ‘몬스터 처치 + 튜토리얼 몬스터’를 연결. 대사 번호는 ‘다음’을 누를 때만 늘어나고, 해당 단계의 대사가 모두 끝나면 첫 번호로 초기화.</p>
 </div></details>
 <details open id="systems-03" class="fold"><summary>03 · 퀘스트 UI 및 상호작용 규칙</summary><div class="fold-body">
 <p><strong>현재 목표와 월드의 상태를 함께 갱신하는 진행 안내</strong></p>
@@ -227,17 +217,18 @@
 <tr><td>몬스터 처치</td><td>시간 정지 후 전리품 안내, 대사 종료 후 재개</td></tr>
 <tr><td>퍼즐·보물상자·문 단계 완료</td><td>진행 단계와 부활 위치 저장</td></tr>
 <tr><td>스테이지 재진입</td><td>이미 완료한 단계의 차단 벽 제거 상태 유지</td></tr></tbody></table></div>
-<p>전리품 단계와 보물상자 단계의 체크포인트에 다음 학습 단계, 부활 위치, 소지 영혼 조각을 저장하도록 했다. 다시 스테이지에 들어오면 진행 단계에 따라 이미 제거한 벽은 복원하지 않아, 해결한 퍼즐이나 완료한 전투를 다시 요구하지 않도록 명세했다.</p>
+<p>전리품 단계와 보물상자 단계의 체크포인트에 다음 학습 단계, 부활 위치, 소지 영혼 조각 저장. 스테이지 재진입 시 진행 단계에 따라 이미 제거한 벽은 복원 대상에서 제외해, 해결한 퍼즐이나 완료한 전투를 다시 요구하지 않도록 명세.</p>
 </div></details>
 </section>
 <section class="article-section" aria-labelledby="collaboration"><h2 id="collaboration"><span class="section-icon" aria-hidden="true">🤝</span>기획 및 제작 범위</h2>
-<ul><li>팀은 Unity로 3D 쿼터뷰 슈팅 어드벤처를 제작했다. 나는 그 안에서 튜토리얼과 퀘스트 시스템의 설계·제작을 맡았다.</li><li>단계별 진행 및 시작·완료 조건, 데이터 구조, UI 표시, 오브젝트 상호작용 동작 명세 작성.</li><li>전투 실습과 퍼즐·보상 연출의 진행 흐름 구성.</li></ul>
+<ul><li>팀은 Unity로 3D 쿼터뷰 슈팅 어드벤처를 제작. 나는 그 안에서 튜토리얼과 퀘스트 시스템의 설계·제작을 담당.</li><li>단계별 진행 및 시작·완료 조건, 데이터 구조, UI 표시, 오브젝트 상호작용 동작 명세 작성.</li><li>전투 실습과 퍼즐·보상 연출의 진행 흐름 구성.</li></ul>
 </section>
 <section class="article-section" aria-labelledby="resources"><h2 id="resources"><span class="section-icon" aria-hidden="true">🎥</span>작업 자료</h2>
 <p><a href="https://youtu.be/-LwzN0EVxt4" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">인게임 영상</a></p>
 <p><strong>튜토리얼 기획서</strong>　황승호 작성 · 62쪽</p>
 </section>
 </article>
+      </div>
     </div>
   </main>
   <dialog id="image-viewer" class="image-viewer" aria-label="이미지 확대">
@@ -247,7 +238,7 @@
       <figcaption hidden></figcaption>
     </figure>
   </dialog>
-<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span></div></footer>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 기획자</span></div></footer>
 <nav class="page-jump" aria-label="페이지 상하단 이동">
   <a href="#page-start" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></a>
   <a href="#page-end" aria-label="맨 아래로" title="맨 아래로"><span aria-hidden="true">↓</span></a>

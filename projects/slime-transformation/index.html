@@ -6,20 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="몬스터 변신을 전투 성장과 탐험 기능에 연결하고, 보조 콘텐츠의 보상이 메인 모험으로 순환하도록 설계한 팀 제작 RPG">
   <title>슬라임의 변신은 무죄 | 황승호</title>
-  <script>
-    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
-    function readPortfolioTheme() {
-      try {
-        const value = localStorage.getItem('portfolio-theme');
-        if (value === 'light' || value === 'dark') return value;
-      } catch {}
-      return 'system';
-    }
-    function applyPortfolioTheme(preference) {
-      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
-    }
-    applyPortfolioTheme(readPortfolioTheme());
-  </script>
+  <script src="../../assets/theme.js"></script>
   <link rel="stylesheet" href="../../assets/site.css">
   <script src="../../assets/site.js" defer></script>
 </head>
@@ -44,6 +31,7 @@
           <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
           <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
           <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+          <label><input type="radio" name="portfolio-theme" value="classic"> 클래식</label>
         </fieldset></div>
       </details>
     </div>
@@ -51,22 +39,6 @@
 </header>
 <span id="external-link-note" hidden>새 탭에서 열림</span>
 <main id="main" class="detail-page">
-    <div class="wrap"><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
-    <header class="wrap detail-hero">
-      <div class="detail-copy" data-layout-block="title-card">
-        <div class="detail-meta"><span class="tag tag-game">자체 제작</span></div>
-        <h1 id="project-heading">슬라임의 변신은 무죄</h1>
-        <p class="detail-intro">몬스터 변신을 전투 성장과 탐험 기능에 연결하고, 보조 콘텐츠의 보상이 메인 모험으로 순환하도록 설계한 팀 제작 RPG</p>
-        <a class="video-link" href="https://youtu.be/u-zaqy8Jqjg" aria-label="슬라임의 변신은 무죄 · 인게임 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> 인게임 영상</a>
-      </div>
-      <dl class="detail-facts" data-layout-block="facts-card">
-        <div class="detail-role">
-          <dt>담당 역할</dt>
-          <dd><strong>팀 작업</strong><span class="detail-role-scope">팀 PD · 콘텐츠 순환 및 레벨 기획</span></dd>
-        </div>
-        <div><dt>기획 시기</dt><dd>2023년 10~11월</dd></div><div><dt>플랫폼</dt><dd>펑크랜드 · 출시</dd></div>
-      </dl>
-    </header>
     <div class="wrap article-layout">
       <aside class="article-sidebar" aria-label="작업 탐색">
         <nav class="toc" data-layout-block="toc-card" aria-label="페이지 목차">
@@ -74,7 +46,25 @@
           <ol><li><a href="#goals">설계 목표</a></li><li><a href="#flow">핵심 플레이 구조</a></li><li><a href="#case-studies">대표 설계 사례</a></li><li><a href="#systems">세부 시스템 기획</a></li><li><a href="#collaboration">본인 기획 범위</a></li></ol>
         </nav>
       </aside>
-      <article aria-label="슬라임의 변신은 무죄 설계 상세" class="article-body"><p><a href="https://punkland.io/game/detail/109527" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">펑크랜드 게임 페이지</a></p>
+      <div class="detail-content">
+        <div><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
+        <header class="detail-hero detail-hero-with-cover">
+          <div class="detail-copy" data-layout-block="title-card">
+            <div class="detail-meta"><span class="tag tag-game">자체 제작</span></div>
+            <h1 id="project-heading">슬라임의 변신은 무죄</h1>
+            <p class="detail-intro">몬스터 변신을 전투 성장과 탐험 기능에 연결하고, 보조 콘텐츠의 보상이 메인 모험으로 순환하도록 설계한 팀 제작 RPG</p>
+            <a class="video-link" href="https://youtu.be/u-zaqy8Jqjg" aria-label="슬라임의 변신은 무죄 · 인게임 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> 인게임 영상</a>
+          </div>
+          <figure class="detail-cover"><img src="../../media/slime-transformation-cover.jpg" alt=""></figure>
+          <dl class="detail-facts" data-layout-block="facts-card">
+            <div class="detail-role">
+              <dt>담당 역할</dt>
+              <dd><strong>팀 작업</strong><span class="detail-role-scope">팀 PD · 콘텐츠 순환 및 레벨 기획</span></dd>
+            </div>
+            <div><dt>기획 시기</dt><dd>2023년 10~11월</dd></div><div><dt>플랫폼</dt><dd>펑크랜드 · 출시</dd></div>
+          </dl>
+        </header>
+        <article aria-label="슬라임의 변신은 무죄 설계 상세" class="article-body"><p><a href="https://punkland.io/game/detail/109527" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">펑크랜드 게임 페이지</a></p>
 <section class="article-section" aria-labelledby="goals"><h2 id="goals"><span class="section-icon" aria-hidden="true">🎯</span>설계 목표</h2>
 <div class="columns">
 <div class="column">
@@ -106,32 +96,32 @@
 <details open id="case-studies-01" class="fold"><summary>01 · 변신 능력을 얻으면 지나온 맵에서 새 길이 열린다</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>설계 과제</strong></p>
-<p>몬스터를 처치해 변신 능력을 얻어도 쓰임새가 전투에만 있으면, 플레이어는 새 능력을 얻은 뒤 이전 지역으로 돌아갈 이유가 적다. 처음 탐험할 때 발견한 장애물이 이후의 목표가 되도록 연결하고자 했다.</p>
+<p>변신 능력의 쓰임새가 전투에만 있으면 새 능력을 얻은 뒤 이전 지역으로 돌아갈 이유가 부족. 처음 탐험할 때 본 장애물을 이후의 탐험 목표로 연결하려는 의도.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>일부 지름길과 숨겨진 공간은 처음 방문했을 때 입구를 볼 수 있게 하되, 필요한 스킬을 얻은 뒤 열도록 레벨을 설계했다. 예를 들어 나무로 막힌 길은 다른 구역에서 나무베기를 얻은 뒤 되돌아와 진입한다.</p>
+<p>일부 지름길과 숨겨진 공간은 처음 방문했을 때 입구를 볼 수 있게 하되, 필요한 스킬을 얻은 뒤 열도록 레벨을 설계. 예를 들어 나무로 막힌 길은 다른 구역에서 나무베기를 얻은 뒤 되돌아와 진입.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>설계 결과</strong></p>
-<p>전체 맵 기획서에 스킬 획득 지점과 되돌아가는 경로를 표시했다. 맵 요소와 스테이지 표에는 어떤 장애물이 어떤 능력이나 보상을 요구하는지 정리해, 개별 맵을 만들 때도 해금 흐름을 확인할 수 있게 했다.</p>
+<p>전체 맵 기획서에 스킬 획득 지점과 되돌아가는 경로 표시. 맵 요소와 스테이지 표에는 장애물별 필요 능력과 보상을 정리해, 개별 맵 제작 시에도 해금 흐름 확인 가능.</p>
 </div></div>
 <h3>탐험 동선</h3>
 <p>숨겨진 길 발견 → 현재 능력으로 진입 불가 → 다른 지역 탐험 → 필요한 변신 스킬 획득 → 기존 지역 재방문</p>
-<p>변신 능력을 얻는 순서가 전투 성장 순서이면서, 지나온 지역을 다시 열어 보는 순서가 되도록 연결했다.</p>
+<p>변신 능력을 얻는 순서가 전투 성장 순서이면서, 지나온 지역을 다시 열어 보는 순서가 되도록 연결.</p>
 </div></details>
 <details open id="case-studies-02" class="fold"><summary>02 · 보스 진행에 맞춰 회복과 강화의 수급처를 연다</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>설계 과제</strong></p>
-<p>첫 보스 전에는 기본 조작과 성장을 배우는 데 집중한다. 이후에는 연속 도전으로 포션이 부족해지고, 후반에는 공략을 알아도 장비 성능이 부족해 막힐 수 있다고 봤다. 두 상황에서 필요한 보상이 달라 보조 활동의 역할도 달리 잡았다.</p>
+<p>첫 보스 전에는 기본 조작과 성장을 배우는 데 집중. 이후에는 연속 도전으로 포션이 부족해지고, 후반에는 공략을 알아도 장비 성능이 부족해 막힐 수 있다고 판단. 두 상황에서 필요한 보상이 달라 보조 활동의 역할도 달리 설정.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>첫 보스 클리어 뒤에는 함정을 피해 목적지에 도달하는 ‘인내의 숲’을 열어 포션을 얻도록 했다. 두 번째 보스 뒤에는 ‘무한의 탑’을 열어 이전에 만난 몬스터를 다시 상대하고, 얻은 강화 재료와 장신구로 다음 메인 지역을 준비하도록 설계했다.</p>
+<p>첫 보스 클리어 후 함정을 피해 목적지에 도달하는 ‘인내의 숲’을 열어 포션 수급. 두 번째 보스 클리어 후 ‘무한의 탑’을 열어 기존 몬스터에 다시 도전하고, 강화 재료와 장신구로 다음 메인 지역을 준비하도록 설계.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>설계 결과</strong></p>
-<p>팀 PD로 콘텐츠 순환 기획서를 작성했다. 메인 진행을 기준으로 콘텐츠별 해금 조건, 공급하는 자원, 그 자원을 쓸 다음 목표를 명시했다.</p>
+<p>팀 PD로 콘텐츠 순환 기획서를 작성. 메인 진행을 기준으로 콘텐츠별 해금 조건, 공급하는 자원, 그 자원을 쓸 다음 목표를 명시.</p>
 </div></div>
 <h3>진행 구간별 목표</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">해금 기준</th><th scope="col">당시 필요한 것</th><th scope="col">열리는 기능</th></tr></thead><tbody><tr><td>첫 전투 후</td><td>다음 수집 목표 확인</td><td>도감</td></tr>
@@ -161,7 +151,7 @@
 <tr><td>보상·안전</td><td>보물상자, 세이브 포인트</td></tr></tbody></table></div>
 <h3>상호작용 기믹</h3>
 <ul><li>나무베기 스킬을 활용한 장애물 통과.</li><li>파이어볼 스킬을 가진 상태에서 화로와 상호작용하면 점화 진행이 올라가고, 모든 화로에 불을 붙이면 열쇠를 받도록 설계.</li><li>몬스터가 소환되는 함정에서 모든 몬스터를 처치한 뒤 탈출 조건 충족.</li></ul>
-<p>나무는 스킬 보유 여부로 진입을 판정하고, 화로는 스킬을 보유한 뒤 여러 오브젝트의 상호작용을 완료해야 열쇠를 주는 식으로 기믹마다 다른 조건을 뒀다.</p>
+<p>나무는 스킬 보유 여부로 진입을 판정하고, 화로는 스킬을 보유한 뒤 여러 오브젝트의 상호작용을 완료해야 열쇠를 주는 식으로 기믹마다 다른 조건을 배치.</p>
 </div></details>
 <details open id="systems-03" class="fold"><summary>03 · 콘텐츠 해금 및 성장 경제</summary><div class="fold-body">
 <p><strong>메인 모험을 중심으로 성장 자원 및 파생 콘텐츠를 개방</strong></p>
@@ -170,7 +160,7 @@
 <tr><td>인내의 숲</td><td>함정 회피 도전 및 회복 아이템 수급</td></tr>
 <tr><td>무한의 탑</td><td>강화 재료·장신구 수급 및 기록 경쟁</td></tr>
 <tr><td>도감</td><td>수집 조건 달성에 따른 성장 보상</td></tr></tbody></table></div>
-<p>각 보조 활동의 보상이 다음 메인 도전에 어떻게 쓰이는지는 <a href="#case-studies-02">대표 사례 02의 해금표</a>에 정리했다.</p>
+<p>보조 활동의 보상이 다음 메인 도전에 연결되는 방식은 <a href="#case-studies-02">대표 사례 02의 해금표</a> 참고.</p>
 </div></details>
 <details open id="systems-04" class="fold"><summary>04 · 퀘스트·상점·도감</summary><div class="fold-body">
 <p><strong>모험의 진행 상태와 재화·아이템 관리를 보조하는 기반 시스템 공동 기획</strong></p>
@@ -178,13 +168,13 @@
 </div></details>
 <details open id="systems-05" class="fold"><summary>05 · 레벨 제작 및 데이터 명세</summary><div class="fold-body">
 <p><strong>맵 디자인을 실제 스테이지 구성 정보로 정리</strong></p>
-<p>직접 작성한 레벨 기획서에 전체 맵, 맵 작성 규칙, 구상도, 장애물 극복 방법과 스테이지 목록을 정리했다.</p>
+<p>직접 작성한 레벨 기획서에 전체 맵, 맵 작성 규칙, 구상도, 장애물 극복 방법과 스테이지 목록을 정리.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">정보</th><th scope="col">활용</th></tr></thead><tbody><tr><td>스테이지 번호·명칭·난도</td><td>맵 구분 및 진행 구성</td></tr>
 <tr><td>퀘스트·NPC</td><td>지역별 진행 목표와 상호작용</td></tr>
 <tr><td>몬스터·함정</td><td>전투 및 위험 요소 배치</td></tr>
 <tr><td>필수 드랍 아이템</td><td>다음 진행과 기믹 해금</td></tr>
 <tr><td>효과·연출</td><td>지역별 추가 표현</td></tr></tbody></table></div>
-<p>스테이지별 퀘스트·NPC·몬스터·함정과 필수 드랍을 한 행에 정리했다. 다음 길에 열쇠가 필요하다면, 어느 구간에서 어떤 퀘스트나 몬스터를 거쳐 얻는지 맵과 스테이지 정보를 함께 확인할 수 있다.</p>
+<p>스테이지별 퀘스트·NPC·몬스터·함정과 필수 드랍을 한 행에 정리. 다음 길을 열 열쇠가 필요한 경우, 획득 구간과 관련 퀘스트·몬스터를 맵과 스테이지 표에서 함께 확인 가능.</p>
 </div></details>
 <details open id="systems-06" class="fold"><summary>06 · 유료화 상품 공동 기획</summary><div class="fold-body">
 <p><strong>플레이 중 발생하는 다양한 이용 요구를 상품으로 연결</strong></p>
@@ -194,13 +184,14 @@
 <tr><td>캐릭터 스킨</td><td>외형 선택 및 개성 표현</td></tr>
 <tr><td>변신 관련 상품</td><td>변신 아이템 획득</td></tr>
 <tr><td>도전 콘텐츠 재입장</td><td>반복 도전 요구</td></tr></tbody></table></div>
-<p>공동 기획에서는 보스전에서 즉시 이어가는 부활과, 필드 탐험 중 미리 부활 위치를 지정하는 아이템을 서로 다른 재도전 상황으로 다뤘다.</p>
+<p>공동 기획에서는 보스전에서 즉시 이어가는 부활과, 필드 탐험 중 미리 부활 위치를 지정하는 아이템을 서로 다른 재도전 상황으로 검토.</p>
 </div></details>
 </section>
 <section class="article-section" aria-labelledby="collaboration"><h2 id="collaboration"><span class="section-icon" aria-hidden="true">🤝</span>본인 기획 범위</h2>
-<ul><li><strong>직접 작성</strong> — 팀 PD로 콘텐츠 순환 구조를 설계하고, 전체 맵과 레벨 작성 규칙 및 스테이지 구성 문서를 작성했다.</li><li><strong>공동 기획</strong> — 전투·변신과 퀘스트·상점·도감 등 시스템 및 유료화 상품안을 팀원들과 작성했다.</li><li><strong>팀 결과</strong> — 펑크랜드에 게임을 출시했다.</li></ul>
+<ul><li><strong>직접 작성</strong> — 팀 PD로 콘텐츠 순환 구조를 설계하고, 전체 맵과 레벨 작성 규칙 및 스테이지 구성 문서를 작성.</li><li><strong>공동 기획</strong> — 전투·변신과 퀘스트·상점·도감 등 시스템 및 유료화 상품안을 팀원들과 작성.</li><li><strong>팀 결과</strong> — 펑크랜드에 게임을 출시.</li></ul>
 </section>
 </article>
+      </div>
     </div>
   </main>
   <dialog id="image-viewer" class="image-viewer" aria-label="이미지 확대">
@@ -210,7 +201,7 @@
       <figcaption hidden></figcaption>
     </figure>
   </dialog>
-<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span></div></footer>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 기획자</span></div></footer>
 <nav class="page-jump" aria-label="페이지 상하단 이동">
   <a href="#page-start" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></a>
   <a href="#page-end" aria-label="맨 아래로" title="맨 아래로"><span aria-hidden="true">↓</span></a>

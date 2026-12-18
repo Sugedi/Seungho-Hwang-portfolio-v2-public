@@ -6,20 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="라이브 서비스의 보상 손실·반복 조작·선택 제약을 발견하고 기존 시스템의 규칙과 UX를 개선한 실무 사례">
   <title>라이브 서비스 및 개선 | 황승호</title>
-  <script>
-    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
-    function readPortfolioTheme() {
-      try {
-        const value = localStorage.getItem('portfolio-theme');
-        if (value === 'light' || value === 'dark') return value;
-      } catch {}
-      return 'system';
-    }
-    function applyPortfolioTheme(preference) {
-      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
-    }
-    applyPortfolioTheme(readPortfolioTheme());
-  </script>
+  <script src="../../assets/theme.js"></script>
   <link rel="stylesheet" href="../../assets/site.css">
   <script src="../../assets/site.js" defer></script>
 </head>
@@ -44,6 +31,7 @@
           <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
           <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
           <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+          <label><input type="radio" name="portfolio-theme" value="classic"> 클래식</label>
         </fieldset></div>
       </details>
     </div>
@@ -51,22 +39,6 @@
 </header>
 <span id="external-link-note" hidden>새 탭에서 열림</span>
 <main id="main" class="detail-page">
-    <div class="wrap"><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
-    <header class="wrap detail-hero">
-      <div class="detail-copy" data-layout-block="title-card">
-        <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span></div>
-        <h1 id="project-heading">라이브 서비스 및 개선</h1>
-        <p class="detail-intro">라이브 서비스의 보상 손실·반복 조작·선택 제약을 발견하고 기존 시스템의 규칙과 UX를 개선한 실무 사례</p>
-        
-      </div>
-      <dl class="detail-facts" data-layout-block="facts-card">
-        <div class="detail-role">
-          <dt>담당 역할</dt>
-          <dd><strong>실무 기획</strong><span class="detail-role-scope">시스템 기획 · 라이브 개선</span></dd>
-        </div>
-        <div><dt>협업</dt><dd>클라이언트 · 서버 · UI · QA · 운영</dd></div><div><dt>업무</dt><dd>정기 업데이트 및 후속 개선</dd></div>
-      </dl>
-    </header>
     <div class="wrap article-layout">
       <aside class="article-sidebar" aria-label="작업 탐색">
         <nav class="toc" data-layout-block="toc-card" aria-label="페이지 목차">
@@ -74,7 +46,25 @@
           <ol><li><a href="#improvement-areas">주요 개선 영역</a></li><li><a href="#case-studies">대표 실무 설계 사례</a></li><li><a href="#systems">추가 실무 설계</a></li><li><a href="#operations">라이브 운영 및 협업 경험</a></li></ol>
         </nav>
       </aside>
-      <article aria-label="라이브 서비스 및 개선 설계 상세" class="article-body"><section class="article-section" aria-labelledby="improvement-areas"><h2 id="improvement-areas"><span class="section-icon" aria-hidden="true">🎯</span>주요 개선 영역</h2>
+      <div class="detail-content">
+        <div><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
+        <header class="detail-hero detail-hero-with-cover">
+          <div class="detail-copy" data-layout-block="title-card">
+            <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span></div>
+            <h1 id="project-heading">라이브 서비스 및 개선</h1>
+            <p class="detail-intro">라이브 서비스의 보상 손실·반복 조작·선택 제약을 발견하고 기존 시스템의 규칙과 UX를 개선한 실무 사례</p>
+            
+          </div>
+          <figure class="detail-cover"><img src="../../media/live-shop-items.jpg" alt=""></figure>
+          <dl class="detail-facts" data-layout-block="facts-card">
+            <div class="detail-role">
+              <dt>담당 역할</dt>
+              <dd><strong>실무 기획</strong><span class="detail-role-scope">시스템 기획 · 라이브 개선</span></dd>
+            </div>
+            <div><dt>협업</dt><dd>클라이언트 · 서버 · UI · QA · 운영</dd></div><div><dt>업무</dt><dd>정기 업데이트 및 후속 개선</dd></div>
+          </dl>
+        </header>
+        <article aria-label="라이브 서비스 및 개선 설계 상세" class="article-body"><section class="article-section" aria-labelledby="improvement-areas"><h2 id="improvement-areas"><span class="section-icon" aria-hidden="true">🎯</span>주요 개선 영역</h2>
 <div class="columns">
 <div class="column">
 <div class="callout callout-neutral"><div class="callout-body">
@@ -100,15 +90,15 @@
 <details open id="case-studies-01" class="fold"><summary>01 · 경영 관리 정산 개선 — 생산 시간 손실 방지</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>문제 상황</strong></p>
-<p>글루피 다이너와 낚시 통발은 정산할 때 보상을 지급하고 누적 시간을 초기화했다. 보상을 받을 수 있는 시점에 눌러도 다음 생산까지 이미 기다린 시간이 사라져, 유저가 손해를 피하려면 수령 시점을 따로 맞춰야 했다.</p>
+<p>글루피 다이너와 낚시 통발은 정산 시 보상을 지급하고 누적 시간을 초기화하는 방식. 다음 생산까지 이미 기다린 시간이 사라져 손해를 피하려면 수령 시점을 직접 맞춰야 하는 불편.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>영지의 정산 방식을 참고해 보상 산정에 쓴 시간만 누적 시간에서 차감하도록 했다. 통발은 어획 주기 하나로 계산하고, 생산 주기가 여러 개인 글루피 다이너는 가장 긴 주기를 기준으로 정산 구간을 맞췄다.</p>
+<p>영지의 정산 방식을 참고해 보상 산정에 사용한 시간만 누적 시간에서 차감하도록 설계. 통발은 단일 어획 주기, 글루피 다이너는 여러 생산 주기 중 가장 긴 주기를 기준으로 정산 구간 설정.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>적용 결과</strong></p>
-<p>2026년 11월 5일 글루피 다이너와 낚시 통발에 적용했다. 보상 수령 뒤에도 남은 시간이 다음 생산으로 이어져, 생산 주기가 딱 맞는 시점을 기다릴 필요가 줄었다.</p>
+<p>2026년 11월 5일 글루피 다이너와 낚시 통발에 적용. 보상 수령 뒤에도 남은 시간이 다음 생산으로 이어져, 생산 주기가 딱 맞는 시점을 기다릴 필요가 감소.</p>
 </div></div>
 <h3>정산 방식의 변화</h3>
 <div class="columns">
@@ -129,21 +119,20 @@
 <div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
 <p>누적 생산 시간 → 완료된 생산 구간 정산 → 보상 지급 → 미완료 시간 유지 → 다음 생산 재개</p>
 </div></div>
-<p>주기가 10분인 생산을 27분 시점에 정산한다고 가정하면, 20분치 보상을 지급하고 7분을 다음 주기로 넘기는 방식이다. 글루피 다이너의 경우 여러 재화의 지급량을 같은 정산 구간에서 각각 계산한다.</p>
+<p>주기가 10분인 생산을 27분 시점에 정산한다고 가정하면, 20분치 보상을 지급하고 7분을 다음 주기로 넘기는 방식. 글루피 다이너의 경우 여러 재화의 지급량을 같은 정산 구간에서 각각 계산.</p>
 <h3>적용 대상</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">콘텐츠</th><th scope="col">개선 범위</th></tr></thead><tbody><tr><td>글루피 다이너</td><td>가장 긴 생산 주기를 채운 구간을 차감하고, 그 구간에 해당하는 재화별 보상을 지급</td></tr>
 <tr><td>낚시 통발</td><td>완료한 어획 횟수만큼 보상을 지급하고, 채우지 못한 주기는 이월</td></tr>
 <tr><td>레벨업 정산</td><td>다이너 또는 선박 레벨업으로 정산될 때는 잔여 시간을 이월하지 않고 초기화하도록 설계</td></tr></tbody></table></div>
-<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%8B55th-developer-notes-november-update/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">11월 개발자 노트</a> · <a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2november-4-utc-routine-maintenance-and-update/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">정산 개선 업데이트 안내</a></p>
 </div></details>
 <details open id="case-studies-02" class="fold"><summary>02 · 랭킹 탐색 개선 — 내 순위와 주요 순위로 바로 이동</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>문제 상황</strong></p>
-<p>마물 추적자 랭킹이 100위에서 1,000위까지 늘어나면서 내 앞뒤 유저와 점수 차를 보거나 1위와 1,000위의 점수를 비교하려면 긴 목록을 직접 이동해야 했다.</p>
+<p>마물 추적자 랭킹이 100위에서 1,000위까지 늘어나면서, 내 앞뒤 이용자와의 점수 차나 1위와 1,000위의 점수를 비교할 때 긴 목록을 직접 이동해야 하는 불편.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>이동 목표를 내 순위·목록 맨 위·목록 맨 아래로 나눴다. 내 순위 이동은 목록에 내 기록이 있을 때만 제공하고, 이동하면 내 기록 아래의 경쟁자 점수도 함께 볼 수 있도록 내 행을 화면 맨 위에 맞추는 기준을 잡았다.</p>
+<p>이동 목표를 내 순위·목록 맨 위·목록 맨 아래로 구분. 내 순위 이동은 목록에 내 기록이 있을 때만 제공하고, 이동하면 내 기록 아래의 경쟁자 점수도 함께 볼 수 있도록 내 행을 화면 맨 위에 맞추는 기준을 설정.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>적용 결과</strong></p>
@@ -195,7 +184,7 @@
 <p><a href="../../projects/fishing/index.html">낚시</a> · 관련 수급 및 상점 설계</p>
 <h3>공통 상점 설계에서 고려한 범위</h3>
 <p>기존 필드 상점 접근과 홈 화면 접근을 병행하면서도 동일한 판매 대상과 구매 상태를 유지해야 함. 메뉴를 추가할 때 각 콘텐츠의 재화 종류, 상품 구성 및 구매 제한이 별도의 상품처럼 중복 적용되지 않도록 검토.</p>
-<p>기획서에서 기존 필드 진입 경로도 콘텐츠 상점의 해당 탭으로 연결하는 방안을 검토했다. 공통 메뉴로 옮기는 콘텐츠별로 기존 상품의 구매 제한과 초기화 시점이 어떻게 이어질지도 함께 확인했다.</p>
+<p>기획서에서 기존 필드 진입 경로도 콘텐츠 상점의 해당 탭으로 연결하는 방안을 검토. 공통 메뉴로 옮기는 콘텐츠별로 기존 상품의 구매 제한과 초기화 시점이 어떻게 이어질지도 함께 확인.</p>
 <figure class="figure"><a class="figure-image" href="../../media/live-shop-items.jpg"><img src="../../media/live-shop-items.jpg" alt="콘텐츠 상점 탭에서 상품 목록과 비용을 확인" loading="lazy" decoding="async"></a><figcaption>콘텐츠 상점 탭에서 상품 목록과 비용을 확인</figcaption></figure>
 </div></details>
 <details open id="systems-02" class="fold"><summary>02 · 유료 다이아 사용 표시 개선</summary><div class="fold-body">
@@ -231,7 +220,6 @@
 </div></details>
 <details open id="systems-06" class="fold"><summary>06 · 코스튬별 스킬 컷씬 설정</summary><div class="fold-body">
 <p>전체 컷씬을 일괄 설정하면 선호하는 코스튬만 감상하기 어려움. 캐릭터 하위 메뉴를 거치는 방식보다 코스튬 목록에서 직접 ON/OFF하는 구조를 선택하고 설정 및 전투 일시정지 화면에서 접근하도록 설계.</p>
-<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2march-12th-utc-routine-maintenance-and-update/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">코스튬별 컷씬 설정 업데이트</a></p>
 <h3>목록 구조 대안 비교</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">대안</th><th scope="col">고려 사항</th></tr></thead><tbody><tr><td>캐릭터 선택 후 코스튬 선택</td><td>캐릭터 단위 분류는 명확하나 원하는 컷씬까지 추가 탐색 필요</td></tr>
 <tr><td>코스튬 목록 직접 선택</td><td>컷씬 단위로 바로 접근 및 설정 가능</td></tr></tbody></table></div>
@@ -243,14 +231,12 @@
 </div></details>
 <details open id="systems-07" class="fold"><summary>07 · 전투 스킬 컷씬 스킵 개선</summary><div class="fold-body">
 <p>반복 전투 중 컷씬을 건너뛰는 조작 부담 감소를 목표로 스킵 입력 정책 개선 기획. 전투 흐름을 유지하면서 감상 여부를 이용자가 선택하도록 구성.</p>
-<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2march-developer-notes-release-schedule/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">전투 컷씬 스킵 개발자 노트</a></p>
 <h3>조작 흐름 개선</h3>
 <p>재생 → 이용자 입력 → 연출 종료 → 전투 재개</p>
 <p>컷씬을 감상하는 이용자와 반복 전투에서 빠르게 진행하려는 이용자의 목적을 구분. 일괄적으로 연출을 제거하지 않고 필요한 순간에 스킵할 수 있는 입력 정책 마련.</p>
 </div></details>
 <details open id="systems-08" class="fold"><summary>08 · 실루엣 모드 설정</summary><div class="fold-body">
 <p>캐릭터 일러스트와 연출을 그대로 노출하기 어려운 플레이 환경을 고려. 그래픽 설정에서 실루엣으로 표시하는 선택 옵션 및 관련 연출의 표시 정책 기획.</p>
-<p><a href="https://botan14xd.github.io/BD2-Overview/FAQ/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">관련 안내</a></p>
 <h3>설정 범위</h3>
 <p>표시 방식만 바꾸는 선택 옵션으로 구성. 캐릭터 자체의 전투 기능과 구분하여 이용자가 환경에 따라 외형의 표현 방식을 바꿀 수 있도록 설계.</p>
 <figure class="figure"><a class="figure-image" href="../../media/live-silhouette-setting.jpg"><img src="../../media/live-silhouette-setting.jpg" alt="그래픽 설정 화면에서 실루엣 모드 설정" loading="lazy" decoding="async"></a><figcaption>그래픽 설정 화면에서 실루엣 모드 설정</figcaption></figure>
@@ -258,7 +244,6 @@
 </div></details>
 <details open id="systems-09" class="fold"><summary>09 · 5성 뽑기 연출 진행 방식</summary><div class="fold-body">
 <p>연속 뽑기 중 희귀 코스튬 획득 장면이 빠르게 지나가는 문제. 5성 획득 시 연출을 잠시 멈추고 이용자 입력으로 다음 결과를 확인하는 방식의 개선 기획.</p>
-<p><a href="https://www.browndust2.com/en-us/news/view?id=8385" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">관련 안내</a></p>
 <h3>결과 확인 흐름</h3>
 <p>연속 뽑기 진행 → 5성 획득 연출 → 이용자 확인 입력 → 후속 결과 진행</p>
 <p>획득 결과 자체는 유지하되 희귀 보상 등장 시점의 감상 기회를 확보. 전체 결과를 확인하는 편의와 희귀 획득의 성취감을 모두 고려한 연출 제어.</p>
@@ -279,11 +264,10 @@
 <tr><td>길드원</td><td>변경권 사용 제한 및 안내</td></tr>
 <tr><td>길드 미가입</td><td>변경 대상이 없어 사용 제한</td></tr>
 <tr><td>변경 완료</td><td>이름 변경 및 변경권 소모</td></tr></tbody></table></div>
-<p>기존 닉네임 변경의 이용 흐름을 활용하면서도 길드라는 공동체의 상태를 변경하는 권한을 별도로 고려. 길드 창설 때와 동일한 이름 입력 기준을 적용하고, 이름 변경이 완료된 시점에만 변경권을 소모하도록 했다. 변경권이 없으면 입력 단계 대신 부족 안내와 구매처로 이어지는 경로를 설계했다.</p>
+<p>기존 닉네임 변경 흐름을 활용하되 길드 상태를 변경할 권한은 별도 고려. 길드 창설과 같은 이름 입력 기준을 적용하고, 변경이 완료된 시점에만 변경권 소모. 변경권 부족 시 안내와 구매처로 이어지도록 설계.</p>
 </div></details>
 <details open id="systems-12" class="fold"><summary>12 · 장비 반복 재련 횟수 확대</summary><div class="fold-body">
 <p>장비 옵션을 맞추기 위해 동일한 재련 설정을 반복하는 상황. 최대 반복 횟수를 확대하고 설정 가능한 횟수 범위를 관리하는 방향의 기획. 최대 반복 재련 1,000회에서 5,000회로 확대.</p>
-<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%8B53rd-developer-notes-september-update/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">관련 안내</a></p>
 <h3>설계 범위</h3>
 <ul><li>연속 시행 횟수를 설정하는 상한 확대.</li><li>강화와 재련의 최대 반복 횟수를 각각 관리하는 방향 검토.</li><li>최대 횟수에 맞춰 화면의 선택 가능 범위 및 안내 텍스트가 일관되도록 구성.</li></ul>
 <h3>안정성 및 운영 관점</h3>
@@ -291,7 +275,6 @@
 </div></details>
 <details open id="systems-13" class="fold"><summary>13 · 스토리팩 매우 어려움 친구 지원 확대</summary><div class="fold-body">
 <p>성장 수준이 부족한 이용자가 높은 난이도에서 진행을 중단하는 문제. 기존 친구 코스튬 지원의 적용 범위를 매우 어려움 난이도까지 확장하여 기존 지원 시스템 재활용.</p>
-<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%8B53rd-developer-notes-september-update/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">관련 안내</a></p>
 <h3>기존 기능의 확장</h3>
 <p>기존 지원 코스튬 대여 시스템을 새로운 난이도까지 활용하는 방향. 별도의 신규 전투 보조 시스템을 만들기보다 기존 지원 기능의 이용 가능 범위를 확장하여 성장 수준과 스토리 진행 간의 간극을 완화.</p>
 </div></details>
@@ -318,7 +301,7 @@
 </div></div>
 </div>
 </div>
-<p>업무 이력에서 본인 담당으로 완료된 업데이트 업무 50건을 확인했다. 같은 업데이트 안의 요청·세팅·검수는 한 회로 묶었고, 이 중 직접 데이터 세팅을 맡은 업데이트가 13회다.</p>
+<p>업무 이력에서 본인 담당으로 완료된 업데이트 업무 50건 확인. 같은 업데이트 안의 요청·세팅·검수는 한 회로 집계했으며, 직접 데이터 세팅을 맡은 업데이트는 13회.</p>
 <h3>정기 업데이트 업무</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">단계</th><th scope="col">담당 업무</th></tr></thead><tbody><tr><td>업데이트 준비</td><td>시즌 콘텐츠·이벤트·상점 구성 확인 및 기획 데이터 세팅</td></tr>
 <tr><td>개발 연계</td><td>관련 직군 작업 요청 및 데이터 반영 협의</td></tr>
@@ -334,7 +317,7 @@
 <details open id="operations-02" class="fold"><summary>02 · 섬란 카구라 — 시즌 이벤트 상점</summary><div class="fold-body">
 <p><strong>2024년 10월 콜라보레이션</strong></p>
 <ul><li>섬란 카구라 시즌 이벤트 상점 구성 설계 및 데이터 세팅.</li><li>시즌 이벤트 보상 소비처와 상품 구성 연계.</li></ul>
-<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%8E%89events-after-the-october-1st-utc-update/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">콜라보 이벤트 안내</a></p>
+<p><a href="https://www.xportsnews.com/article/1911335" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2024년 섬란 카구라 콜라보 보도</a></p>
 </div></details>
 <h3>관련 작업</h3>
 <p><a href="../../projects/paid-bm/index.html">유료 BM 시스템 설계</a> · 상품·보상 시스템 상세</p>
@@ -344,6 +327,7 @@
 <p><a href="../../projects/production-tools/index.html">개발 효율화</a> · 데이터 세팅 및 반복 작업 개선</p>
 </section>
 </article>
+      </div>
     </div>
   </main>
   <dialog id="image-viewer" class="image-viewer" aria-label="이미지 확대">
@@ -353,7 +337,7 @@
       <figcaption hidden></figcaption>
     </figure>
   </dialog>
-<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span></div></footer>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 기획자</span></div></footer>
 <nav class="page-jump" aria-label="페이지 상하단 이동">
   <a href="#page-start" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></a>
   <a href="#page-end" aria-label="맨 아래로" title="맨 아래로"><span aria-hidden="true">↓</span></a>

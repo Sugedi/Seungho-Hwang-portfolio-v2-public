@@ -6,20 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="어획물을 단순 보상이 아닌 수집·감상·소장 대상으로 확장하는 생활형 콘텐츠 설계">
   <title>수족관 | 황승호</title>
-  <script>
-    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
-    function readPortfolioTheme() {
-      try {
-        const value = localStorage.getItem('portfolio-theme');
-        if (value === 'light' || value === 'dark') return value;
-      } catch {}
-      return 'system';
-    }
-    function applyPortfolioTheme(preference) {
-      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
-    }
-    applyPortfolioTheme(readPortfolioTheme());
-  </script>
+  <script src="../../assets/theme.js"></script>
   <link rel="stylesheet" href="../../assets/site.css">
   <script src="../../assets/site.js" defer></script>
 </head>
@@ -44,6 +31,7 @@
           <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
           <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
           <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+          <label><input type="radio" name="portfolio-theme" value="classic"> 클래식</label>
         </fieldset></div>
       </details>
     </div>
@@ -51,22 +39,6 @@
 </header>
 <span id="external-link-note" hidden>새 탭에서 열림</span>
 <main id="main" class="detail-page">
-    <div class="wrap"><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
-    <header class="wrap detail-hero">
-      <div class="detail-copy" data-layout-block="title-card">
-        <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span></div>
-        <h1 id="project-heading">수족관</h1>
-        <p class="detail-intro">어획물을 단순 보상이 아닌 수집·감상·소장 대상으로 확장하는 생활형 콘텐츠 설계</p>
-        <a class="video-link" href="https://youtu.be/Mbl-wl_x4Cs?t=389" aria-label="수족관 · 인게임 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> 인게임 영상</a>
-      </div>
-      <dl class="detail-facts" data-layout-block="facts-card">
-        <div class="detail-role">
-          <dt>담당 역할</dt>
-          <dd><strong>단독 기획 총괄</strong><span class="detail-role-scope">시스템·콘텐츠</span></dd>
-        </div>
-        <div><dt>출시</dt><dd>2025.12 · 2.5주년</dd></div><div><dt>협업</dt><dd>클라이언트 · 서버 · UI · 아트</dd></div>
-      </dl>
-    </header>
     <div class="wrap article-layout">
       <aside class="article-sidebar" aria-label="작업 탐색">
         <nav class="toc" data-layout-block="toc-card" aria-label="페이지 목차">
@@ -74,25 +46,45 @@
           <ol><li><a href="#goals">기획 목표</a></li><li><a href="#flow">주요 설계 특징</a></li><li><a href="#scale">출시 후 성과</a></li><li><a href="#case-studies">대표 실무 설계 사례</a></li><li><a href="#systems">세부 시스템</a></li><li><a href="#collaboration">제작 협업 및 라이브 운영</a></li><li><a href="#related">관련 작업</a></li></ol>
         </nav>
       </aside>
-      <article aria-label="수족관 설계 상세" class="article-body"><section class="article-section project-overview" aria-labelledby="goals"><h2 id="goals"><span class="section-icon" aria-hidden="true">🎯</span>기획 목표</h2>
+      <div class="detail-content">
+        <div><a href="../../index.html#projects" class="back-link">← 작업 목록</a></div>
+        <header class="detail-hero detail-hero-with-cover">
+          <div class="detail-copy" data-layout-block="title-card">
+            <div class="detail-meta"><span class="tag tag-game">브라운더스트2</span></div>
+            <h1 id="project-heading">수족관</h1>
+            <p class="detail-intro">어획물을 단순 보상이 아닌 수집·감상·소장 대상으로 확장하는 생활형 콘텐츠 설계</p>
+            <a class="video-link" href="https://youtu.be/Mbl-wl_x4Cs?t=389" aria-label="수족관 · 인게임 영상" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note"><span aria-hidden="true">▶</span> 인게임 영상</a>
+          </div>
+          <figure class="detail-cover"><img src="../../media/aquarium-cover.jpg" alt=""><figcaption>수족관 감상 화면</figcaption></figure>
+          <dl class="detail-facts" data-layout-block="facts-card">
+            <div class="detail-role">
+              <dt>담당 역할</dt>
+              <dd><strong>단독 기획 총괄</strong><span class="detail-role-scope">시스템·콘텐츠</span></dd>
+            </div>
+            <div><dt>출시</dt><dd>2025.12 · 2.5주년</dd></div><div><dt>협업</dt><dd>클라이언트 · 서버 · UI · 아트</dd></div>
+          </dl>
+        </header>
+        <article aria-label="수족관 설계 상세" class="article-body"><section class="article-section project-overview" aria-labelledby="goals"><h2 id="goals"><span class="section-icon" aria-hidden="true">🎯</span>기획 목표</h2>
 <div class="overview-copy">
-<p class="overview-lead">낚시 도감에 한 줄이 채워지는 것에서 더 나아가, 모은 어종을 다시 보러 갈 수 있는 공간을 만들고자 했다.</p>
-<p>처음 낚은 어종을 도감에 등록하면 수조에도 나타나게 했다. 별도의 배치 작업 없이 수집 결과를 공간에서 확인할 수 있고, 다시 낚은 개체는 크기 기록을 갱신하거나 가방에 소장할 수 있도록 감상과 보유를 구분했다.</p>
+<p class="overview-lead">낚시 도감에 모은 어종을 다시 보러 갈 수 있는 공간 마련</p>
+<p>처음 낚은 어종을 도감에 등록하면 별도 배치 없이 수조에 자동 전시. 다시 낚은 개체는 크기 기록을 갱신하거나 가방에 소장할 수 있도록 감상과 보유 기능 분리.</p>
 </div>
 </section>
 <section class="article-section project-overview" aria-labelledby="flow"><h2 id="flow"><span class="section-icon" aria-hidden="true">🧩</span>주요 설계 특징</h2>
 <div class="overview-copy">
 <div class="overview-item">
-<h3>수조 전체를 감상하다가 한 마리에게 가까이 갈 수 있다</h3>
-<p>유리벽 너머로 배치와 유영을 한눈에 보는 시점과 수조 안에서 특정 개체를 가까이 보는 시점을 마련했다. 전체 구성을 감상하는 재미와 인어나 희귀 어종의 외형을 자세히 보는 재미를 구분했다.</p>
+<h3>수조 전체 감상과 개체 근접 감상</h3>
+<p>유리벽 너머로 배치와 유영을 한눈에 보는 시점과 수조 안에서 특정 개체를 가까이 보는 시점 제공.</p>
+<p>수조 전체의 구성을 감상하는 재미와 인어·희귀 어종의 외형을 자세히 보는 재미 구분.</p>
 </div>
 <div class="overview-item">
-<h3>수조에 전시한 어종을 목록에서 골라 감상한다</h3>
-<p>전시할 어종을 직접 고를 수 있게 하고, 수조 안의 어종은 목록에서 선택하면 카메라가 바로 따라가도록 했다. 랜덤 감상은 탐색 목적 없이 수조를 둘러볼 때 쓸 수 있게 유지했다.</p>
+<h3>전시 어종 선택과 지정 감상</h3>
+<p>전시 어종을 직접 고르고, 목록에서 수조 안의 어종을 선택하면 카메라가 해당 개체를 추적하도록 설계.</p>
+<p>목적 없이 수조를 둘러볼 때 활용할 수 있도록 랜덤 감상 유지.</p>
 </div>
 <div class="overview-item">
-<h3>아끼는 개체를 따로 남기고 나머지는 판매할 수 있다</h3>
-<p>판매 잠금을 어종 전체가 아닌 개체에 걸도록 했다. 같은 어종 중 크기 기록이 좋은 한 마리만 보호하고, 나머지는 낚시 재화 수급에 쓸 수 있게 했다.</p>
+<h3>소장 개체 보호와 나머지 개체 일괄 판매</h3>
+<p>판매 잠금은 어종이 아닌 개체 단위로 적용. 같은 어종 중 크기 기록이 좋은 한 마리는 보호하고 나머지는 낚시 재화로 전환 가능.</p>
 </div>
 </div>
 </section>
@@ -101,12 +93,13 @@
 <p class="overview-highlight"><strong>감상 시점 2종 · 어획물 보관 한도 100칸 → 400칸</strong></p>
 <div class="overview-item">
 <h3>출시 후 전시·탐색·보호 기능을 보강</h3>
-<p>2.5주년에 낚시와 연동되는 수족관과 두 가지 감상 시점을 출시했다. 후속 업데이트에서 전시 편집, 지정 트래킹, 판매 잠금을 적용해 수집 규모가 커진 뒤에도 원하는 개체를 전시·탐색·보호할 수 있게 했다. 어획물 보관함의 최대 확장 한도도 100칸에서 400칸으로 늘렸다.</p>
+<p>2.5주년에 낚시와 연동되는 수족관과 두 가지 감상 시점 출시.</p>
+<p>후속 업데이트에서 전시 편집, 지정 트래킹, 판매 잠금을 적용해 수집 규모가 커진 뒤에도 원하는 개체를 전시·탐색·보호할 수 있도록 확장.</p>
+<p>어획물 보관함 최대 확장 한도 100칸에서 400칸으로 확대.</p>
 </div>
 <p class="overview-sources">
 <a href="https://game.naver.com/lounge/BrownDust2/board/detail/7062664" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2.5주년 공식 개발자 노트</a>
 <a href="https://game.naver.com/lounge/Browndust2/board/detail/7069248" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">공식 출시 안내</a>
-<a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2-august-12-utc-routine-maintenance-and-update-edited/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2026년 8월 개선 업데이트</a>
 </p>
 </div>
 </section>
@@ -114,45 +107,44 @@
 <details open id="case-studies-01" class="fold"><summary>01 · 자동 전시에서 취향 중심 수족관으로 확장</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>문제 상황</strong></p>
-<p>초기에는 도감에 등록한 어종이 모두 자동으로 나타나 인어만 남기는 식으로 취향을 반영하기 어려웠다. 전시 대상을 자유롭게 줄이면 수조가 비어 보일 수 있고, 같은 어종을 중복 배치하면 기존에 설계한 수조의 구성이 달라지는 문제도 있었다.</p>
+<p>초기에는 도감에 등록한 모든 어종이 자동으로 나타나 인어만 남기는 등 취향 반영에 제약. 전시 대상을 줄일 때 수조가 비어 보이거나 같은 어종을 여러 마리 배치할 때 기존 수조 구성이 달라질 가능성도 검토.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>어종당 전시 한 마리와 기존 유영 경로를 유지하고, 어떤 어종을 보여줄지만 선택하게 했다. 수조를 편집하지 않아도 등록 어종을 감상할 수 있고, 인어만 보고 싶다면 해당 어종만 남겨 저장할 수 있다.</p>
+<p>어종당 한 마리 전시와 기존 유영 경로를 유지하고 전시 어종만 선택하도록 설계. 편집 전에는 등록 어종이 기본 전시되며, 인어만 보고 싶다면 해당 어종만 남겨 저장 가능.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>적용 결과</strong></p>
-<p>신규 낚시 지역이 추가된 2026년 8월 업데이트에서 수조 관리를 적용했다. 선택을 해제한 어종은 수조에서 숨기고, 도감의 수집 기록은 유지한다.</p>
+<p>신규 낚시 지역이 추가된 2026년 8월 업데이트에서 수조 관리 적용. 선택을 해제한 어종은 수조에서만 숨기고 도감의 수집 기록은 유지.</p>
 </div></div>
-<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2-august-12-utc-routine-maintenance-and-update-edited/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2026년 8월 수족관 개선 업데이트</a></p>
 </div></details>
 <details open id="case-studies-02" class="fold"><summary>02 · 랜덤 감상을 유지하고 지정 감상 추가</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>문제 상황</strong></p>
-<p>초기에는 버튼을 누를 때마다 카메라가 다른 어종을 따라갔다. 가볍게 둘러보기에는 편했지만, 특정 인어를 보러 온 유저는 그 어종이 나올 때까지 버튼을 반복해서 눌러야 했다.</p>
+<p>초기에는 버튼을 누를 때마다 카메라가 다른 어종을 추적. 수조를 가볍게 둘러보기에는 편하지만, 특정 인어를 보려면 해당 어종이 나올 때까지 버튼을 반복 입력해야 하는 불편.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>수조 내부에 랜덤 감상과 지정 감상을 각각 뒀다. 지정 감상 목록에는 전시 중인 어종만 보여 주고, 하나를 고르면 카메라가 따라가도록 했다. 목록을 열었을 때 이미 감상 중인 어종은 선택 상태로 표시하고, 목록을 닫은 뒤에도 카메라는 대상을 계속 따라가도록 설계했다.</p>
+<p>수조 내부에 랜덤 감상과 지정 감상 제공. 지정 감상 목록에는 전시 중인 어종만 노출하고 선택한 개체를 카메라가 추적하도록 설계. 목록을 열면 현재 감상 중인 어종을 선택 상태로 표시하고, 목록을 닫은 뒤에도 추적 유지.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>적용 결과</strong></p>
-<p>랜덤 감상을 유지하면서 지정 감상을 추가했다. 원하는 어종을 찾기 위해 랜덤 버튼을 반복해서 누르던 과정을 목록에서 대상을 고르는 동작으로 줄였다.</p>
+<p>랜덤 감상을 유지하면서 지정 감상 추가. 반복해서 랜덤 버튼을 누르던 탐색을 목록에서 개체를 선택하는 동작으로 단축.</p>
 </div></div>
 <figure class="figure"><a class="figure-image" href="../../media/aquarium-selection.jpg"><img src="../../media/aquarium-selection.jpg" alt="지정 감상 목록에서 프로스트를 선택하면 카메라가 해당 어종을 따라가는 화면" loading="lazy" decoding="async"></a><figcaption>지정 감상 목록에서 프로스트를 선택하면 카메라가 해당 어종을 따라가는 화면</figcaption></figure>
 </div></details>
 <details open id="case-studies-03" class="fold"><summary>03 · 보상 수급과 희귀 개체 소장을 양립시키는 판매 보호</summary><div class="fold-body">
 <div class="callout callout-problem"><span class="callout-icon" aria-hidden="true">!</span><div class="callout-body">
 <p><strong>문제 상황</strong></p>
-<p>같은 어종을 여럿 낚아도 크기 기록이 있거나 아끼는 한 마리만 남기고 싶은 유저가 있었다. 일괄 판매 때마다 소장할 개체를 골라 제외해야 해 반복 조작이 필요했고, 한 번 빼먹으면 소장품을 팔 수 있었다.</p>
+<p>같은 어종 중 크기 기록이 있거나 아끼는 한 마리만 소장하려는 수요. 일괄 판매마다 해당 개체를 직접 제외해야 해 반복 조작이 발생하고, 제외를 놓치면 소장품을 판매할 위험.</p>
 </div></div>
 <div class="callout callout-solution"><span class="callout-icon" aria-hidden="true">✓</span><div class="callout-body">
 <p><strong>해결 방안</strong></p>
-<p>잠금은 어종 전체가 아니라 어획물 한 마리에 적용했다. 잠긴 개체는 단일 판매에서 판매 버튼을 비활성화하고, 일괄 판매에서는 전체 선택을 눌러도 선택되지 않게 했다.</p>
+<p>잠금은 어획물 한 마리에 적용. 잠긴 개체는 단일 판매 버튼을 비활성화하고 일괄 판매의 전체 선택 대상에서 제외.</p>
 </div></div>
 <div class="callout callout-outcome"><span class="callout-icon" aria-hidden="true">↗</span><div class="callout-body">
 <p><strong>적용 결과</strong></p>
-<p>판매 잠금을 적용해 같은 어종 중 아끼는 한 마리만 보호하고 나머지는 일괄 판매할 수 있게 했다. 매번 판매 목록에서 소장품을 다시 골라 뺄 필요가 없어졌다.</p>
+<p>판매 잠금으로 같은 어종 중 아끼는 한 마리는 보호하고 나머지는 일괄 판매 가능. 판매 때마다 소장품을 다시 골라 제외하는 조작 제거.</p>
 </div></div>
 </div></details>
 </section>
@@ -237,7 +229,7 @@
 </div></div>
 </div>
 </div>
-<p>유영 중인 어종과 자리를 지키는 어종을 구분해 각자 다른 움직임을 주었다. 전설 어종의 특수 모션은 트래킹을 시작할 때 한 번 재생한 뒤 기존 유영 경로로 복귀하도록 기획했다. 감상 대상을 바꿀 때는 이전 대상의 모션을 마저 재생하되 전용 효과음은 끊는 방향으로 아트·사운드와 협의했다.</p>
+<p>유영하는 어종과 자리를 지키는 어종의 움직임 구분. 전설 어종은 트래킹 시작 시 특수 모션을 한 번 재생한 뒤 기존 유영 경로로 복귀하도록 기획. 감상 대상 변경 시 이전 대상의 모션은 끝까지 재생하고 전용 효과음은 중단하는 방향으로 아트·사운드 협의.</p>
 <h3>공간 연출</h3>
 <p>수조 내부를 중심으로 조명과 배경의 시각적 대비를 구성하고, 감상에 방해되는 장식 요소는 최소화하는 방향. 수집한 어종과 아바타가 함께 등장하는 장면 및 개별 감상 시의 표현 품질을 함께 고려.</p>
 </div></details>
@@ -247,7 +239,7 @@
 <div class="callout callout-flow"><span class="callout-icon" aria-hidden="true">↻</span><div class="callout-body">
 <p>수조 관리 → 도감 등록 어종 확인 → 전시 여부 선택 → 적용 → 수족관 배치 변경</p>
 </div></div>
-<p>도감에 등록된 어종만 전시 후보가 된다. 선택 상태를 편집하다가 저장하면 수조에 즉시 반영되고, 변경 사항을 저장하지 않은 채 뒤로 가면 저장 여부를 확인하도록 설계했다.</p>
+<p>전시 후보는 도감 등록 어종으로 제한. 변경 사항 저장 시 수조에 즉시 반영하고, 저장 없이 뒤로 가면 저장 여부를 확인하도록 설계.</p>
 <h3>선택 및 표시 규칙</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="설계 표"><table><thead><tr><th scope="col">기능</th><th scope="col">처리 규칙</th></tr></thead><tbody><tr><td>전시 대상 선택</td><td>해당 어종 수조 표시</td></tr>
 <tr><td>전시 대상 해제</td><td>해당 어종 수조 미표시</td></tr>
@@ -255,7 +247,6 @@
 <tr><td>전체 선택·해제</td><td>여러 어종의 전시 상태 일괄 조절하는 UI 기획</td></tr></tbody></table></div>
 <h3>편집 UX</h3>
 <p>등록된 어종을 한 화면에서 확인하고, 서식지 필터 및 등록·등급 순서 등을 활용해 대상 검색 범위를 좁히는 목록 설계. 전체 자동 전시와 선택형 전시를 모두 지원하여 수집을 즐기는 이용자와 특정 어종만 감상하려는 이용자의 요구를 함께 반영.</p>
-<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2-august-12-utc-routine-maintenance-and-update-edited/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2026년 8월 수족관 개선 업데이트</a></p>
 </div></details>
 <details open id="systems-05" class="fold"><summary>05 · 랜덤·지정 트래킹 및 탐색 UX</summary><div class="fold-body">
 <p><strong>우연히 만나는 감상 경험과 원하는 어종을 찾는 경험의 병존</strong></p>
@@ -280,7 +271,6 @@
 <h3>목록 및 상태 설계</h3>
 <ul><li>수조 관리에서 숨긴 어종은 지정 감상 목록에 표시하지 않음.</li><li>목록을 열 때 감상 중인 어종이 있으면 해당 항목이 선택된 상태로 표시. 감상 중인 대상이 없다면 선택 없이 열림.</li><li>트래킹 기능의 명칭과 조작 목적이 명확히 전달되도록 랜덤 감상·지정 감상 버튼 구분.</li></ul>
 <p>실제 수집 어종의 수가 증가할수록 랜덤 선택만으로 원하는 어종을 찾는 데 불필요한 조작이 발생하므로, 직접 대상 선택과 감상 상태의 연결을 설계.</p>
-<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2-august-12-utc-routine-maintenance-and-update-edited/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">2026년 8월 지정 감상 업데이트</a></p>
 </div></details>
 <details open id="systems-06" class="fold"><summary>06 · 개체 소장 및 판매 잠금</summary><div class="fold-body">
 <p><strong>판매 효율을 유지하면서 희귀 개체를 보호하는 인벤토리 정책</strong></p>
@@ -321,7 +311,6 @@
 </div>
 </div>
 <p>수집과 반복 수급을 병행하는 이용자에게 어획물 보관 여유를 제공. 2026년 8월 판매 잠금과 인벤토리 확장 적용.</p>
-<p><a href="https://dotgg.gg/brown-dust-2/%F0%9F%93%A2-august-12-utc-routine-maintenance-and-update-edited/" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-note">판매 잠금 및 인벤토리 확장 안내</a></p>
 </div></details>
 <details open id="systems-07" class="fold"><summary>07 · 수집·전시·보호 데이터 관계</summary><div class="fold-body">
 <p><strong>어종 단위 기록과 개체 단위 상태를 분리하는 데이터 관계 설계</strong></p>
@@ -371,6 +360,7 @@
 <p><a href="../../projects/fishing/index.html">낚시</a> · 어종 획득, 장비 성장 및 도감 수집 시스템</p>
 </section>
 </article>
+      </div>
     </div>
   </main>
   <dialog id="image-viewer" class="image-viewer" aria-label="이미지 확대">
@@ -380,7 +370,7 @@
       <figcaption hidden></figcaption>
     </figure>
   </dialog>
-<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span></div></footer>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 기획자</span></div></footer>
 <nav class="page-jump" aria-label="페이지 상하단 이동">
   <a href="#page-start" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></a>
   <a href="#page-end" aria-label="맨 아래로" title="맨 아래로"><span aria-hidden="true">↓</span></a>

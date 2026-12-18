@@ -5,21 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="성장과 플레이 경험을 시스템으로 설계하고, 데이터와 반복 검증으로 구체화하는 기획자">
-  <title>황승호 | 게임 시스템 기획자</title>
-  <script>
-    const themeMedia = matchMedia('(prefers-color-scheme: dark)');
-    function readPortfolioTheme() {
-      try {
-        const value = localStorage.getItem('portfolio-theme');
-        if (value === 'light' || value === 'dark') return value;
-      } catch {}
-      return 'system';
-    }
-    function applyPortfolioTheme(preference) {
-      document.documentElement.dataset.theme = preference === 'system' ? (themeMedia.matches ? 'dark' : 'light') : preference;
-    }
-    applyPortfolioTheme(readPortfolioTheme());
-  </script>
+  <title>황승호 | 게임 기획자</title>
+  <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
@@ -38,6 +25,7 @@
           <label><input type="radio" name="portfolio-theme" value="system" checked> 시스템 설정 따르기</label>
           <label><input type="radio" name="portfolio-theme" value="light"> 라이트</label>
           <label><input type="radio" name="portfolio-theme" value="dark"> 다크</label>
+          <label><input type="radio" name="portfolio-theme" value="classic"> 클래식</label>
         </fieldset></div>
       </details>
     </div>
@@ -47,14 +35,14 @@
 <main id="main" class="wrap">
   <section class="home-hero" aria-labelledby="name">
     <div class="hero-copy" data-layout-block="home-intro">
-      <p class="role-label">게임 시스템 기획자</p>
+      <p class="role-label">게임 기획자</p>
       <h1 id="name">황승호</h1>
       <p class="hero-intro">성장과 플레이 경험을 시스템으로 설계하고, 데이터와 반복 검증으로 구체화하는 기획자</p>
     </div>
     <div class="credentials"><div class="credential" data-layout-block="credential-0">
     <span class="credential-logo"><img src="media/gamsfn.png" alt="" width="36" height="36"></span>
     <div><p class="credential-label">경력 <span class="credential-dates">2024.04 ~ 현재</span></p>
-      <p><strong>겜프스엔</strong> <span class="credential-description">브라운더스트2 시스템 기획</span></p></div>
+      <p><strong>겜프스엔</strong> <span class="credential-description">브라운더스트2 - 시스템 기획</span></p></div>
     </div><div class="credential" data-layout-block="credential-1">
     <span class="credential-logo"><img src="media/sejong.png" alt="" width="36" height="36"></span>
     <div><p class="credential-label">학력 <span class="credential-dates">2017.03 ~ 2023.08</span></p>
@@ -62,8 +50,8 @@
     </div></div>
   </section>
   <section id="profile" class="profile-section" aria-labelledby="profile-title">
-    <div><h2 id="profile-title">연도별 주요 활동 요약</h2><dl class="timeline"><div><dt>2026</dt><dd><div><span class="tag tag-game">브라운더스트2</span> 영지 · 영지 토벌 · 낚시 후속 업데이트 및 개선</div></dd></div><div><dt>2025</dt><dd><div><span class="tag tag-game">브라운더스트2</span> 낚시 · 수족관 · 프레스티지 스킨</div></dd></div><div><dt>2024</dt><dd><div><span class="tag tag-game">브라운더스트2</span> 판도라 이스케이프 · 라이브 업데이트</div></dd></div></dl></div>
-    <div><h2>주요 담당 영역</h2><ul class="work-areas"><li>신규 콘텐츠 및 기반 시스템 설계</li><li>성장·경제·보상 및 데이터 구조 설계</li><li>개발·UI·아트 협업 및 QA</li><li>라이브 서비스 개선</li></ul></div>
+    <div><h2 id="profile-title">연도별 주요 활동 요약</h2><dl class="timeline"><div><dt>2026</dt><dd><div class="timeline-entry"><span class="tag tag-game">브라운더스트2</span> <span class="timeline-work">영지 · 영지 토벌 · 낚시 후속 업데이트 및 개선</span></div></dd></div><div><dt>2025</dt><dd><div class="timeline-entry"><span class="tag tag-game">브라운더스트2</span> <span class="timeline-work">낚시 · 수족관 · 프레스티지 스킨</span></div></dd></div><div><dt>2024</dt><dd><div class="timeline-entry"><span class="tag tag-game">브라운더스트2</span> <span class="timeline-work">판도라 이스케이프 · 라이브 업데이트</span></div></dd></div></dl></div>
+    <div><h2>주요 담당 영역</h2><ul class="work-areas"><li>신규 콘텐츠 및 기반 시스템 설계</li><li>성장·경제·보상 및 데이터 구조 설계</li><li>경제 및 서브 콘텐츠 밸런스 기획</li><li>라이브 서비스 개선</li></ul></div>
   </section>
   <section class="project-section" id="projects" aria-labelledby="project-title">
     <header class="group-header">
@@ -83,7 +71,7 @@
           <h3>낚시</h3>
           <span aria-hidden="true">→</span>
         </div>
-        <p class="card-summary">어종을 찾아 낚고, 도감을 채우며 장비를 성장시키는 생활 콘텐츠.</p>
+        <p class="card-summary">물고기를 낚고, 장비를 성장시키며 도감을 채우는 생활 콘텐츠</p>
         <p class="card-role"><span class="card-role-badge">기획 총괄</span></p>
         <div class="tags"><span class="tag tag-system">시스템</span><span class="tag tag-content">콘텐츠</span><span class="tag tag-balance">밸런스</span><span class="tag tag-data">데이터</span></div>
         
@@ -99,7 +87,7 @@
           <h3>수족관</h3>
           <span aria-hidden="true">→</span>
         </div>
-        <p class="card-summary">수집한 어종을 수조에 전시하고 원하는 어종을 골라 감상하는 콘텐츠.</p>
+        <p class="card-summary">수집한 물고기를 수조에 전시하고 감상하는 콘텐츠.</p>
         <p class="card-role"><span class="card-role-badge">기획 총괄</span></p>
         <div class="tags"><span class="tag tag-system">시스템</span><span class="tag tag-content">콘텐츠</span><span class="tag tag-ux">UI/UX</span><span class="tag tag-data">데이터</span></div>
         
@@ -131,8 +119,8 @@
           <h3>영지 토벌</h3>
           <span aria-hidden="true">→</span>
         </div>
-        <p class="card-summary">실시간 전투에서 얻은 전리품을 장비 성장과 영지에 연결.</p>
-        <p class="card-role"><span class="card-role-badge">실무 기획</span></p>
+        <p class="card-summary">영지를 기반으로 한 액션 전투 콘텐츠.</p>
+        <p class="card-role"><span class="card-role-badge">전투 외 시스템 기획</span></p>
         <div class="tags"><span class="tag tag-system">시스템</span><span class="tag tag-content">콘텐츠</span><span class="tag tag-balance">밸런스</span><span class="tag tag-data">데이터</span><span class="tag tag-qa">QA</span></div>
         
       </div>
@@ -256,6 +244,7 @@
   </article></div>
   </section>
   </section>
+  
   <section id="contact" class="contact-section" aria-labelledby="contact-title">
     <h2 id="contact-title">연락처</h2>
     <address class="contact-links">
@@ -264,6 +253,6 @@
     </address>
   </section>
 </main>
-<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 시스템 기획자</span><a href="#page-start">맨 위로 ↑</a></div></footer>
+<footer class="footer" id="page-end" tabindex="-1"><div class="wrap footer-inner"><span>황승호 · 게임 기획자</span><a href="#page-start">맨 위로 ↑</a></div></footer>
 
 </body></html>

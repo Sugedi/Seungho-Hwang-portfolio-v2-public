@@ -76,7 +76,7 @@ if (tocList) {
     frame = undefined;
 
     const offset = Number.parseFloat(getComputedStyle(root).scrollPaddingTop) + 12;
-    let activeLink;
+    let activeLink = sections[0]?.link;
     for (const { heading, link } of sections) {
       if (heading.getBoundingClientRect().top > offset) break;
       activeLink = link;
